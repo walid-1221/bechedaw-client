@@ -1,6 +1,34 @@
 # Assignment 10 — Client
 
-Next.js (App Router, JavaScript) + Tailwind CSS v4 + HeroUI v3.
+Next.js (App Router, JavaScript) + Tailwind CSS v4 + HeroUI v3 +
+Better Auth (email/password, MongoDB adapter, JWT plugin).
+
+## Auth
+
+- Server: `src/lib/auth.js` — Better Auth with the MongoDB adapter
+  (`@better-auth/mongo-adapter`) against the same database the Express
+  server uses. Mounted at `/api/auth/*` via
+  `src/app/api/auth/[...all]/route.js`.
+- Client: `src/lib/auth-client.js` (`authClient`, `signIn`, `signUp`,
+  `signOut`, `useSession`, plus the JWT plugin's `authClient.token()`).
+- Pages: `/register`, `/login`, `/logout`. The header shows the
+  signed-in user and a Logout link; the home page shows what the
+  Express server returns for `GET /api/me`.
+- Register collects name, email, password, an optional profile image
+  (uploaded through the server-side `POST /api/profile-image` proxy to
+  ImgBB, so `IMGBB_API_KEY` never reaches the browser), and a
+  **Buy** / **Sell** choice. Buy → `role: "user"`. Sell →
+  `role: "seller"`, `sellerStatus: "pending"`. These fields are
+  `input: false` and are derived in a Better Auth database hook from
+  the transient `accountType` value, so clients cannot forge them.
+- Password policy (enforced on the server in a Better Auth hook, and
+  mirrored in the form): at least 6 characters, one uppercase letter,
+  one lowercase letter.
+- The JWT plugin signs tokens (`authClient.token()` →
+  `GET /api/auth/token`) whose public keys are at `GET /api/auth/jwks`.
+  The token payload is deliberately minimal (`sub`, `id`, `email`);
+  the Express server verifies it via JWKS and loads role/sellerStatus/
+  banned fresh from MongoDB on every request.
 
 ## Run locally
 
@@ -17,9 +45,15 @@ Open http://localhost:3000. The server must be running too (see `../server`).
 | Variable | Local value | Production (Vercel) |
 | --- | --- | --- |
 | `NEXT_PUBLIC_API_URL` | `http://localhost:5000/api` | `https://<your-server-domain>/api` |
+| `MONGODB_URI` (server-only) | `mongodb://localhost:27017/assignment10` or Atlas URI | Same Atlas URI as the server |
+| `BETTER_AUTH_SECRET` (server-only) | Generate: `openssl rand -base64 32` (a local one is already in `.env.local`) | Same long random value |
+| `BETTER_AUTH_URL` (server-only) | `http://localhost:3000` | `https://<your-client-domain>.vercel.app` |
+| `IMGBB_API_KEY` (server-only) | Your ImgBB API key | Same key |
 
 `NEXT_PUBLIC_*` variables are embedded at build time, so changing this value
-on Vercel requires a redeploy to take effect.
+on Vercel requires a redeploy to take effect. `BETTER_AUTH_URL` is also
+the JWT issuer/audience: after deploying, set it to the real client
+domain in **both** projects and redeploy both (see server README).
 
 ## Scripts
 
