@@ -88,7 +88,13 @@ export default function ServerMeCard() {
           <dt className="text-zinc-500 dark:text-zinc-400">Seller status</dt>
           <dd>{me.sellerStatus || "— (buyer)"}</dd>
           <dt className="text-zinc-500 dark:text-zinc-400">Banned</dt>
-          <dd>{me.banned ? "Yes" : "No"}</dd>
+          <dd>{me.isBanned ? "Yes" : "No"}</dd>
+          {me.businessName ? (
+            <>
+              <dt className="text-zinc-500 dark:text-zinc-400">Business</dt>
+              <dd>{me.businessName}</dd>
+            </>
+          ) : null}
         </dl>
       ) : null}
     </section>

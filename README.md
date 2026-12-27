@@ -8,19 +8,29 @@ Better Auth (email/password, MongoDB adapter, JWT plugin).
 - Server: `src/lib/auth.js` — Better Auth with the MongoDB adapter
   (`@better-auth/mongo-adapter`) against the same database the Express
   server uses. Mounted at `/api/auth/*` via
-  `src/app/api/auth/[...all]/route.js`.
+  `src/app/api/auth/[...all]/route.js`. The user collection is named
+  **`users`** (`user.modelName`), and Better Auth's built-in `image`
+  field is stored as **`profileImage`** (`user.fields` mapping; app
+  code still uses `image` in signUp/session objects).
 - Client: `src/lib/auth-client.js` (`authClient`, `signIn`, `signUp`,
   `signOut`, `useSession`, plus the JWT plugin's `authClient.token()`).
 - Pages: `/register`, `/login`, `/logout`. The header shows the
   signed-in user and a Logout link; the home page shows what the
   Express server returns for `GET /api/me`.
-- Register collects name, email, password, an optional profile image
-  (uploaded through the server-side `POST /api/profile-image` proxy to
-  ImgBB, so `IMGBB_API_KEY` never reaches the browser), and a
-  **Buy** / **Sell** choice. Buy → `role: "user"`. Sell →
-  `role: "seller"`, `sellerStatus: "pending"`. These fields are
-  `input: false` and are derived in a Better Auth database hook from
-  the transient `accountType` value, so clients cannot forge them.
+- Register collects name, email, password, optional phone and address,
+  an optional profile image (uploaded through the server-side
+  `POST /api/profile-image` proxy to ImgBB, so `IMGBB_API_KEY` never
+  reaches the browser), and a **Buy** / **Sell** choice (sellers also
+  get optional business name/description fields). Buy →
+  `role: "user"`. Sell → `role: "seller"`, `sellerStatus: "pending"`.
+  These fields are `input: false` and are derived in a Better Auth
+  database hook from the transient `accountType` value, so clients
+  cannot forge them.
+- User document fields (collection `users`): `name`, `email`,
+  `emailVerified`, `profileImage`, `phone`, `address`, `businessName`,
+  `businessDescription`, `wishlist` (string array, starts `[]`),
+  `role`, `sellerStatus`, `isBanned`, `banReason`, `banExpires`,
+  `createdAt`, `updatedAt`.
 - Password policy (enforced on the server in a Better Auth hook, and
   mirrored in the form): at least 6 characters, one uppercase letter,
   one lowercase letter.
@@ -28,7 +38,7 @@ Better Auth (email/password, MongoDB adapter, JWT plugin).
   `GET /api/auth/token`) whose public keys are at `GET /api/auth/jwks`.
   The token payload is deliberately minimal (`sub`, `id`, `email`);
   the Express server verifies it via JWKS and loads role/sellerStatus/
-  banned fresh from MongoDB on every request.
+  isBanned fresh from MongoDB on every request.
 
 ## Run locally
 

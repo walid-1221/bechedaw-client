@@ -42,6 +42,14 @@ export const auth = betterAuth({
   },
 
   user: {
+    // Assignment schema: the collection is named "users", and Better
+    // Auth's built-in `image` field is stored as `profileImage`.
+    // App code (signUp, useSession) keeps using `image`; only the
+    // physical MongoDB field is profileImage.
+    modelName: "users",
+    fields: {
+      image: "profileImage",
+    },
     additionalFields: {
       // Transient registration choice sent by the register form.
       // input: true so sign-up may send it; returned: false so it is
@@ -67,11 +75,42 @@ export const auth = betterAuth({
         defaultValue: null,
         input: false,
       },
-      banned: {
+      isBanned: {
         type: "boolean",
         required: false,
         defaultValue: false,
         input: false,
+      },
+      // Profile fields the user may set at registration / via updateUser.
+      phone: {
+        type: "string",
+        required: false,
+        defaultValue: null,
+        input: true,
+      },
+      address: {
+        type: "string",
+        required: false,
+        defaultValue: null,
+        input: true,
+      },
+      businessName: {
+        type: "string",
+        required: false,
+        defaultValue: null,
+        input: true,
+      },
+      businessDescription: {
+        type: "string",
+        required: false,
+        defaultValue: null,
+        input: true,
+      },
+      wishlist: {
+        type: "string[]",
+        required: false,
+        defaultValue: [],
+        input: true,
       },
       banReason: {
         type: "string",
@@ -111,7 +150,7 @@ export const auth = betterAuth({
               ...rest,
               role: isSeller ? "seller" : "user",
               sellerStatus: isSeller ? "pending" : null,
-              banned: false,
+              isBanned: false,
               banReason: null,
               banExpires: null,
             },
@@ -128,7 +167,7 @@ export const auth = betterAuth({
               ? { _id: new ObjectId(user.id) }
               : { _id: user.id };
             await getDb()
-              .collection("user")
+              .collection("users")
               .updateOne(filter, { $unset: { accountType: "" } });
           } catch (error) {
             console.warn("Could not remove transient accountType field:", error.message);
@@ -160,7 +199,7 @@ export const auth = betterAuth({
       jwt: {
         // Keep authorization claims out of the token: the Express server
         // verifies the signature via JWKS, then loads the user (role,
-        // sellerStatus, banned) fresh from MongoDB for every request.
+        // sellerStatus, isBanned) fresh from MongoDB for every request.
         definePayload: ({ user }) => ({
           // A custom payload replaces the default one entirely, so set
           // sub explicitly — the Express server identifies the user by it.

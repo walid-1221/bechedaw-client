@@ -16,6 +16,10 @@ export default function RegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [businessName, setBusinessName] = useState("");
+  const [businessDescription, setBusinessDescription] = useState("");
   const [accountType, setAccountType] = useState("buy");
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState("");
@@ -69,11 +73,23 @@ export default function RegisterPage() {
       }
 
       setStep("Creating your account…");
+      // Optional profile fields are only sent when filled; the server
+      // defaults them to null. `image` is stored as profileImage
+      // (user.fields mapping in src/lib/auth.js). wishlist starts [].
+      const optional = {};
+      if (phone.trim()) optional.phone = phone.trim();
+      if (address.trim()) optional.address = address.trim();
+      if (businessName.trim()) optional.businessName = businessName.trim();
+      if (businessDescription.trim()) {
+        optional.businessDescription = businessDescription.trim();
+      }
+
       const { error: signUpError } = await signUp.email({
         name: name.trim(),
         email: email.trim(),
         password,
         image: imageUrl,
+        ...optional,
         // "buy" -> role "user"; "sell" -> role "seller", sellerStatus
         // "pending". Derived on the server in src/lib/auth.js.
         accountType,
@@ -165,6 +181,33 @@ export default function RegisterPage() {
           </div>
 
           <div>
+            <label htmlFor="phone" className={labelClass}>
+              Phone <span className="font-normal text-zinc-500">(optional)</span>
+            </label>
+            <input
+              id="phone"
+              type="tel"
+              className={inputClass}
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              autoComplete="tel"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="address" className={labelClass}>
+              Address <span className="font-normal text-zinc-500">(optional)</span>
+            </label>
+            <input
+              id="address"
+              className={inputClass}
+              value={address}
+              onChange={(event) => setAddress(event.target.value)}
+              autoComplete="street-address"
+            />
+          </div>
+
+          <div>
             <label htmlFor="image" className={labelClass}>
               Profile image <span className="font-normal text-zinc-500">(optional, uploaded via ImgBB)</span>
             </label>
@@ -230,6 +273,37 @@ export default function RegisterPage() {
               </label>
             </div>
           </fieldset>
+
+          {accountType === "sell" ? (
+            <>
+              <div>
+                <label htmlFor="businessName" className={labelClass}>
+                  Business name <span className="font-normal text-zinc-500">(optional)</span>
+                </label>
+                <input
+                  id="businessName"
+                  className={inputClass}
+                  value={businessName}
+                  onChange={(event) => setBusinessName(event.target.value)}
+                  autoComplete="organization"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="businessDescription" className={labelClass}>
+                  Business description{" "}
+                  <span className="font-normal text-zinc-500">(optional)</span>
+                </label>
+                <textarea
+                  id="businessDescription"
+                  className={inputClass}
+                  value={businessDescription}
+                  onChange={(event) => setBusinessDescription(event.target.value)}
+                  rows={3}
+                />
+              </div>
+            </>
+          ) : null}
 
           {error ? (
             <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
