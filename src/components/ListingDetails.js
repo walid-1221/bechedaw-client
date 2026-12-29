@@ -17,6 +17,8 @@ import {
 import { apiFetch, publicFetch } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import ListingCard, { formatDate, formatPrice } from "@/components/ListingCard";
+import WishlistButton from "@/components/WishlistButton";
+import ListingReviews, { Stars } from "@/components/ListingReviews";
 import MotionReveal from "@/components/MotionReveal";
 
 export default function ListingDetails() {
@@ -277,6 +279,7 @@ export default function ListingDetails() {
                   Buy Now — {formatPrice(listing.price)}
                 </Link>
               )}
+              {canBuy ? <WishlistButton listingId={listing.id} variant="button" /> : null}
               <Link
                 href="/contact"
                 className="mt-2.5 block rounded-full border border-stone-300 py-2.5 text-center text-sm font-semibold text-stone-700 transition hover:border-brand-600 hover:text-brand-800"
@@ -294,6 +297,17 @@ export default function ListingDetails() {
                 <p className="text-sm text-stone-500">
                   Approved seller · ID {String(listing.sellerId || "").slice(0, 8)}
                 </p>
+                {listing.sellerRating?.count > 0 ? (
+                  <p className="mt-1 flex items-center gap-1.5 text-sm">
+                    <Stars value={listing.sellerRating.averageRating} />
+                    <span className="font-semibold">{listing.sellerRating.averageRating}</span>
+                    <span className="text-stone-500">
+                      ({listing.sellerRating.count} review{listing.sellerRating.count === 1 ? "" : "s"})
+                    </span>
+                  </p>
+                ) : (
+                  <p className="mt-1 text-sm text-stone-500">No seller ratings yet</p>
+                )}
               </div>
             </section>
 
@@ -310,6 +324,8 @@ export default function ListingDetails() {
           </div>
         </MotionReveal>
       </div>
+
+      <ListingReviews listing={listing} />
 
       {related.length > 0 ? (
         <section className="mt-14">

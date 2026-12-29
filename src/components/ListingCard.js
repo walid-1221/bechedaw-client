@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Eye, MapPin, Sparkles, Tag } from "lucide-react";
+import WishlistButton from "@/components/WishlistButton";
 
 export function formatPrice(price) {
   const value = Number(price);
@@ -20,10 +21,11 @@ export function formatDate(value) {
 }
 
 /** Equal-size listing card used in every grid (home, browse, category). */
-export default function ListingCard({ listing, categoryName }) {
+export default function ListingCard({ listing, categoryName, onWishlistToggle }) {
   const image = listing.images?.[0];
 
   return (
+    <article className="relative h-full">
     <Link
       href={`/browse/${listing.id}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-600/40 hover:shadow-xl"
@@ -49,7 +51,7 @@ export default function ListingCard({ listing, categoryName }) {
           </span>
         ) : null}
         {listing.condition ? (
-          <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold capitalize text-stone-800 shadow-sm backdrop-blur">
+          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold capitalize text-stone-800 shadow-sm backdrop-blur">
             {listing.condition}
           </span>
         ) : null}
@@ -79,6 +81,8 @@ export default function ListingCard({ listing, categoryName }) {
         </div>
       </div>
     </Link>
+    <WishlistButton listingId={listing.id} onToggle={onWishlistToggle} />
+    </article>
   );
 }
 

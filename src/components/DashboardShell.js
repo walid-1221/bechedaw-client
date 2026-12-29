@@ -7,6 +7,7 @@ import {
   Bell,
   ArrowRight,
   FileCheck2,
+  Heart,
   Home,
   LayoutDashboard,
   LayoutGrid,
@@ -15,6 +16,7 @@ import {
   Plus,
   Settings,
   ShoppingBag,
+  Star,
   Store,
   TrendingUp,
   Users,
@@ -74,6 +76,8 @@ function navItemsFor(user) {
       { label: "Create Listing", href: "/dashboard/seller/create-listing", Icon: Plus },
       { label: "Sales", href: "/dashboard/seller/sales", Icon: TrendingUp },
       { label: "My Purchases", href: "/dashboard/seller/purchases", Icon: ShoppingBag },
+      { label: "My Wishlist", href: "/dashboard/user/wishlist", Icon: Heart },
+      { label: "My Reviews", href: "/dashboard/user/my-reviews", Icon: Star },
       { label: "My Orders", href: "/dashboard/user/orders", Icon: ListOrdered },
       { label: "Profile Settings", href: "/dashboard/user/profile-settings", Icon: Settings },
       { label: "Become a Seller", href: "/dashboard/user/become-seller", Icon: FileCheck2 },
@@ -85,6 +89,8 @@ function navItemsFor(user) {
     return [
       ...common,
       { label: "Seller Status", href: "/dashboard/user/become-seller", Icon: FileCheck2 },
+      { label: "My Wishlist", href: "/dashboard/user/wishlist", Icon: Heart },
+      { label: "My Reviews", href: "/dashboard/user/my-reviews", Icon: Star },
       { label: "My Orders", href: "/dashboard/user/orders", Icon: ListOrdered },
       { label: "Profile Settings", href: "/dashboard/user/profile-settings", Icon: Settings },
     ];
@@ -93,6 +99,8 @@ function navItemsFor(user) {
   return [
     ...common,
     { label: "Become a Seller", href: "/dashboard/user/become-seller", Icon: FileCheck2 },
+    { label: "My Wishlist", href: "/dashboard/user/wishlist", Icon: Heart },
+    { label: "My Reviews", href: "/dashboard/user/my-reviews", Icon: Star },
     { label: "My Orders", href: "/dashboard/user/orders", Icon: ListOrdered },
     { label: "Profile Settings", href: "/dashboard/user/profile-settings", Icon: Settings },
   ];
@@ -297,6 +305,8 @@ function pageTitle(pathname, user) {
   if (pathname.startsWith("/dashboard/seller/purchases")) return "My Purchases";
   if (pathname.startsWith("/dashboard/seller")) return "Seller Dashboard";
   if (pathname.startsWith("/dashboard/user/become-seller")) return "Become a Seller";
+  if (pathname.startsWith("/dashboard/user/wishlist")) return "My Wishlist";
+  if (pathname.startsWith("/dashboard/user/my-reviews")) return "My Reviews";
   if (pathname.startsWith("/dashboard/user/orders")) return "My Orders";
   if (pathname.startsWith("/dashboard/user/profile-settings")) return "Profile Settings";
   if (pathname.startsWith("/dashboard/user")) return "My Dashboard";

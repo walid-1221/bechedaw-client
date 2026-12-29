@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ListOrdered, Settings, Store } from "lucide-react";
+import { ArrowRight, Heart, ListOrdered, Settings, Star, Store } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
+import { apiFetch } from "@/lib/api";
 
 const cardClass =
   "flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl";
@@ -10,6 +12,24 @@ const cardClass =
 export default function UserDashboardPage() {
   const { data: session, isPending } = useSession();
   const user = session?.user;
+  const [wishlistCount, setWishlistCount] = useState(null);
+
+  useEffect(() => {
+    if (!user) return undefined;
+    let cancelled = false;
+    async function load() {
+      try {
+        const result = await apiFetch("/wishlist/me");
+        if (!cancelled) setWishlistCount(result.data?.count ?? 0);
+      } catch {
+        if (!cancelled) setWishlistCount(0);
+      }
+    }
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   if (isPending) {
     return <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:px-6"><p className="text-sm text-stone-500">Loading…</p></main>;
@@ -54,6 +74,23 @@ export default function UserDashboardPage() {
           <ListOrdered className="h-8 w-8 text-brand-700" />
           <h2 className="mt-3 font-bold">My Orders</h2>
           <p className="mt-1 text-sm text-stone-500">See the items you have bought here.</p>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">Go <ArrowRight className="h-4 w-4" /></span>
+        </Link>
+        <Link href="/dashboard/user/wishlist" className={cardClass}>
+          <Heart className="h-8 w-8 text-brand-700" />
+          <h2 className="mt-3 font-bold">
+            My Wishlist{" "}
+            <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-bold text-brand-800">
+              {wishlistCount === null ? "…" : wishlistCount}
+            </span>
+          </h2>
+          <p className="mt-1 text-sm text-stone-500">Listings you saved for later.</p>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">Go <ArrowRight className="h-4 w-4" /></span>
+        </Link>
+        <Link href="/dashboard/user/my-reviews" className={cardClass}>
+          <Star className="h-8 w-8 text-brand-700" />
+          <h2 className="mt-3 font-bold">My Reviews</h2>
+          <p className="mt-1 text-sm text-stone-500">Reviews you wrote for delivered orders.</p>
           <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">Go <ArrowRight className="h-4 w-4" /></span>
         </Link>
         <Link href="/dashboard/user/profile-settings" className={cardClass}>

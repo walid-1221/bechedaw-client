@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import FeaturedListings from "@/components/FeaturedListings";
 import CategoriesGrid from "@/components/CategoriesGrid";
+import Testimonials from "@/components/Testimonials";
 import MotionReveal from "@/components/MotionReveal";
 
 const STEPS = [
@@ -174,6 +175,9 @@ export default function HomePage() {
         </MotionReveal>
         <CategoriesGrid limit={6} />
       </section>
+
+      {/* Testimonials from the latest buyer reviews */}
+      <Testimonials />
 
       {/* Why choose us */}
       <section className="bg-stone-100">
