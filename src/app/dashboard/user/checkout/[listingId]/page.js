@@ -11,8 +11,8 @@ import { useToast } from "@/components/Toasts";
 import { formatBDT } from "@/components/ListingCard";
 
 const inputClass =
-  "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 dark:border-stone-700 dark:bg-stone-900";
-const labelClass = "block text-sm font-medium text-stone-700 dark:text-stone-200 mb-1.5";
+  "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
+const labelClass = "block text-sm font-medium text-stone-700 mb-1.5";
 
 export default function CheckoutPage() {
   const params = useParams();
@@ -120,18 +120,18 @@ export default function CheckoutPage() {
   if (loading) {
     return (
       <div className="grid items-start gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <div className="h-96 animate-pulse rounded-3xl bg-stone-200 dark:bg-stone-800" />
-        <div className="h-64 animate-pulse rounded-3xl bg-stone-200 dark:bg-stone-800" />
+        <div className="h-96 animate-pulse rounded-3xl bg-stone-200" />
+        <div className="h-64 animate-pulse rounded-3xl bg-stone-200" />
       </div>
     );
   }
 
   if (loadError || !listing) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center dark:border-stone-700 dark:bg-stone-900">
+      <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center">
         <PackageSearch className="h-12 w-12 text-brand-700" />
         <h1 className="text-lg font-semibold">This listing can&apos;t be purchased</h1>
-        <p className="max-w-sm text-sm text-red-600 dark:text-red-400">
+        <p className="max-w-sm text-sm text-red-600">
           {loadError || "Listing not found."}
         </p>
         <Link href="/browse" className="mt-2 rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600">
@@ -143,9 +143,9 @@ export default function CheckoutPage() {
 
   if (isOwn) {
     return (
-      <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center shadow-sm dark:border-stone-800 dark:bg-stone-900">
+      <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center shadow-sm">
         <h1 className="text-xl font-bold">You can&apos;t buy your own listing</h1>
-        <p className="mx-auto mt-2 max-w-md text-sm text-stone-500 dark:text-stone-400">
+        <p className="mx-auto mt-2 max-w-md text-sm text-stone-500">
           This is your listing. Head to My Listings to manage it.
         </p>
         <Link href="/dashboard/seller/listings" className="mt-5 inline-block rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600">
@@ -157,9 +157,9 @@ export default function CheckoutPage() {
 
   if (listing.sold || listing.status !== "approved") {
     return (
-      <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center shadow-sm dark:border-stone-800 dark:bg-stone-900">
+      <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center shadow-sm">
         <h1 className="text-xl font-bold">{listing.sold ? "This listing is sold" : "This listing isn't available"}</h1>
-        <p className="mx-auto mt-2 max-w-md text-sm text-stone-500 dark:text-stone-400">
+        <p className="mx-auto mt-2 max-w-md text-sm text-stone-500">
           {listing.sold
             ? "It has already been purchased by another buyer."
             : "Only approved listings can be purchased."}
@@ -174,7 +174,7 @@ export default function CheckoutPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold sm:text-3xl">Checkout</h1>
-      <p className="mt-1 flex items-center gap-1.5 text-sm text-stone-500 dark:text-stone-400">
+      <p className="mt-1 flex items-center gap-1.5 text-sm text-stone-500">
         <Lock className="h-4 w-4 text-brand-700" />
         Secure payment by Stripe · Currency BDT
       </p>
@@ -182,7 +182,7 @@ export default function CheckoutPage() {
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1.3fr_1fr]">
         <form
           onSubmit={onSubmit}
-          className="flex flex-col gap-4 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900"
+          className="flex flex-col gap-4 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm"
         >
           <h2 className="font-bold">Shipping address</h2>
 
@@ -220,7 +220,7 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          {formError ? <p className="text-sm text-red-600 dark:text-red-400">{formError}</p> : null}
+          {formError ? <p className="text-sm text-red-600">{formError}</p> : null}
 
           <Button type="submit" isDisabled={submitting} fullWidth>
             {submitting ? (
@@ -231,44 +231,44 @@ export default function CheckoutPage() {
               `Pay ${formatBDT(listing.price)} with Stripe`
             )}
           </Button>
-          <p className="flex items-start gap-1.5 text-xs text-stone-500 dark:text-stone-400">
+          <p className="flex items-start gap-1.5 text-xs text-stone-500">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" />
             The amount is taken from the listing price on our server. Use Stripe test
             card 4242 4242 4242 4242 in test mode.
           </p>
         </form>
 
-        <aside className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900">
+        <aside className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
           <h2 className="font-bold">Order summary</h2>
           <div className="mt-4 flex gap-3">
             {listing.images?.[0] ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={listing.images[0]} alt="" className="h-20 w-24 shrink-0 rounded-xl object-cover" />
             ) : (
-              <span className="h-20 w-24 shrink-0 rounded-xl bg-brand-50 dark:bg-stone-800" />
+              <span className="h-20 w-24 shrink-0 rounded-xl bg-brand-50" />
             )}
             <div className="min-w-0">
-              <Link href={`/browse/${listing.id}`} className="font-semibold hover:text-brand-800 hover:underline dark:hover:text-brand-500">
+              <Link href={`/browse/${listing.id}`} className="font-semibold hover:text-brand-800 hover:underline">
                 {listing.title}
               </Link>
-              <p className="mt-0.5 flex items-center gap-1 text-sm capitalize text-stone-500 dark:text-stone-400">
+              <p className="mt-0.5 flex items-center gap-1 text-sm capitalize text-stone-500">
                 <MapPin className="h-3.5 w-3.5" /> {listing.location} · {listing.condition}
               </p>
               <p className="mt-1 text-xs text-stone-400">Seller ID: {String(listing.sellerId || "").slice(0, 8)}…</p>
             </div>
           </div>
-          <dl className="mt-5 flex flex-col gap-2 border-t border-stone-100 pt-4 text-sm dark:border-stone-800">
+          <dl className="mt-5 flex flex-col gap-2 border-t border-stone-100 pt-4 text-sm">
             <div className="flex justify-between">
-              <dt className="text-stone-500 dark:text-stone-400">Item price</dt>
+              <dt className="text-stone-500">Item price</dt>
               <dd className="font-medium">{formatBDT(listing.price)}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-stone-500 dark:text-stone-400">Delivery</dt>
+              <dt className="text-stone-500">Delivery</dt>
               <dd className="font-medium">Calculated at handover</dd>
             </div>
-            <div className="flex justify-between border-t border-stone-100 pt-2 text-base dark:border-stone-800">
+            <div className="flex justify-between border-t border-stone-100 pt-2 text-base">
               <dt className="font-bold">Total (BDT)</dt>
-              <dd className="font-bold text-brand-700 dark:text-brand-500">{formatBDT(listing.price)}</dd>
+              <dd className="font-bold text-brand-700">{formatBDT(listing.price)}</dd>
             </div>
           </dl>
         </aside>

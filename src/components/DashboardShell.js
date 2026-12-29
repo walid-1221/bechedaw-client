@@ -16,6 +16,7 @@ import {
   Settings,
   ShoppingBag,
   Store,
+  TrendingUp,
   Users,
   X,
 } from "lucide-react";
@@ -60,6 +61,8 @@ function navItemsFor(user) {
       { label: "Listing Moderation", href: "/dashboard/admin/listings", Icon: Store },
       { label: "Seller Applications", href: "/dashboard/admin/seller-applications", Icon: FileCheck2 },
       { label: "Sellers & Users", href: "/dashboard/admin/sellers", Icon: Users },
+      { label: "Orders", href: "/dashboard/admin/orders", Icon: ShoppingBag },
+      { label: "Transactions", href: "/dashboard/admin/transactions", Icon: TrendingUp },
       { label: "Profile Settings", href: "/dashboard/user/profile-settings", Icon: Settings },
     ];
   }
@@ -69,6 +72,8 @@ function navItemsFor(user) {
       ...common,
       { label: "My Listings", href: "/dashboard/seller/listings", Icon: Store },
       { label: "Create Listing", href: "/dashboard/seller/create-listing", Icon: Plus },
+      { label: "Sales", href: "/dashboard/seller/sales", Icon: TrendingUp },
+      { label: "My Purchases", href: "/dashboard/seller/purchases", Icon: ShoppingBag },
       { label: "My Orders", href: "/dashboard/user/orders", Icon: ListOrdered },
       { label: "Profile Settings", href: "/dashboard/user/profile-settings", Icon: Settings },
       { label: "Become a Seller", href: "/dashboard/user/become-seller", Icon: FileCheck2 },
@@ -283,9 +288,13 @@ function pageTitle(pathname, user) {
   if (pathname.startsWith("/dashboard/admin/listings")) return "Listing Moderation";
   if (pathname.startsWith("/dashboard/admin/seller-applications")) return "Seller Applications";
   if (pathname.startsWith("/dashboard/admin/sellers")) return "Sellers & Users";
+  if (pathname.startsWith("/dashboard/admin/transactions")) return "Transactions";
+  if (pathname.startsWith("/dashboard/admin/orders")) return "Orders";
   if (pathname.startsWith("/dashboard/admin")) return "Admin Dashboard";
   if (pathname.startsWith("/dashboard/seller/create-listing")) return "Create Listing";
   if (pathname.startsWith("/dashboard/seller/listings")) return "My Listings";
+  if (pathname.startsWith("/dashboard/seller/sales")) return "Sales";
+  if (pathname.startsWith("/dashboard/seller/purchases")) return "My Purchases";
   if (pathname.startsWith("/dashboard/seller")) return "Seller Dashboard";
   if (pathname.startsWith("/dashboard/user/become-seller")) return "Become a Seller";
   if (pathname.startsWith("/dashboard/user/orders")) return "My Orders";
