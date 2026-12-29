@@ -14,9 +14,15 @@ Better Auth (email/password, MongoDB adapter, JWT plugin).
   code still uses `image` in signUp/session objects).
 - Client: `src/lib/auth-client.js` (`authClient`, `signIn`, `signUp`,
   `signOut`, `useSession`, plus the JWT plugin's `authClient.token()`).
-- Pages: `/register`, `/login`, `/logout`. The header shows the
-  signed-in user and a Logout link; the home page shows what the
-  Express server returns for `GET /api/me`.
+- Pages: `/register`, `/login`, `/logout`, and
+  `/dashboard/user/become-seller` (Become a Seller: submit business
+  name/description + NID document image via the ImgBB proxy, see your
+  application status — pending / approved / rejected with reason —
+  and recent decision notifications). The header shows the signed-in
+  user, a Become a Seller link, and Logout; the home page shows what
+  the Express server returns for `GET /api/me`. API calls from the
+  browser go through `src/lib/api.js`, which attaches a fresh JWT
+  (`authClient.token()`) as `Authorization: Bearer …`.
 - Register collects name, email, password, optional phone and address,
   an optional profile image (uploaded through the server-side
   `POST /api/profile-image` proxy to ImgBB, so `IMGBB_API_KEY` never

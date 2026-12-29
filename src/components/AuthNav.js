@@ -59,6 +59,9 @@ export default function AuthNav() {
           </span>
         </span>
       </div>
+      <Link href="/dashboard/user/become-seller" className="hidden hover:underline md:inline">
+        Become a Seller
+      </Link>
       <Link href="/logout" className="hover:underline">
         Logout
       </Link>
