@@ -18,7 +18,7 @@ export default function FeaturedListings() {
 
   useEffect(() => {
     let cancelled = false;
-    publicFetch("/listings?sort=views&limit=8")
+    publicFetch("/listings?featured=true&limit=8")   
       .then((json) => {
         if (!cancelled) setListings(json.data || []);
       })
