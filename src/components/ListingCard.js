@@ -6,6 +6,11 @@ export function formatPrice(price) {
   return Number.isFinite(value) ? `$${value.toLocaleString()}` : "—";
 }
 
+export function formatBDT(amount) {
+  const value = Number(amount);
+  return Number.isFinite(value) ? `BDT ${value.toLocaleString()}` : "—";
+}
+
 export function formatDate(value) {
   if (!value) return "";
   const date = new Date(value);

@@ -35,10 +35,10 @@ export default function LoginPage() {
       return;
     }
 
-    // Dashboard guards send signed-out visitors here with ?next=…;
-    // honor dashboard return paths, everything else goes home.
+    // Dashboard guards / Buy Now send signed-out visitors here with
+    // ?next=…; honor same-site return paths, everything else goes home.
     const next = new URLSearchParams(window.location.search).get("next");
-    router.push(next && next.startsWith("/dashboard") ? next : "/");
+    router.push(next && next.startsWith("/") && !next.startsWith("//") ? next : "/");
     router.refresh();
   }
 

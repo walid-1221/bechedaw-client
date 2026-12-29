@@ -138,6 +138,8 @@ export default function ListingDetails() {
   }
 
   const images = listing.images?.length ? listing.images : [];
+  const isOwnListing = session?.user?.id && String(session.user.id) === String(listing.sellerId);
+  const canBuy = listing.status === "approved" && !listing.sold && !isOwnListing;
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
@@ -169,6 +171,10 @@ export default function ListingDetails() {
               {listing.status !== "approved" ? (
                 <span className="absolute right-4 top-4 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold capitalize text-stone-900 shadow">
                   {listing.status}
+                </span>
+              ) : listing.sold ? (
+                <span className="absolute right-4 top-4 rounded-full bg-red-600 px-3 py-1 text-xs font-bold uppercase text-white shadow">
+                  Sold
                 </span>
               ) : null}
             </div>
@@ -232,9 +238,48 @@ export default function ListingDetails() {
                   <dd>{formatDate(listing.createdAt)}</dd>
                 </div>
               </dl>
+              {listing.sold ? (
+                <button
+                  type="button"
+                  disabled
+                  className="mt-6 block w-full cursor-not-allowed rounded-full bg-stone-300 py-3 text-center text-sm font-bold text-stone-600"
+                >
+                  Sold Out
+                </button>
+              ) : isOwnListing ? (
+                <button
+                  type="button"
+                  disabled
+                  className="mt-6 block w-full cursor-not-allowed rounded-full bg-stone-300 py-3 text-center text-sm font-bold text-stone-600"
+                >
+                  Your Listing
+                </button>
+              ) : !canBuy ? (
+                <button
+                  type="button"
+                  disabled
+                  className="mt-6 block w-full cursor-not-allowed rounded-full bg-stone-300 py-3 text-center text-sm font-bold text-stone-600"
+                >
+                  Not Available
+                </button>
+              ) : session?.user ? (
+                <Link
+                  href={`/dashboard/user/checkout/${listing.id}`}
+                  className="mt-6 block rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white shadow-sm transition hover:bg-brand-600"
+                >
+                  Buy Now — {formatPrice(listing.price)}
+                </Link>
+              ) : (
+                <Link
+                  href={`/login?next=${encodeURIComponent(`/dashboard/user/checkout/${listing.id}`)}`}
+                  className="mt-6 block rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white shadow-sm transition hover:bg-brand-600"
+                >
+                  Buy Now — {formatPrice(listing.price)}
+                </Link>
+              )}
               <Link
                 href="/contact"
-                className="mt-6 block rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white shadow-sm transition hover:bg-brand-600"
+                className="mt-2.5 block rounded-full border border-stone-300 py-2.5 text-center text-sm font-semibold text-stone-700 transition hover:border-brand-600 hover:text-brand-800"
               >
                 Contact Seller
               </Link>
