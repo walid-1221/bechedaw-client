@@ -42,7 +42,8 @@ font (Geist, loaded in the root layout).
   and “Explore Listings”, featured listings from
   `GET /listings?sort=views` with skeleton cards and an empty state,
   a four-step “How It Works”, popular categories (from
-  `GET /categories`, sorted by approved-listing count), “Why Choose
+  `GET /categories`, sorted by approved-listing count), buyer-review
+  **testimonials** (latest reviews from `GET /reviews`), “Why Choose
   Us”, and a seller call-to-action. Sections animate in with Motion
   (`src/components/MotionReveal.js`).
 - **Browse** (`/browse`, alias `/listings`; details at
@@ -56,7 +57,11 @@ font (Geist, loaded in the root layout).
   `/dashboard/user/checkout/:listingId` (shipping-address form →
   server creates the order and redirects to Stripe Checkout, BDT test
   mode; Stripe redirects back through the server callback to the
-  order page with `?payment=success|cancelled|failed`).
+  order page with `?payment=success|cancelled|failed`). Listing
+  details also show the seller's average rating, a **Save to
+  Wishlist** button (and heart buttons on every listing card), and a
+  reviews section — only the buyer of a delivered order can review,
+  once per order (`src/components/ListingReviews.js`).
 - **Categories** — `/categories` grid with approved-listing counts,
   and `/categories/:slug` pages browser preset to that category.
 - Static pages: `/about`, `/contact` (validated form UI), `/terms`,
@@ -94,13 +99,20 @@ font (Geist, loaded in the root layout).
     sellers are notified on approve/reject),
     `/dashboard/admin/seller-applications` (approve/reject with
     optional reason), `/dashboard/admin/sellers` (search/filter
-    users, approve/reject pending sellers, promote buyers),
+    users, approve/reject pending sellers, promote buyers,
+    suspend/reinstate sellers, per-seller profile/listings/sales
+    pages), `/dashboard/admin/users` + `/dashboard/admin/users/:id`
+    (search, ban/unban with reason, promote, activity stats and
+    recent orders), `/dashboard/admin/reviews` (remove reviews),
     `/dashboard/admin/orders` (search + status/buyer/seller filters,
     refunds with confirmation) and `/dashboard/admin/transactions`
-    (Stripe payment search/status filters).
-  - User: `/dashboard/user`, `/dashboard/user/orders` (empty state —
-    no orders API yet), `/dashboard/user/profile-settings` (updates
-    the Better Auth user, incl. optional ImgBB profile image).
+    (Stripe payment search/status filters). Shared admin user
+    actions live in `src/components/UserActions.js`.
+  - User: `/dashboard/user` (incl. wishlist count),
+    `/dashboard/user/orders`, `/dashboard/user/wishlist` (saved
+    listings with count, remove via the heart), `/dashboard/user/my-reviews`,
+    `/dashboard/user/profile-settings` (updates the Better Auth user,
+    incl. optional ImgBB profile image).
 - Feedback uses a small toast system (`src/components/Toasts.js`,
   mounted in the root layout) plus loading skeletons and empty
   states on every dashboard page; destructive/admin actions go
