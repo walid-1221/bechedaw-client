@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ToastProvider } from "@/components/Toasts";
+import BechedawAssistant from "@/components/BechedawAssistant";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -31,6 +32,7 @@ export default function RootLayout({ children }) {
           <Navbar />
           <div className="flex flex-1 flex-col">{children}</div>
           <Footer />
+          <BechedawAssistant />
         </ToastProvider>
       </body>
     </html>
