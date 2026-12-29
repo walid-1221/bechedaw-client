@@ -197,7 +197,7 @@ export default function ListingExplorer({
         >
           <option value="">Any condition</option>
           <option value="new">New</option>
-          <option value="used">Used</option>
+          <option value="like-new">Like new</option>
           <option value="refurbished">Refurbished</option>
         </select>
       </div>
