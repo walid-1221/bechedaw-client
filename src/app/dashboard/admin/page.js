@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, FileCheck2, LayoutGrid, Store, Users } from "lucide-react";
+import { ArrowRight, CreditCard, FileCheck2, LayoutGrid, ShoppingBag, Store, Users } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { apiFetch, publicFetch } from "@/lib/api";
 
@@ -20,19 +20,29 @@ export default function AdminDashboardPage() {
     let cancelled = false;
     async function load() {
       try {
-        const [listingsResult, pendingListingsResult, applicationsResult, categoriesResult] =
-          await Promise.all([
-            apiFetch("/admin/listings?limit=1"),
-            apiFetch("/admin/listings?status=pending&limit=1"),
-            apiFetch("/seller-applications?status=pending&limit=1"),
-            publicFetch("/categories"),
-          ]);
+        const [
+          listingsResult,
+          pendingListingsResult,
+          applicationsResult,
+          categoriesResult,
+          ordersResult,
+          transactionsResult,
+        ] = await Promise.all([
+          apiFetch("/admin/listings?limit=1"),
+          apiFetch("/admin/listings?status=pending&limit=1"),
+          apiFetch("/seller-applications?status=pending&limit=1"),
+          publicFetch("/categories"),
+          apiFetch("/admin/orders?limit=1"),
+          apiFetch("/admin/transactions?limit=1"),
+        ]);
         if (!cancelled) {
           setStats({
             listings: listingsResult.pagination?.total ?? 0,
             pendingListings: pendingListingsResult.pagination?.total ?? 0,
             pendingApplications: applicationsResult.pagination?.total ?? 0,
             categories: (categoriesResult.data || []).length,
+            orders: ordersResult.pagination?.total ?? 0,
+            transactions: transactionsResult.pagination?.total ?? 0,
           });
         }
       } catch (err) {
@@ -93,6 +103,22 @@ export default function AdminDashboardPage() {
       href: "/dashboard/admin/sellers",
       linkLabel: "Manage sellers",
     },
+    {
+      Icon: ShoppingBag,
+      title: "Orders",
+      value: stats?.orders,
+      text: "All marketplace orders and refunds",
+      href: "/dashboard/admin/orders",
+      linkLabel: "View orders",
+    },
+    {
+      Icon: CreditCard,
+      title: "Transactions",
+      value: stats?.transactions,
+      text: "Stripe payments across the marketplace",
+      href: "/dashboard/admin/transactions",
+      linkLabel: "View transactions",
+    },
   ];
 
   return (
@@ -101,7 +127,7 @@ export default function AdminDashboardPage() {
       <p className="mt-1 text-sm text-stone-500">Marketplace overview and quick links.</p>
       {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {cards.map((card) => (
           <Link key={card.title} href={card.href} className={cardClass}>
             <card.Icon className="h-8 w-8 text-brand-700" />
