@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Eye, PackageSearch, Trash2 } from "lucide-react";
+import { Eye, PackageSearch, Pencil, Plus, Trash2 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import { formatPrice } from "@/components/ListingCard";
+import ConfirmDialog from "@/components/ConfirmDialog";
+import { useToast } from "@/components/Toasts";
 
 const STATUS_STYLES = {
   pending: "bg-amber-100 text-amber-800",
@@ -15,14 +17,16 @@ const STATUS_STYLES = {
 
 export default function MyListingsPage() {
   const { data: session, isPending } = useSession();
+  const toast = useToast();
   const user = session?.user;
   const [listings, setListings] = useState(null);
   const [error, setError] = useState("");
+  const [toDelete, setToDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
-
     async function load() {
       try {
         const result = await apiFetch("/my-listings?limit=100");
@@ -34,42 +38,60 @@ export default function MyListingsPage() {
         }
       }
     }
-
     load();
     return () => {
       cancelled = true;
     };
   }, [user]);
 
-  async function onDelete(listing) {
-    if (!window.confirm(`Delete "${listing.title}"? This cannot be undone.`)) return;
+  async function onDeleteConfirmed() {
+    if (!toDelete) return;
+    setDeleting(true);
     try {
-      await apiFetch(`/listings/${listing.id}`, { method: "DELETE" });
-      setListings((prev) => (prev || []).filter((item) => item.id !== listing.id));
+      await apiFetch(`/listings/${toDelete.id}`, { method: "DELETE" });
+      setListings((prev) => (prev || []).filter((item) => item.id !== toDelete.id));
+      toast.success("Your listing was deleted.", "Listing deleted");
+      setToDelete(null);
     } catch (err) {
-      setError(err.message || "Could not delete this listing.");
+      toast.error(err.message || "Could not delete this listing.");
+    } finally {
+      setDeleting(false);
     }
   }
 
   if (isPending) {
-    return <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:px-6"><p className="text-sm text-stone-500">Loading…</p></main>;
+    return <p className="text-sm text-stone-500">Loading…</p>;
   }
 
   if (!user) {
     return (
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:px-6">
-        <h1 className="text-3xl font-bold">My Listings</h1>
+      <div>
+        <h1 className="text-2xl font-bold sm:text-3xl">My Listings</h1>
         <p className="mt-3 text-sm text-stone-600">
           Please <Link href="/login" className="underline">log in</Link> to see your listings.
         </p>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 lg:py-14">
-      <h1 className="text-3xl font-bold">My Listings</h1>
-      <p className="mt-2 text-sm text-stone-500">All of your listings and their approval status.</p>
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold sm:text-3xl">My Listings</h1>
+          <p className="mt-1 text-sm text-stone-500">
+            All of your listings with their approval status and views.
+          </p>
+        </div>
+        {user.sellerStatus === "approved" ? (
+          <Link
+            href="/dashboard/seller/create-listing"
+            className="inline-flex items-center gap-1.5 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600"
+          >
+            <Plus className="h-4 w-4" /> Create Listing
+          </Link>
+        ) : null}
+      </div>
 
       {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
 
@@ -84,11 +106,15 @@ export default function MyListingsPage() {
           <PackageSearch className="h-12 w-12 text-brand-700" />
           <h2 className="text-lg font-semibold">No listings yet</h2>
           <p className="max-w-sm text-sm text-stone-500">
-            Once your seller account is approved, listings you create will appear here.
+            {user.sellerStatus === "approved"
+              ? "Create your first listing and it will appear here for approval."
+              : "Once your seller account is approved, listings you create will appear here."}
           </p>
-          <Link href="/browse" className="mt-2 rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600">
-            Browse listings
-          </Link>
+          {user.sellerStatus === "approved" ? (
+            <Link href="/dashboard/seller/create-listing" className="mt-2 rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600">
+              Create a listing
+            </Link>
+          ) : null}
         </div>
       ) : (
         <ul className="mt-6 flex flex-col gap-3">
@@ -109,23 +135,43 @@ export default function MyListingsPage() {
                 </Link>
                 <p className="text-sm text-stone-500">
                   {formatPrice(listing.price)} · {listing.location} ·{" "}
-                  <span className="inline-flex items-center gap-1"><Eye className="h-3.5 w-3.5" />{listing.views || 0}</span>
+                  <span className="inline-flex items-center gap-1"><Eye className="h-3.5 w-3.5" />{listing.views || 0} views</span>
+                  {listing.featured ? " · Featured" : ""}
                 </p>
               </div>
               <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${STATUS_STYLES[listing.status] || ""}`}>
                 {listing.status}
               </span>
-              <button
-                type="button"
-                onClick={() => onDelete(listing)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 px-3.5 py-1.5 text-sm font-medium text-red-600 transition hover:border-red-400 hover:bg-red-50"
-              >
-                <Trash2 className="h-4 w-4" /> Delete
-              </button>
+              <span className="flex gap-2">
+                <Link
+                  href={`/dashboard/seller/listings/${listing.id}/edit`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 px-3.5 py-1.5 text-sm font-medium transition hover:border-brand-600 hover:text-brand-800"
+                >
+                  <Pencil className="h-4 w-4" /> Edit
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setToDelete(listing)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 px-3.5 py-1.5 text-sm font-medium text-red-600 transition hover:border-red-400 hover:bg-red-50"
+                >
+                  <Trash2 className="h-4 w-4" /> Delete
+                </button>
+              </span>
             </li>
           ))}
         </ul>
       )}
-    </main>
+
+      <ConfirmDialog
+        open={!!toDelete}
+        title="Delete this listing?"
+        message={toDelete ? `"${toDelete.title}" will be permanently deleted. This cannot be undone.` : ""}
+        confirmLabel="Delete listing"
+        destructive
+        loading={deleting}
+        onCancel={() => setToDelete(null)}
+        onConfirm={onDeleteConfirmed}
+      />
+    </div>
   );
 }

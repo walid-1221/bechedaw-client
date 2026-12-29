@@ -27,7 +27,7 @@ export default function LogoutPage() {
       <h1 className="text-2xl font-bold">
         {done ? "You have been logged out" : "Logging out…"}
       </h1>
-      <p className="text-sm text-zinc-500ext-zinc-400">
+      <p className="text-sm text-zinc-500">
         Your session has ended. See you again soon.
       </p>
       <div className="flex gap-4 text-sm">

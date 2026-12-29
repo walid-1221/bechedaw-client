@@ -54,14 +54,40 @@ font (Geist, loaded in the root layout).
   related listings.
 - **Categories** — `/categories` grid with approved-listing counts,
   and `/categories/:slug` pages browser preset to that category.
-- Static pages: `/about`, `/contact` (validated form UI), `/terms`.
-  Minimal dashboard landings exist for every dropdown destination:
-  `/dashboard/user`, `/dashboard/user/orders` (empty state — no
-  orders API yet), `/dashboard/user/profile-settings` (updates the
-  Better Auth user, incl. optional ImgBB profile image),
-  `/dashboard/seller`, `/dashboard/seller/listings` (own listings
-  from `GET /my-listings`, with delete), and `/dashboard/admin`
-  (totals from the admin APIs).
+- Static pages: `/about`, `/contact` (validated form UI), `/terms`,
+  plus `/unauthorized` and a global 404 page (`src/app/not-found.js`).
+- **Dashboards** share a responsive layout (`src/components/DashboardShell.js`,
+  applied by `src/app/dashboard/layout.js`): a role-specific sidebar
+  (mobile drawer) and a sticky header with the page title, a
+  notifications bell (unread badge, mark-read), and the user profile
+  chip. Pages are role-protected **without bouncing logged-in users
+  to /login on refresh** — the shell waits for the session to resolve
+  before redirecting (signed-out → `/login?next=…`, wrong role →
+  `/unauthorized`), and pending sellers hitting seller pages see a
+  status page instead of seller tools.
+  - Seller: `/dashboard/seller` (status-count stats),
+    `/dashboard/seller/create-listing` and
+    `/dashboard/seller/listings/:id/edit` (shared `ListingForm`:
+    title, description, category, condition, price, location,
+    multiple images uploaded via the ImgBB proxy, max 10),
+    `/dashboard/seller/listings` (status + views, edit link, delete
+    with a confirmation dialog).
+  - Admin: `/dashboard/admin` (totals + quick links),
+    `/dashboard/admin/categories` (create/edit/delete with
+    confirmation; delete is blocked by the API while listings exist),
+    `/dashboard/admin/listings` (search + status/category/sort
+    filters, pagination, approve/reject-with-confirm/feature/remove —
+    sellers are notified on approve/reject),
+    `/dashboard/admin/seller-applications` (approve/reject with
+    optional reason), `/dashboard/admin/sellers` (search/filter
+    users, approve/reject pending sellers, promote buyers).
+  - User: `/dashboard/user`, `/dashboard/user/orders` (empty state —
+    no orders API yet), `/dashboard/user/profile-settings` (updates
+    the Better Auth user, incl. optional ImgBB profile image).
+- Feedback uses a small toast system (`src/components/Toasts.js`,
+  mounted in the root layout) plus loading skeletons and empty
+  states on every dashboard page; destructive/admin actions go
+  through `src/components/ConfirmDialog.js`.
 - Listing cards are equal-size in every grid (`src/components/ListingCard.js`:
   fixed image ratio, clamped title area, price pinned to the bottom)
   with hover lift/shadow/image-zoom effects. The temporary
