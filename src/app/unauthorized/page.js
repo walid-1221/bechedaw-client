@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ShieldAlert } from "lucide-react";
 
 export const metadata = {
-  title: "Unauthorized — TradeNest",
+  title: "Unauthorized — Bechedaw.com",
   description: "You don't have access to this page.",
 };
 

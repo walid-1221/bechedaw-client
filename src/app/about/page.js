@@ -3,8 +3,8 @@ import { ArrowRight, BadgeDollarSign, ShieldCheck, ShoppingBag } from "lucide-re
 import MotionReveal from "@/components/MotionReveal";
 
 export const metadata = {
-  title: "About Us — TradeNest",
-  description: "Learn what TradeNest is and how our verified marketplace works.",
+  title: "About Us — Bechedaw.com",
+  description: "Learn what Bechedaw.com is and how our verified marketplace works.",
 };
 
 const VALUES = [
@@ -21,7 +21,7 @@ const VALUES = [
   {
     Icon: ShoppingBag,
     title: "Built for everyone",
-    text: "Whether you are clearing space at home or hunting for your next great find, TradeNest keeps it simple.",
+    text: "Whether you are clearing space at home or hunting for your next great find, Bechedaw.com keeps it simple.",
   },
 ];
 
@@ -35,7 +35,7 @@ export default function AboutPage() {
           </p>
           <h1 className="mt-2 text-4xl font-bold tracking-tight">A marketplace built on trust</h1>
           <p className="mt-4 leading-relaxed text-stone-600">
-            TradeNest helps people buy and sell quality items safely. Anyone can
+            Bechedaw.com helps people buy and sell quality items safely. Anyone can
             browse our categories and listings, and every seller goes through a
             verification step — business details and an ID document reviewed by
             our team — before they can list anything. Every listing is reviewed

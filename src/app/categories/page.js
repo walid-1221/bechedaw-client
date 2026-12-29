@@ -2,8 +2,8 @@ import CategoriesGrid from "@/components/CategoriesGrid";
 import MotionReveal from "@/components/MotionReveal";
 
 export const metadata = {
-  title: "Categories — TradeNest",
-  description: "Browse listings by category on TradeNest.",
+  title: "Categories — Bechedaw.com",
+  description: "Browse listings by category on Bechedaw.com.",
 };
 
 export default function CategoriesPage() {

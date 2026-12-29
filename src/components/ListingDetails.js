@@ -245,7 +245,7 @@ export default function ListingDetails() {
                 <Store className="h-6 w-6" />
               </span>
               <div>
-                <p className="font-semibold">TradeNest Seller</p>
+                <p className="font-semibold">Bechedaw.com Seller</p>
                 <p className="text-sm text-stone-500">
                   Approved seller · ID {String(listing.sellerId || "").slice(0, 8)}
                 </p>

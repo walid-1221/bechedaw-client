@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "TradeNest — Buy & Sell Quality Items",
+  title: "Bechedaw.com — Buy & Sell Quality Items",
   description:
-    "TradeNest is a marketplace to buy and sell quality items through verified sellers. Browse listings, popular categories, and become a seller.",
+    "Bechedaw.com is a marketplace to buy and sell quality items through verified sellers. Browse listings, popular categories, and become a seller.",
 };
 
 export default function RootLayout({ children }) {

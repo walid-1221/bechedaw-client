@@ -46,10 +46,10 @@ function LinkedInLogo({ className = "h-4 w-4" }) {
 }
 
 const SOCIALS = [
-  { label: "TradeNest on X", href: "https://x.com", Icon: XLogo },
-  { label: "TradeNest on Facebook", href: "https://facebook.com", Icon: FacebookLogo },
-  { label: "TradeNest on Instagram", href: "https://instagram.com", Icon: InstagramLogo },
-  { label: "TradeNest on LinkedIn", href: "https://linkedin.com", Icon: LinkedInLogo },
+  { label: "Bechedaw.com on X", href: "https://x.com", Icon: XLogo },
+  { label: "Bechedaw.com on Facebook", href: "https://facebook.com", Icon: FacebookLogo },
+  { label: "Bechedaw.com on Instagram", href: "https://instagram.com", Icon: InstagramLogo },
+  { label: "Bechedaw.com on LinkedIn", href: "https://linkedin.com", Icon: LinkedInLogo },
 ];
 
 export default function Footer() {
@@ -65,7 +65,7 @@ export default function Footer() {
       setError("Please enter a valid email address.");
       return;
     }
-    setMessage("Thanks for subscribing — welcome to TradeNest deals!");
+    setMessage("Thanks for subscribing — welcome to Bechedaw.com deals!");
     setEmail("");
   }
 
@@ -81,7 +81,7 @@ export default function Footer() {
               <ShoppingBag className="h-5 w-5" />
             </span>
             <span className="text-lg font-bold tracking-tight text-white">
-              Trade<span className="text-brand-500">Nest</span>
+              Bechedaw<span className="text-brand-500">.com</span>
             </span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-stone-400">
@@ -130,7 +130,7 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-2">
               <Mail className="h-4 w-4 shrink-0 text-brand-500" />
-              <a href="mailto:hello@tradenest.example" className="hover:text-brand-500">hello@tradenest.example</a>
+              <a href="mailto:hello@bechedaw.com" className="hover:text-brand-500">hello@bechedaw.com</a>
             </li>
             <li className="flex items-center gap-2">
               <Phone className="h-4 w-4 shrink-0 text-brand-500" /> +880 1234-567890
@@ -180,7 +180,7 @@ export default function Footer() {
 
       <div className="border-t border-stone-800">
         <p className="mx-auto w-full max-w-7xl px-4 py-5 text-center text-sm text-stone-500 sm:px-6 lg:px-8">
-          © {new Date().getFullYear()} TradeNest. All rights reserved. Made for Assignment 10.
+          © {new Date().getFullYear()} Bechedaw.com. All rights reserved. Made for Assignment 10.
         </p>
       </div>
     </footer>

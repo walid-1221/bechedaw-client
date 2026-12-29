@@ -1,14 +1,14 @@
 import MotionReveal from "@/components/MotionReveal";
 
 export const metadata = {
-  title: "Terms & Conditions — TradeNest",
-  description: "The terms for using the TradeNest marketplace.",
+  title: "Terms & Conditions — Bechedaw.com",
+  description: "The terms for using the Bechedaw.com marketplace.",
 };
 
 const SECTIONS = [
   {
     title: "1. Accounts",
-    body: "You must register with accurate information (name, email and password) to buy or sell. You are responsible for keeping your credentials safe and for activity under your account. TradeNest may suspend accounts that provide false information or misuse the platform.",
+    body: "You must register with accurate information (name, email and password) to buy or sell. You are responsible for keeping your credentials safe and for activity under your account. Bechedaw.com may suspend accounts that provide false information or misuse the platform.",
   },
   {
     title: "2. Sellers and listings",
@@ -16,7 +16,7 @@ const SECTIONS = [
   },
   {
     title: "3. Buying and meeting",
-    body: "TradeNest connects buyers and sellers. Buyers should inspect items before paying and meet in a safe, public place where possible. Never send advance payment by gift card or wire transfer to a stranger.",
+    body: "Bechedaw.com connects buyers and sellers. Buyers should inspect items before paying and meet in a safe, public place where possible. Never send advance payment by gift card or wire transfer to a stranger.",
   },
   {
     title: "4. Prohibited behaviour",
@@ -24,11 +24,11 @@ const SECTIONS = [
   },
   {
     title: "5. Content and images",
-    body: "By uploading photos (including profile and document images via our image proxy) you confirm you have the right to use them for your listings and profile on TradeNest.",
+    body: "By uploading photos (including profile and document images via our image proxy) you confirm you have the right to use them for your listings and profile on Bechedaw.com.",
   },
   {
     title: "6. Changes to these terms",
-    body: "We may update these terms from time to time. Continued use of TradeNest after changes are posted counts as acceptance of the updated terms.",
+    body: "We may update these terms from time to time. Continued use of Bechedaw.com after changes are posted counts as acceptance of the updated terms.",
   },
 ];
 
@@ -42,7 +42,7 @@ export default function TermsPage() {
           </p>
           <h1 className="mt-2 text-4xl font-bold tracking-tight">Terms &amp; Conditions</h1>
           <p className="mt-3 text-stone-600">
-            Welcome to TradeNest. By using this site you agree to the terms below.
+            Welcome to Bechedaw.com. By using this site you agree to the terms below.
           </p>
         </div>
       </MotionReveal>

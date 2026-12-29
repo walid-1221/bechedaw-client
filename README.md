@@ -1,4 +1,4 @@
-# Assignment 10 — Client
+# Bechedaw.com — Client (Assignment 10)
 
 Next.js (App Router, JavaScript) + Tailwind CSS v4 + HeroUI v3 +
 Better Auth (email/password, MongoDB adapter, JWT plugin) + Motion

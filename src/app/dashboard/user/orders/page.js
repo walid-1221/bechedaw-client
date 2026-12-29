@@ -11,7 +11,7 @@ export default function MyOrdersPage() {
           <ListOrdered className="h-12 w-12 text-brand-700" />
           <h2 className="text-lg font-semibold">No orders yet</h2>
           <p className="max-w-sm text-sm text-stone-500">
-            When you buy an item on TradeNest, your orders will appear here.
+            When you buy an item on Bechedaw.com, your orders will appear here.
             Start by browsing what&apos;s available.
           </p>
           <Link

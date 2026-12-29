@@ -117,7 +117,7 @@ function SidebarNav({ user, pathname, onNavigate }) {
         ))}
       </div>
       <div className="mt-auto rounded-2xl bg-brand-50 p-4">
-        <p className="text-sm font-bold text-brand-900">TradeNest seller hub</p>
+        <p className="text-sm font-bold text-brand-900">Bechedaw.com seller hub</p>
         <p className="mt-1 text-xs leading-relaxed text-stone-600">
           {user.role === "seller" && user.sellerStatus === "approved"
             ? "Post listings, track views, and grow your sales."

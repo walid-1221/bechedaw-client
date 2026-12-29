@@ -76,7 +76,7 @@ export default function HomePage() {
               Turn unused items into income today
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-50/90 sm:text-lg">
-              TradeNest is the marketplace where verified sellers list quality
+              Bechedaw.com is the marketplace where verified sellers list quality
               products and buyers discover great deals — electronics, fashion,
               vehicles and more, all in one place.
             </p>
@@ -181,7 +181,7 @@ export default function HomePage() {
           <MotionReveal>
             <div className="mb-10 text-center">
               <p className="text-sm font-bold uppercase tracking-wider text-brand-700">
-                Why TradeNest
+                Why Bechedaw.com
               </p>
               <h2 className="mt-1 text-3xl font-bold tracking-tight">Why Choose Us</h2>
             </div>

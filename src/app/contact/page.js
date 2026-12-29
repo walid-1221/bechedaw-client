@@ -10,7 +10,7 @@ const labelClass = "block text-sm font-medium text-stone-700 mb-1.5";
 
 const INFO = [
   { Icon: MapPin, label: "Address", value: "123 Market Street, Dhaka, Bangladesh" },
-  { Icon: Mail, label: "Email", value: "hello@tradenest.example" },
+  { Icon: Mail, label: "Email", value: "hello@bechedaw.com" },
   { Icon: Phone, label: "Phone", value: "+880 1234-567890" },
   { Icon: Clock, label: "Support hours", value: "Saturday–Thursday, 9 AM – 8 PM" },
 ];
@@ -47,7 +47,7 @@ export default function ContactPage() {
           </p>
           <h1 className="mt-2 text-4xl font-bold tracking-tight">Contact Us</h1>
           <p className="mt-3 text-stone-600">
-            Questions about a listing, your account, or selling on TradeNest?
+            Questions about a listing, your account, or selling on Bechedaw.com?
             Send us a message and we&apos;ll reply within one working day.
           </p>
         </div>
