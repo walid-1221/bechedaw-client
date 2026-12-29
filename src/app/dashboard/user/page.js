@@ -177,7 +177,7 @@ export default function UserDashboardPage() {
             <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-bold">Recent reviews</h2>
-                <Link href="/dashboard/user/my-reviews" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
+                <Link href="/dashboard/user/reviews" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
                   My reviews <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -233,13 +233,13 @@ export default function UserDashboardPage() {
           <p className="mt-1 text-sm text-stone-500">Listings you saved for later.</p>
           <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">Go <ArrowRight className="h-4 w-4" /></span>
         </Link>
-        <Link href="/dashboard/user/my-reviews" className={cardClass}>
+        <Link href="/dashboard/user/reviews" className={cardClass}>
           <Star className="h-8 w-8 text-brand-700" />
           <h2 className="mt-3 font-bold">My Reviews</h2>
           <p className="mt-1 text-sm text-stone-500">Reviews you wrote for delivered orders.</p>
           <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">Go <ArrowRight className="h-4 w-4" /></span>
         </Link>
-        <Link href="/dashboard/user/profile-settings" className={cardClass}>
+        <Link href="/dashboard/user/profile" className={cardClass}>
           <Settings className="h-8 w-8 text-brand-700" />
           <h2 className="mt-3 font-bold">Profile Settings</h2>
           <p className="mt-1 text-sm text-stone-500">Update your name, phone, address and business info.</p>

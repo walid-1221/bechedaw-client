@@ -210,8 +210,9 @@ export default function ListingForm({ initialListing = null, submitLabel, onSubm
             className={inputClass}
           >
             <option value="new">New</option>
-            <option value="like-new">Like new</option> 
-           <option value="refurbished">Refurbished</option>
+            <option value="like-new">Like new</option>
+            <option value="used">Used</option>
+            <option value="refurbished">Refurbished</option>
           </select>
         </div>
       </div>

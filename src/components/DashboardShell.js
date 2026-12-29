@@ -67,7 +67,7 @@ function navItemsFor(user) {
       { label: "Transactions", href: "/dashboard/admin/transactions", Icon: TrendingUp },
       { label: "Users", href: "/dashboard/admin/users", Icon: Users },
       { label: "Reviews", href: "/dashboard/admin/reviews", Icon: Star },
-      { label: "Profile Settings", href: "/dashboard/user/profile-settings", Icon: Settings },
+      { label: "Profile Settings", href: "/dashboard/user/profile", Icon: Settings },
     ];
   }
 
@@ -75,13 +75,14 @@ function navItemsFor(user) {
     return [
       ...common,
       { label: "My Listings", href: "/dashboard/seller/listings", Icon: Store },
-      { label: "Create Listing", href: "/dashboard/seller/create-listing", Icon: Plus },
+      { label: "Create Listing", href: "/dashboard/seller/listings/create", Icon: Plus },
+      { label: "Seller Profile", href: "/dashboard/seller/profile", Icon: Store },
       { label: "Sales", href: "/dashboard/seller/sales", Icon: TrendingUp },
       { label: "My Purchases", href: "/dashboard/seller/purchases", Icon: ShoppingBag },
       { label: "My Wishlist", href: "/dashboard/user/wishlist", Icon: Heart },
-      { label: "My Reviews", href: "/dashboard/user/my-reviews", Icon: Star },
+      { label: "My Reviews", href: "/dashboard/user/reviews", Icon: Star },
       { label: "My Orders", href: "/dashboard/user/orders", Icon: ListOrdered },
-      { label: "Profile Settings", href: "/dashboard/user/profile-settings", Icon: Settings },
+      { label: "Profile Settings", href: "/dashboard/user/profile", Icon: Settings },
       { label: "Become a Seller", href: "/dashboard/user/become-seller", Icon: FileCheck2 },
     ];
   }
@@ -92,9 +93,9 @@ function navItemsFor(user) {
       ...common,
       { label: "Seller Status", href: "/dashboard/user/become-seller", Icon: FileCheck2 },
       { label: "My Wishlist", href: "/dashboard/user/wishlist", Icon: Heart },
-      { label: "My Reviews", href: "/dashboard/user/my-reviews", Icon: Star },
+      { label: "My Reviews", href: "/dashboard/user/reviews", Icon: Star },
       { label: "My Orders", href: "/dashboard/user/orders", Icon: ListOrdered },
-      { label: "Profile Settings", href: "/dashboard/user/profile-settings", Icon: Settings },
+      { label: "Profile Settings", href: "/dashboard/user/profile", Icon: Settings },
     ];
   }
 
@@ -102,9 +103,9 @@ function navItemsFor(user) {
     ...common,
     { label: "Become a Seller", href: "/dashboard/user/become-seller", Icon: FileCheck2 },
     { label: "My Wishlist", href: "/dashboard/user/wishlist", Icon: Heart },
-    { label: "My Reviews", href: "/dashboard/user/my-reviews", Icon: Star },
+    { label: "My Reviews", href: "/dashboard/user/reviews", Icon: Star },
     { label: "My Orders", href: "/dashboard/user/orders", Icon: ListOrdered },
-    { label: "Profile Settings", href: "/dashboard/user/profile-settings", Icon: Settings },
+    { label: "Profile Settings", href: "/dashboard/user/profile", Icon: Settings },
   ];
 }
 
@@ -303,16 +304,17 @@ function pageTitle(pathname, user) {
   if (pathname.startsWith("/dashboard/admin/users")) return "Users";
   if (pathname.startsWith("/dashboard/admin/orders")) return "Orders";
   if (pathname.startsWith("/dashboard/admin")) return "Admin Dashboard";
-  if (pathname.startsWith("/dashboard/seller/create-listing")) return "Create Listing";
+  if (pathname.startsWith("/dashboard/seller/listings/create")) return "Create Listing";
   if (pathname.startsWith("/dashboard/seller/listings")) return "My Listings";
+  if (pathname.startsWith("/dashboard/seller/profile")) return "Seller Profile";
   if (pathname.startsWith("/dashboard/seller/sales")) return "Sales";
   if (pathname.startsWith("/dashboard/seller/purchases")) return "My Purchases";
   if (pathname.startsWith("/dashboard/seller")) return "Seller Dashboard";
   if (pathname.startsWith("/dashboard/user/become-seller")) return "Become a Seller";
   if (pathname.startsWith("/dashboard/user/wishlist")) return "My Wishlist";
-  if (pathname.startsWith("/dashboard/user/my-reviews")) return "My Reviews";
+  if (pathname.startsWith("/dashboard/user/reviews")) return "My Reviews";
   if (pathname.startsWith("/dashboard/user/orders")) return "My Orders";
-  if (pathname.startsWith("/dashboard/user/profile-settings")) return "Profile Settings";
+  if (pathname.startsWith("/dashboard/user/profile")) return "Profile Settings";
   if (pathname.startsWith("/dashboard/user")) return "My Dashboard";
   if (pathname === "/dashboard") return "Dashboard";
   return user ? roleLabel(user) : "Dashboard";
@@ -407,7 +409,7 @@ export default function DashboardShell({ children }) {
           <div className="ml-auto flex items-center gap-2.5 sm:gap-3">
             <NotificationsBell user={user} />
             <Link
-              href="/dashboard/user/profile-settings"
+              href="/dashboard/user/profile"
               className="flex items-center gap-2.5 rounded-full border border-stone-200 bg-white py-1 pl-1 pr-3 transition hover:border-brand-600"
             >
               {user.image ? (

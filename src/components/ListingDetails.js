@@ -165,7 +165,7 @@ export default function ListingDetails() {
                   <Tag className="h-20 w-20 opacity-50" />
                 </div>
               )}
-              {listing.featured ? (
+              {listing.isFeatured ? (
                 <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-accent-400 px-3 py-1 text-xs font-bold text-stone-900 shadow">
                   <Sparkles className="h-3.5 w-3.5" /> Featured
                 </span>

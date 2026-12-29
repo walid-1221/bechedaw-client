@@ -189,7 +189,7 @@ export default function SellerDashboardPage() {
               <h2 className="mt-3 font-bold">My Listings</h2>
               <p className="mt-1 text-sm text-stone-500">All your listings with status and views. Edit or delete anytime.</p>
             </Link>
-            <Link href="/dashboard/seller/create-listing" className={cardClass}>
+            <Link href="/dashboard/seller/listings/create" className={cardClass}>
               <Plus className="h-8 w-8 text-brand-700" />
               <h2 className="mt-3 font-bold">Create Listing</h2>
               <p className="mt-1 text-sm text-stone-500">Post a new item for admin approval and buyers.</p>

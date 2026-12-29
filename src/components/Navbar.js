@@ -227,7 +227,7 @@ export default function Navbar() {
                     <Link href="/dashboard/user/orders" className={dropdownItemClass} onClick={() => setDropdownOpen(false)}>
                       <ListOrdered className="h-4 w-4" /> My Orders
                     </Link>
-                    <Link href="/dashboard/user/profile-settings" className={dropdownItemClass} onClick={() => setDropdownOpen(false)}>
+                    <Link href="/dashboard/user/profile" className={dropdownItemClass} onClick={() => setDropdownOpen(false)}>
                       <Settings className="h-4 w-4" /> Profile Settings
                     </Link>
                     <Link href="/logout" className={`${dropdownItemClass} text-red-600 hover:bg-red-50 hover:text-red-700`} onClick={() => setDropdownOpen(false)}>
@@ -296,7 +296,7 @@ export default function Navbar() {
               <Link href="/dashboard/user/orders" className={dropdownItemClass}>
                 <ListOrdered className="h-4 w-4" /> My Orders
               </Link>
-              <Link href="/dashboard/user/profile-settings" className={dropdownItemClass}>
+              <Link href="/dashboard/user/profile" className={dropdownItemClass}>
                 <Settings className="h-4 w-4" /> Profile Settings
               </Link>
               <Link href="/logout" className={`${dropdownItemClass} text-red-600`}>

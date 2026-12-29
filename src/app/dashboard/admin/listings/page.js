@@ -192,7 +192,7 @@ export default function AdminListingsPage() {
                 <p className="text-sm text-stone-500">
                   {formatPrice(listing.price)} · {categoryNameById.get(listing.categoryId) || "Category"} · {listing.location} ·{" "}
                   <span className="inline-flex items-center gap-1"><Eye className="h-3.5 w-3.5" />{listing.views || 0}</span>
-                  {listing.featured ? " · Featured" : ""}
+                  {listing.isFeatured ? " · Featured" : ""}
                 </p>
                 <p className="truncate text-xs text-stone-400">Seller ID: {String(listing.sellerId || "").slice(0, 8)}…</p>
               </div>
@@ -222,13 +222,13 @@ export default function AdminListingsPage() {
                 ) : null}
                 <button
                   type="button"
-                  disabled={!!busyKey || (listing.status !== "approved" && !listing.featured)}
+                  disabled={!!busyKey || (listing.status !== "approved" && !listing.isFeatured)}
                   title={listing.status !== "approved" ? "Only approved listings can be featured" : undefined}
-                  onClick={() => runAction(listing, "feature", () => apiFetch(`/listings/${listing.id}/feature`, { method: "PATCH", body: { featured: !listing.featured } }), listing.featured ? "Removed from featured." : "Listing featured.")}
+                  onClick={() => runAction(listing, "feature", () => apiFetch(`/listings/${listing.id}/feature`, { method: "PATCH", body: { featured: !listing.isFeatured } }), listing.isFeatured ? "Removed from featured." : "Listing featured.")}
                   className="inline-flex items-center gap-1 rounded-full border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-accent-500 hover:text-accent-600 disabled:opacity-40"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
-                  {listing.featured ? "Unfeature" : "Feature"}
+                  {listing.isFeatured ? "Unfeature" : "Feature"}
                 </button>
                 <button
                   type="button"

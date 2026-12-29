@@ -85,7 +85,7 @@ export default function MyListingsPage() {
         </div>
         {user.sellerStatus === "approved" ? (
           <Link
-            href="/dashboard/seller/create-listing"
+            href="/dashboard/seller/listings/create"
             className="inline-flex items-center gap-1.5 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600"
           >
             <Plus className="h-4 w-4" /> Create Listing
@@ -111,7 +111,7 @@ export default function MyListingsPage() {
               : "Once your seller account is approved, listings you create will appear here."}
           </p>
           {user.sellerStatus === "approved" ? (
-            <Link href="/dashboard/seller/create-listing" className="mt-2 rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600">
+            <Link href="/dashboard/seller/listings/create" className="mt-2 rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600">
               Create a listing
             </Link>
           ) : null}
@@ -136,7 +136,7 @@ export default function MyListingsPage() {
                 <p className="text-sm text-stone-500">
                   {formatPrice(listing.price)} · {listing.location} ·{" "}
                   <span className="inline-flex items-center gap-1"><Eye className="h-3.5 w-3.5" />{listing.views || 0} views</span>
-                  {listing.featured ? " · Featured" : ""}
+                  {listing.isFeatured ? " · Featured" : ""}
                 </p>
               </div>
               <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${STATUS_STYLES[listing.status] || ""}`}>

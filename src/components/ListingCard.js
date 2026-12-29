@@ -45,7 +45,7 @@ export default function ListingCard({ listing, categoryName, onWishlistToggle })
             <Tag className="h-12 w-12 opacity-60" />
           </div>
         )}
-        {listing.featured ? (
+        {listing.isFeatured ? (
           <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-accent-400 px-2.5 py-1 text-xs font-bold text-stone-900 shadow">
             <Sparkles className="h-3.5 w-3.5" /> Featured
           </span>

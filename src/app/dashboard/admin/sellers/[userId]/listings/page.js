@@ -94,7 +94,7 @@ export default function AdminSellerListingsPage() {
                   {formatBDT(listing.price)} · {listing.location} ·{" "}
                   <span className="inline-flex items-center gap-1"><Eye className="h-3.5 w-3.5" />{listing.views || 0}</span>
                   {listing.sold ? " · Sold" : ""}
-                  {listing.featured ? " · Featured" : ""}
+                  {listing.isFeatured ? " · Featured" : ""}
                 </p>
               </div>
               <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${STATUS_STYLES[listing.status] || ""}`}>

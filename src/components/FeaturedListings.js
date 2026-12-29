@@ -8,8 +8,8 @@ import ListingCard, { ListingCardSkeleton } from "@/components/ListingCard";
 import MotionReveal from "@/components/MotionReveal";
 
 /**
- * Home-page featured listings: the most-viewed approved listings
- * from GET /api/listings?sort=views. Shows skeleton cards while
+ * Home-page featured listings: the admin-featured approved listings
+ * from GET /api/listings?featured=true. Shows skeleton cards while
  * loading and an empty state when there is nothing to feature.
  */
 export default function FeaturedListings() {
