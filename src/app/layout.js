@@ -1,6 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
-import AuthNav from "@/components/AuthNav";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,8 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Assignment 10 Client",
-  description: "Next.js App Router client with Tailwind CSS and HeroUI",
+  title: "TradeNest — Buy & Sell Quality Items",
+  description:
+    "TradeNest is a marketplace to buy and sell quality items through verified sellers. Browse listings, popular categories, and become a seller.",
 };
 
 export default function RootLayout({ children }) {
@@ -24,14 +25,10 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <header className="flex items-center justify-between px-6 py-4">
-          <Link href="/" className="font-semibold">
-            Assignment 10
-          </Link>
-          <AuthNav />
-        </header>
-        {children}
+      <body className="flex min-h-full flex-col bg-stone-50 text-stone-900">
+        <Navbar />
+        <div className="flex flex-1 flex-col">{children}</div>
+        <Footer />
       </body>
     </html>
   );

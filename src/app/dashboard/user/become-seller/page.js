@@ -8,10 +8,10 @@ import { useSession } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 
 const inputClass =
-  "w-full rounded-xl border border-zinc-300 bg-transparent px-3 py-2 outline-none focus:border-zinc-500 dark:border-zinc-700";
+  "w-full rounded-xl border border-zinc-300 bg-transparent px-3 py-2 outline-none focus:border-zinc-500order-zinc-700";
 const labelClass = "block text-sm font-medium mb-1";
 const cardClass =
-  "w-full rounded-2xl border border-zinc-200 px-6 py-6 dark:border-zinc-800";
+  "w-full rounded-2xl border border-zinc-200 px-6 py-6order-zinc-800";
 
 function formatDate(value) {
   if (!value) return "—";
@@ -20,9 +20,9 @@ function formatDate(value) {
 }
 
 const STATUS_STYLES = {
-  pending: "bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200",
-  approved: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
-  rejected: "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200",
+  pending: "bg-amber-100 text-amber-800",
+  approved: "bg-green-100 text-green-800",
+  rejected: "bg-red-100 text-red-800",
 };
 
 export default function BecomeSellerPage() {
@@ -183,7 +183,7 @@ export default function BecomeSellerPage() {
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-6 py-10">
         <h1 className="text-3xl font-bold">Become a Seller</h1>
         <div className={cardClass}>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="text-sm text-zinc-600ext-zinc-400">
             You need to be logged in to apply to become a seller.
           </p>
           <p className="mt-3 text-sm">
@@ -209,7 +209,7 @@ export default function BecomeSellerPage() {
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-6 py-10">
       <div>
         <h1 className="text-3xl font-bold">Become a Seller</h1>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-sm text-zinc-500ext-zinc-400">
           Submit your business details and NID/document image. An admin reviews
           every application — approval makes you an approved seller who can
           create listings.
@@ -217,7 +217,7 @@ export default function BecomeSellerPage() {
       </div>
 
       {loadError ? (
-        <p className="text-sm text-red-600 dark:text-red-400">{loadError}</p>
+        <p className="text-sm text-red-600">{loadError}</p>
       ) : null}
 
       {status ? (
@@ -233,11 +233,11 @@ export default function BecomeSellerPage() {
 
           {application ? (
             <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-              <dt className="text-zinc-500 dark:text-zinc-400">Business</dt>
+              <dt className="text-zinc-500ext-zinc-400">Business</dt>
               <dd>{application.businessName}</dd>
-              <dt className="text-zinc-500 dark:text-zinc-400">Description</dt>
+              <dt className="text-zinc-500ext-zinc-400">Description</dt>
               <dd>{application.businessDescription}</dd>
-              <dt className="text-zinc-500 dark:text-zinc-400">Document</dt>
+              <dt className="text-zinc-500ext-zinc-400">Document</dt>
               <dd>
                 {application.documentImage ? (
                   <a href={application.documentImage} target="_blank" rel="noopener noreferrer" className="underline">
@@ -247,35 +247,35 @@ export default function BecomeSellerPage() {
                   "—"
                 )}
               </dd>
-              <dt className="text-zinc-500 dark:text-zinc-400">Submitted</dt>
+              <dt className="text-zinc-500ext-zinc-400">Submitted</dt>
               <dd>{formatDate(application.createdAt)}</dd>
               {application.reviewedAt ? (
                 <>
-                  <dt className="text-zinc-500 dark:text-zinc-400">Reviewed</dt>
+                  <dt className="text-zinc-500ext-zinc-400">Reviewed</dt>
                   <dd>{formatDate(application.reviewedAt)}</dd>
                 </>
               ) : null}
               {application.status === "rejected" && application.rejectionReason ? (
                 <>
-                  <dt className="text-zinc-500 dark:text-zinc-400">Reason</dt>
+                  <dt className="text-zinc-500ext-zinc-400">Reason</dt>
                   <dd>{application.rejectionReason}</dd>
                 </>
               ) : null}
             </dl>
           ) : (
-            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="mt-2 text-sm text-zinc-600ext-zinc-400">
               Your seller account is approved. You can now create listings.
             </p>
           )}
 
           {status === "pending" ? (
-            <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="mt-3 text-sm text-zinc-600ext-zinc-400">
               Your application is under review. We&apos;ll notify you here once an
               admin decides.
             </p>
           ) : null}
           {status === "approved" ? (
-            <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="mt-3 text-sm text-zinc-600ext-zinc-400">
               Congratulations — you are an approved seller and can submit listings
               for approval.
             </p>
@@ -289,7 +289,7 @@ export default function BecomeSellerPage() {
             {status === "rejected" ? "Apply again" : "Seller application"}
           </h2>
           {status === "rejected" ? (
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="mt-1 text-sm text-zinc-600ext-zinc-400">
               Your previous application was rejected. You can submit a new one
               below.
             </p>
@@ -346,7 +346,7 @@ export default function BecomeSellerPage() {
             </div>
 
             {error ? (
-              <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+              <p className="text-sm text-red-600">{error}</p>
             ) : null}
 
             <Button type="submit" isDisabled={submitting} fullWidth>
@@ -366,10 +366,10 @@ export default function BecomeSellerPage() {
                   {notification.title}
                   {!notification.isRead ? " • new" : ""}
                 </span>
-                <span className="block text-zinc-600 dark:text-zinc-400">
+                <span className="block text-zinc-600ext-zinc-400">
                   {notification.message}
                 </span>
-                <span className="block text-xs text-zinc-500 dark:text-zinc-400">
+                <span className="block text-xs text-zinc-500ext-zinc-400">
                   {formatDate(notification.createdAt)}
                 </span>
               </li>

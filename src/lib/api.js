@@ -1,6 +1,26 @@
 import { authClient } from "./auth-client";
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+
+const apiUrl = API_URL;
+
+/** Public (unauthenticated) API fetch for listings/categories/etc. */
+export async function publicFetch(path) {
+  let response;
+  try {
+    response = await fetch(`${apiUrl}${path}`);
+  } catch {
+    throw new Error("Could not reach the API server. Is server/ running?");
+  }
+
+  const json = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(json.message || `Request failed (${response.status}).`);
+    error.status = response.status;
+    throw error;
+  }
+  return json;
+}
 
 /**
  * Call the Express API with a Better Auth JWT (JWT plugin).

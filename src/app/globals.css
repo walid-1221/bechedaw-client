@@ -2,7 +2,11 @@
 @import "@heroui/styles";
 
 :root {
-  --background: #ffffff;
+  /* The public palette is a designed light theme; forcing the scheme
+     keeps native controls (selects/scrollbars) and text contrast
+     consistent regardless of the OS dark-mode setting. */
+  color-scheme: light;
+  --background: #fafaf9;
   --foreground: #171717;
 }
 
@@ -13,15 +17,38 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Single public palette: deep emerald brand + amber accent on stone neutrals. */
+@theme {
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Light-theme form controls always render dark text on light fields. */
+input,
+select,
+textarea {
+  color: #1c1917;
+}
+
+::selection {
+  background: var(--color-brand-200);
 }

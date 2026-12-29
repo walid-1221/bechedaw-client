@@ -1,7 +1,10 @@
 # Assignment 10 — Client
 
 Next.js (App Router, JavaScript) + Tailwind CSS v4 + HeroUI v3 +
-Better Auth (email/password, MongoDB adapter, JWT plugin).
+Better Auth (email/password, MongoDB adapter, JWT plugin) + Motion
+animations. Public UI uses one light palette (emerald brand + amber
+accent on stone neutrals, defined in `src/app/globals.css`) and one
+font (Geist, loaded in the root layout).
 
 ## Auth
 
@@ -18,11 +21,51 @@ Better Auth (email/password, MongoDB adapter, JWT plugin).
   `/dashboard/user/become-seller` (Become a Seller: submit business
   name/description + NID document image via the ImgBB proxy, see your
   application status — pending / approved / rejected with reason —
-  and recent decision notifications). The header shows the signed-in
-  user, a Become a Seller link, and Logout; the home page shows what
-  the Express server returns for `GET /api/me`. API calls from the
-  browser go through `src/lib/api.js`, which attaches a fresh JWT
-  (`authClient.token()`) as `Authorization: Bearer …`.
+  and recent decision notifications). API calls from the browser go
+  through `src/lib/api.js`, which attaches a fresh JWT
+  (`authClient.token()`) as `Authorization: Bearer …`; public data
+  uses `publicFetch` from the same module.
+
+## Public UI
+
+- **Navbar** (`src/components/Navbar.js`) — logo, Home, Browse
+  Listings, Categories, About Us, Contact, a search bar (navigates to
+  `/browse?search=…`), and Login/Register when signed out. After
+  login it shows an avatar dropdown (Dashboard — role-specific:
+  `/dashboard/admin`, `/dashboard/seller`, or `/dashboard/user`;
+  **My Listings for sellers only**; My Orders; Profile Settings;
+  Logout). On mobile/tablet the links collapse into a hamburger menu.
+- **Footer** (`src/components/Footer.js`) — logo + description,
+  quick links, About/Contact/Terms, contact info, social links
+  (including an X logo), newsletter signup UI, and copyright.
+- **Home** (`src/app/page.js`) — emerald hero with “Start Selling”
+  and “Explore Listings”, featured listings from
+  `GET /listings?sort=views` with skeleton cards and an empty state,
+  a four-step “How It Works”, popular categories (from
+  `GET /categories`, sorted by approved-listing count), “Why Choose
+  Us”, and a seller call-to-action. Sections animate in with Motion
+  (`src/components/MotionReveal.js`).
+- **Browse** (`/browse`, alias `/listings`; details at
+  `/browse/:id`, alias `/listings/:id`) — search, category, condition,
+  location and min/max-price filters, sorting (newest, oldest, price
+  both ways, most viewed) and pagination are all done by the API via
+  `src/components/ListingExplorer.js`. Details show the image gallery,
+  price/condition/location/views, seller card, safety tips, and
+  related listings.
+- **Categories** — `/categories` grid with approved-listing counts,
+  and `/categories/:slug` pages browser preset to that category.
+- Static pages: `/about`, `/contact` (validated form UI), `/terms`.
+  Minimal dashboard landings exist for every dropdown destination:
+  `/dashboard/user`, `/dashboard/user/orders` (empty state — no
+  orders API yet), `/dashboard/user/profile-settings` (updates the
+  Better Auth user, incl. optional ImgBB profile image),
+  `/dashboard/seller`, `/dashboard/seller/listings` (own listings
+  from `GET /my-listings`, with delete), and `/dashboard/admin`
+  (totals from the admin APIs).
+- Listing cards are equal-size in every grid (`src/components/ListingCard.js`:
+  fixed image ratio, clamped title area, price pinned to the bottom)
+  with hover lift/shadow/image-zoom effects. The temporary
+  home-page test UI (API URL card / server-me test card) was removed.
 - Register collects name, email, password, optional phone and address,
   an optional profile image (uploaded through the server-side
   `POST /api/profile-image` proxy to ImgBB, so `IMGBB_API_KEY` never
