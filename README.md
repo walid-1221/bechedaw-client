@@ -50,8 +50,13 @@ font (Geist, loaded in the root layout).
   location and min/max-price filters, sorting (newest, oldest, price
   both ways, most viewed) and pagination are all done by the API via
   `src/components/ListingExplorer.js`. Details show the image gallery,
-  price/condition/location/views, seller card, safety tips, and
-  related listings.
+  price/condition/location/views, seller card, safety tips, related
+  listings, and a **Buy Now** button (own/sold/unapproved listings are
+  blocked) leading to the checkout page at
+  `/dashboard/user/checkout/:listingId` (shipping-address form →
+  server creates the order and redirects to Stripe Checkout, BDT test
+  mode; Stripe redirects back through the server callback to the
+  order page with `?payment=success|cancelled|failed`).
 - **Categories** — `/categories` grid with approved-listing counts,
   and `/categories/:slug` pages browser preset to that category.
 - Static pages: `/about`, `/contact` (validated form UI), `/terms`,
@@ -71,7 +76,16 @@ font (Geist, loaded in the root layout).
     title, description, category, condition, price, location,
     multiple images uploaded via the ImgBB proxy, max 10),
     `/dashboard/seller/listings` (status + views, edit link, delete
-    with a confirmation dialog).
+    with a confirmation dialog), `/dashboard/seller/sales` and
+    `/dashboard/seller/purchases`.
+  - Orders: `/dashboard/user/orders` (buyer orders with status
+    filter + pagination; Stripe return banners) and
+    `/dashboard/user/orders/:id` (timeline Pending → Confirmed →
+    Shipped → Delivered, receipt with transaction/payment details,
+    shipping address, seller mark-shipped / buyer mark-delivered /
+    buyer cancel-pending actions, all ownership-checked server-side).
+    Sellers are notified of new orders and buyers of successful
+    payments (header bell).
   - Admin: `/dashboard/admin` (totals + quick links),
     `/dashboard/admin/categories` (create/edit/delete with
     confirmation; delete is blocked by the API while listings exist),
@@ -80,7 +94,10 @@ font (Geist, loaded in the root layout).
     sellers are notified on approve/reject),
     `/dashboard/admin/seller-applications` (approve/reject with
     optional reason), `/dashboard/admin/sellers` (search/filter
-    users, approve/reject pending sellers, promote buyers).
+    users, approve/reject pending sellers, promote buyers),
+    `/dashboard/admin/orders` (search + status/buyer/seller filters,
+    refunds with confirmation) and `/dashboard/admin/transactions`
+    (Stripe payment search/status filters).
   - User: `/dashboard/user`, `/dashboard/user/orders` (empty state —
     no orders API yet), `/dashboard/user/profile-settings` (updates
     the Better Auth user, incl. optional ImgBB profile image).
