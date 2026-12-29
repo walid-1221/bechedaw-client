@@ -117,6 +117,18 @@ font (Geist, loaded in the root layout).
   mounted in the root layout) plus loading skeletons and empty
   states on every dashboard page; destructive/admin actions go
   through `src/components/ConfirmDialog.js`.
+- **Dashboard analytics** come from the server aggregation endpoints
+  (`/analytics/admin|seller|buyer`) — no statistics are calculated in
+  the frontend. The admin dashboard shows user/seller/listing/order
+  totals, revenue, and Recharts charts (monthly revenue, listing &
+  order trends, popular categories, application approval trends);
+  the seller dashboard shows listing counts by status, orders
+  received, sales revenue, pending shipments, a monthly-revenue
+  chart, and recent orders; the buyer dashboard shows total orders,
+  amount spent, wishlist count, recent orders, and recent reviews.
+  Charts use responsive Recharts containers
+  (`src/components/analytics/Charts.js`) with empty states when a
+  series has no data.
 - Listing cards are equal-size in every grid (`src/components/ListingCard.js`:
   fixed image ratio, clamped title area, price pinned to the bottom)
   with hover lift/shadow/image-zoom effects. The temporary
