@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Search, Store, Users, XCircle } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle2, Search, Store, Undo2, Users, XCircle } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
@@ -88,6 +89,15 @@ export default function AdminSellersPage() {
           body: reason.trim() ? { reason: reason.trim() } : {},
         });
         message = "Pending seller rejected and returned to buyer. The user was notified.";
+      } else if (kind === "suspend") {
+        result = await apiFetch(`/admin/sellers/${user.id}/suspend`, {
+          method: "PATCH",
+          body: reason.trim() ? { reason: reason.trim() } : {},
+        });
+        message = "Seller suspended. The user was notified.";
+      } else if (kind === "unsuspend") {
+        result = await apiFetch(`/admin/sellers/${user.id}/unsuspend`, { method: "PATCH", body: {} });
+        message = "Seller reinstated. The user was notified.";
       } else {
         result = await apiFetch(`/admin/users/${user.id}/promote-to-seller`, { method: "PATCH", body: {} });
         message = "User promoted to approved seller. The user was notified.";
@@ -126,6 +136,18 @@ export default function AdminSellersPage() {
       title: "Promote to seller?",
       message: (user) => `${user.name} will become an approved seller immediately.`,
       confirmLabel: "Promote to seller",
+      destructive: false,
+    },
+    suspend: {
+      title: "Suspend this seller?",
+      message: (user) => `${user.name} will be blocked from creating or editing listings until reinstated.`,
+      confirmLabel: "Suspend seller",
+      destructive: false,
+    },
+    unsuspend: {
+      title: "Reinstate this seller?",
+      message: (user) => `${user.name}'s seller suspension will be lifted.`,
+      confirmLabel: "Reinstate seller",
       destructive: false,
     },
   };
@@ -203,6 +225,7 @@ export default function AdminSellersPage() {
                   <p className="font-semibold">
                     {user.name}
                     {user.isBanned ? <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-700">Banned</span> : null}
+                    {user.sellerSuspended ? <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">Suspended</span> : null}
                   </p>
                   <p className="truncate text-sm text-stone-500">
                     {user.email}
@@ -247,6 +270,38 @@ export default function AdminSellersPage() {
                   ) : (
                     <span className="text-xs text-stone-400">Admin account</span>
                   )}
+                  {user.role === "seller" ? (
+                    <>
+                      {user.sellerSuspended ? (
+                        <button
+                          type="button"
+                          disabled={busyId === user.id}
+                          onClick={() => openConfirm(user, "unsuspend")}
+                          className="inline-flex items-center gap-1 rounded-full border border-stone-300 px-3.5 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-brand-600 hover:text-brand-800 disabled:opacity-50"
+                        >
+                          <Undo2 className="h-3.5 w-3.5" /> Reinstate
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={busyId === user.id}
+                          onClick={() => openConfirm(user, "suspend")}
+                          className="inline-flex items-center gap-1 rounded-full border border-amber-300 px-3.5 py-1.5 text-xs font-semibold text-amber-700 transition hover:bg-amber-50 disabled:opacity-50"
+                        >
+                          Suspend Seller
+                        </button>
+                      )}
+                      <Link href={`/dashboard/admin/sellers/${user.id}`} className="inline-flex items-center rounded-full border border-stone-300 px-3.5 py-1.5 text-xs font-semibold transition hover:border-brand-600 hover:text-brand-800">
+                        Profile
+                      </Link>
+                      <Link href={`/dashboard/admin/sellers/${user.id}/listings`} className="inline-flex items-center rounded-full border border-stone-300 px-3.5 py-1.5 text-xs font-semibold transition hover:border-brand-600 hover:text-brand-800">
+                        Listings
+                      </Link>
+                      <Link href={`/dashboard/admin/sellers/${user.id}/sales`} className="inline-flex items-center rounded-full border border-stone-300 px-3.5 py-1.5 text-xs font-semibold transition hover:border-brand-600 hover:text-brand-800">
+                        Sales
+                      </Link>
+                    </>
+                  ) : null}
                 </span>
               </li>
             );
@@ -278,7 +333,7 @@ export default function AdminSellersPage() {
         onCancel={() => setConfirmAction(null)}
         onConfirm={() => confirmAction && runAction(confirmAction.user, confirmAction.kind)}
       >
-        {confirmAction?.kind === "reject-seller" ? (
+        {confirmAction?.kind === "reject-seller" || confirmAction?.kind === "suspend" ? (
           <div className="mt-4">
             <label htmlFor="seller-reject-reason" className="mb-1.5 block text-sm font-medium">
               Reason (optional, shown to the user)
@@ -289,7 +344,7 @@ export default function AdminSellersPage() {
               onChange={(event) => setReason(event.target.value)}
               rows={3}
               maxLength={500}
-              placeholder="Why is this seller being rejected?"
+              placeholder={confirmAction?.kind === "suspend" ? "Why is this seller being suspended?" : "Why is this seller being rejected?"}
               className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none focus:border-brand-600"
             />
           </div>

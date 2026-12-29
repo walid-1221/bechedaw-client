@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CreditCard, FileCheck2, LayoutGrid, ShoppingBag, Store, Users } from "lucide-react";
+import { ArrowRight, CreditCard, FileCheck2, LayoutGrid, ShoppingBag, Star, Store, Users } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { apiFetch, publicFetch } from "@/lib/api";
 
@@ -27,6 +27,8 @@ export default function AdminDashboardPage() {
           categoriesResult,
           ordersResult,
           transactionsResult,
+          usersResult,
+          reviewsResult,
         ] = await Promise.all([
           apiFetch("/admin/listings?limit=1"),
           apiFetch("/admin/listings?status=pending&limit=1"),
@@ -34,6 +36,8 @@ export default function AdminDashboardPage() {
           publicFetch("/categories"),
           apiFetch("/admin/orders?limit=1"),
           apiFetch("/admin/transactions?limit=1"),
+          apiFetch("/admin/users?limit=1"),
+          publicFetch("/reviews?limit=1"),
         ]);
         if (!cancelled) {
           setStats({
@@ -43,6 +47,8 @@ export default function AdminDashboardPage() {
             categories: (categoriesResult.data || []).length,
             orders: ordersResult.pagination?.total ?? 0,
             transactions: transactionsResult.pagination?.total ?? 0,
+            users: usersResult.pagination?.total ?? 0,
+            reviews: reviewsResult.pagination?.total ?? 0,
           });
         }
       } catch (err) {
@@ -118,6 +124,22 @@ export default function AdminDashboardPage() {
       text: "Stripe payments across the marketplace",
       href: "/dashboard/admin/transactions",
       linkLabel: "View transactions",
+    },
+    {
+      Icon: Users,
+      title: "Users",
+      value: stats?.users,
+      text: "Search accounts, ban/unban, promote sellers",
+      href: "/dashboard/admin/users",
+      linkLabel: "Manage users",
+    },
+    {
+      Icon: Star,
+      title: "Reviews",
+      value: stats?.reviews,
+      text: "Buyer reviews awaiting moderation",
+      href: "/dashboard/admin/reviews",
+      linkLabel: "Moderate reviews",
     },
   ];
 

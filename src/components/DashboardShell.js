@@ -65,6 +65,8 @@ function navItemsFor(user) {
       { label: "Sellers & Users", href: "/dashboard/admin/sellers", Icon: Users },
       { label: "Orders", href: "/dashboard/admin/orders", Icon: ShoppingBag },
       { label: "Transactions", href: "/dashboard/admin/transactions", Icon: TrendingUp },
+      { label: "Users", href: "/dashboard/admin/users", Icon: Users },
+      { label: "Reviews", href: "/dashboard/admin/reviews", Icon: Star },
       { label: "Profile Settings", href: "/dashboard/user/profile-settings", Icon: Settings },
     ];
   }
@@ -297,6 +299,8 @@ function pageTitle(pathname, user) {
   if (pathname.startsWith("/dashboard/admin/seller-applications")) return "Seller Applications";
   if (pathname.startsWith("/dashboard/admin/sellers")) return "Sellers & Users";
   if (pathname.startsWith("/dashboard/admin/transactions")) return "Transactions";
+  if (pathname.startsWith("/dashboard/admin/reviews")) return "Reviews";
+  if (pathname.startsWith("/dashboard/admin/users")) return "Users";
   if (pathname.startsWith("/dashboard/admin/orders")) return "Orders";
   if (pathname.startsWith("/dashboard/admin")) return "Admin Dashboard";
   if (pathname.startsWith("/dashboard/seller/create-listing")) return "Create Listing";
