@@ -43,6 +43,22 @@ account-type radio cards on `/register` (custom peer-checked cards).
   code still uses `image` in signUp/session objects).
 - Client: `src/lib/auth-client.js` (`authClient`, `signIn`, `signUp`,
   `signOut`, `useSession`, plus the JWT plugin's `authClient.token()`).
+- **Google sign-in (optional)** — `socialProviders.google` in
+  `src/lib/auth.js`, registered only when `GOOGLE_CLIENT_ID` +
+  `GOOGLE_CLIENT_SECRET` are set in `.env.local`; the shared
+  `GoogleAuthButton` (shadcn `Button` + Google “G”) on `/login` and
+  `/register` appears only when
+  `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`. Setup: at
+  [console.cloud.google.com](https://console.cloud.google.com) →
+  APIs & Services → Credentials → OAuth 2.0 Client ID (Web), add the
+  authorized redirect URI `{BETTER_AUTH_URL}/api/auth/callback/google`
+  (e.g. `http://localhost:3000/api/auth/callback/google`), paste the
+  credentials into `.env.local`, set the flag to `true`, and restart
+  the dev server. Google users are created by the same database hook
+  as “buy” sign-ups (`role: user`, `sellerStatus: null`, Google picture
+  stored as `profileImage`); they can apply to become sellers later.
+  Without credentials, email/password auth is unaffected and the
+  button stays hidden.
 - Pages: `/register`, `/login`, `/logout`, and
   `/dashboard/user/become-seller` (Become a Seller: submit business
   name/description + NID document image via the ImgBB proxy, see your

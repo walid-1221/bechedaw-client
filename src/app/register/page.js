@@ -9,6 +9,7 @@ import { getPasswordErrors, passwordChecks } from "@/lib/password-policy";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import GoogleAuthButton from "@/components/GoogleAuthButton";
 
 const inputClass =
   "w-full rounded-xl border border-zinc-300 bg-transparent px-3 py-2 outline-none focus:border-zinc-500";
@@ -315,6 +316,8 @@ export default function RegisterPage() {
           <Button type="submit" isDisabled={submitting} fullWidth>
             {submitting ? step || "Please wait…" : "Register"}
           </Button>
+
+          <GoogleAuthButton label="Sign up with Google" onError={setError} />
         </div>
       </form>
     </main>

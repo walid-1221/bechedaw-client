@@ -7,6 +7,7 @@ import { Button } from "@heroui/react";
 import { signIn } from "@/lib/auth-client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import GoogleAuthButton from "@/components/GoogleAuthButton";
 
 const inputClass =
   "w-full rounded-xl border border-zinc-300 bg-transparent px-3 py-2 outline-none focus:border-zinc-500";
@@ -96,6 +97,8 @@ export default function LoginPage() {
           <Button type="submit" isDisabled={submitting} fullWidth>
             {submitting ? "Logging in…" : "Login"}
           </Button>
+
+          <GoogleAuthButton label="Continue with Google" onError={setError} />
         </div>
       </form>
     </main>

@@ -27,6 +27,14 @@ function validatePassword(password) {
 
 const useTransactions = process.env.BETTER_AUTH_MONGO_TRANSACTIONS === "true";
 
+// Google OAuth (optional). Only registered when both credentials are
+// set in client/.env.local, so email/password auth keeps working
+// unchanged when Google is not configured. The browser button is
+// shown only when NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true (same switch).
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+const googleEnabled = Boolean(googleClientId && googleClientSecret);
+
 export const auth = betterAuth({
   // Read from env per Better Auth docs; BETTER_AUTH_URL is also the
   // JWT issuer/audience the Express server verifies against.
@@ -40,6 +48,24 @@ export const auth = betterAuth({
     minPasswordLength: MIN_PASSWORD_LENGTH,
     maxPasswordLength: 128,
   },
+
+  // Google sign-in. Redirect URI to register in Google Cloud Console:
+  // {BETTER_AUTH_URL}/api/auth/callback/google
+  // Google users are created like "buy" sign-ups by the database hook
+  // below (role "user", sellerStatus null); they can apply to become
+  // a seller afterwards. Their Google picture is stored as
+  // profileImage via the user.fields mapping.
+  ...(googleEnabled
+    ? {
+        socialProviders: {
+          google: {
+            clientId: googleClientId,
+            clientSecret: googleClientSecret,
+            prompt: "select_account consent",
+          },
+        },
+      }
+    : {}),
 
   user: {
     // Assignment schema: the collection is named "users", and Better
