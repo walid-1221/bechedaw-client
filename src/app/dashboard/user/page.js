@@ -20,6 +20,7 @@ import { ORDER_STATUS_STYLES } from "@/components/OrdersList";
 import { Stars } from "@/components/ListingReviews";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ChartCard, SpendingBarChart } from "@/components/analytics/Charts";
 
 const cardClass =
   "flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl";
@@ -128,6 +129,21 @@ export default function UserDashboardPage() {
               hint="Saved for later"
             />
           </div>
+
+          {!analytics ? (
+            <Skeleton className="mt-6 h-[320px] rounded-3xl" />
+          ) : (
+            <div className="mt-6">
+              <ChartCard
+                title="Monthly spending"
+                subtitle="Paid orders over the last 6 months (BDT)"
+                empty={!(analytics.monthlySpending || []).some((row) => row.revenue > 0)}
+                emptyText="No paid orders yet — your monthly spending will appear here after a purchase."
+              >
+                <SpendingBarChart data={analytics.monthlySpending || []} />
+              </ChartCard>
+            </div>
+          )}
 
           <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
             <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">

@@ -198,6 +198,42 @@ account-type radio cards on `/register` (custom peer-checked cards).
   the Express server verifies it via JWKS and loads role/sellerStatus/
   isBanned fresh from MongoDB on every request.
 
+## npm packages
+
+Explicit dependency list (mirrors `package.json` — install with
+`npm install`):
+
+| Package | Purpose |
+| --- | --- |
+| `next` | React framework (App Router, Turbopack dev/build) |
+| `react`, `react-dom` | UI runtime |
+| `better-auth` | Auth server (mounted at `/api/auth/*`) + JWT plugin |
+| `@better-auth/mongo-adapter` | Better Auth MongoDB adapter (`users` collection) |
+| `mongodb` | MongoDB driver used by the auth adapter |
+| `@heroui/react`, `@heroui/styles` | HeroUI v3 components (primary form-submit `Button`s) + global styles |
+| `@radix-ui/react-dialog`, `@radix-ui/react-label`, `@radix-ui/react-select`, `@radix-ui/react-checkbox`, `@radix-ui/react-slot` | Radix primitives under the shadcn/ui components in `src/components/ui/` |
+| `class-variance-authority`, `clsx`, `tailwind-merge` | shadcn/ui variant definitions and the `cn()` class helper (`src/lib/utils.js`) |
+| `lucide-react` | Icons |
+| `motion` | Animations (fixed assistant widget, reveals) |
+| `recharts` | Dashboard charts (admin/seller revenue; buyer monthly spending) |
+| `tailwindcss`, `@tailwindcss/turbopack` (dev) | Tailwind CSS v4 styling |
+| `eslint`, `eslint-config-next` (dev) | Linting (`npm run lint`) |
+
+## Test logins (placeholders only)
+
+These rows are **placeholders showing the expected accounts to create
+locally** — no credentials are stored in this repository. Register each
+account on `/register` with a password that follows the policy
+(≥ 6 characters, one uppercase + one lowercase), then replace the
+placeholder password with your real local value in your own notes —
+never commit real passwords or `.env` values.
+
+| Role | Email (placeholder) | Password (placeholder) | Dashboard |
+| --- | --- | --- | --- |
+| Admin | `admin@example.com` | `<ADMIN_PASSWORD>` | `/dashboard/admin` (promote your local user: set `users.role` to `admin` in MongoDB) |
+| Seller | `seller@example.com` | `<SELLER_PASSWORD>` | `/dashboard/seller` (register choosing **Sell** → pending; an admin approves) |
+| User (buyer) | `user@example.com` | `<USER_PASSWORD>` | `/dashboard/user` (register choosing **Buy**) |
+
 ## Run locally
 
 ```bash

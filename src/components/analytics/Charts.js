@@ -76,6 +76,29 @@ export function RevenueAreaChart({ data }) {
   );
 }
 
+export function SpendingBarChart({ data }) {
+  return (
+    <ResponsiveContainer width="100%" height="100%">
+      <BarChart data={data} margin={{ top: 5, right: 12, bottom: 0, left: 0 }}>
+        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e7e5e4" />
+        <XAxis dataKey="month" tickFormatter={formatMonth} tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
+        <YAxis
+          tickFormatter={formatAxisNumber}
+          tick={{ fontSize: 12 }}
+          axisLine={false}
+          tickLine={false}
+          width={44}
+        />
+        <Tooltip
+          formatter={(value) => [formatBDT(value), "Spent"]}
+          labelFormatter={(month) => formatMonth(month)}
+        />
+        <Bar dataKey="revenue" name="Spent" fill={BRAND} radius={[6, 6, 0, 0]} barSize={28} />
+      </BarChart>
+    </ResponsiveContainer>
+  );
+}
+
 export function TrendLineChart({ data, name = "Count", color = BRAND }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
