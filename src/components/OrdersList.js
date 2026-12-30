@@ -9,6 +9,7 @@ import { formatBDT, formatDate } from "@/components/ListingCard";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const ORDER_STATUS_STYLES = {
   pending: "bg-amber-100 text-amber-800",
@@ -98,23 +99,23 @@ export default function OrdersList({
         <Label htmlFor="orders-status" className="text-sm font-medium text-stone-600">
           Status
         </Label>
-        <select
-          id="orders-status"
-          value={status}
-          onChange={(event) => {
-            setStatus(event.target.value);
+        <Select value={status} onValueChange={(value) => {
+            setStatus(value);
             setPage(1);
-          }}
-          className={selectClass}
-        >
-          <option value="all">All statuses</option>
-          <option value="pending">Pending payment</option>
-          <option value="confirmed">Confirmed</option>
-          <option value="shipped">Shipped</option>
-          <option value="delivered">Delivered</option>
-          <option value="cancelled">Cancelled</option>
-          <option value="refunded">Refunded</option>
-        </select>
+          }}>
+          <SelectTrigger id="orders-status" className={`${selectClass} w-auto`}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All statuses</SelectItem>
+            <SelectItem value="pending">Pending payment</SelectItem>
+            <SelectItem value="confirmed">Confirmed</SelectItem>
+            <SelectItem value="shipped">Shipped</SelectItem>
+            <SelectItem value="delivered">Delivered</SelectItem>
+            <SelectItem value="cancelled">Cancelled</SelectItem>
+            <SelectItem value="refunded">Refunded</SelectItem>
+          </SelectContent>
+        </Select>
         <span className="ml-auto text-sm text-stone-500">
           {orders === null ? "Loading…" : `${pagination.total} order(s)`}
         </span>

@@ -10,6 +10,7 @@ import { useToast } from "@/components/Toasts";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -139,25 +140,40 @@ export default function AdminListingsPage() {
             className="w-full rounded-xl border border-stone-300 bg-white py-2 pl-9 pr-3 text-sm text-stone-900 outline-none focus:border-brand-600"
           />
         </div>
-        <select value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); }} className={selectClass} aria-label="Filter by status">
-          <option value="pending">Pending</option>
-          <option value="approved">Approved</option>
-          <option value="rejected">Rejected</option>
-          <option value="all">All statuses</option>
-        </select>
-        <select value={category} onChange={(event) => { setCategory(event.target.value); setPage(1); }} className={selectClass} aria-label="Filter by category">
-          <option value="">All categories</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.slug}>{c.name}</option>
-          ))}
-        </select>
-        <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1); }} className={selectClass} aria-label="Sort listings">
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-          <option value="price-asc">Price: low to high</option>
-          <option value="price-desc">Price: high to low</option>
-          <option value="views">Most viewed</option>
-        </select>
+        <Select value={status} onValueChange={(value) => { setStatus(value); setPage(1); }}>
+          <SelectTrigger aria-label="Filter by status" className={`${selectClass} w-auto`}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="pending">Pending</SelectItem>
+            <SelectItem value="approved">Approved</SelectItem>
+            <SelectItem value="rejected">Rejected</SelectItem>
+            <SelectItem value="all">All statuses</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={category || "__all"} onValueChange={(value) => { setCategory(value === "__all" ? "" : value); setPage(1); }}>
+          <SelectTrigger aria-label="Filter by category" className={`${selectClass} w-auto`}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="__all">All categories</SelectItem>
+            {categories.map((c) => (
+              <SelectItem key={c.id} value={c.slug}>{c.name}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select value={sort} onValueChange={(value) => { setSort(value); setPage(1); }}>
+          <SelectTrigger aria-label="Sort listings" className={`${selectClass} w-auto`}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="newest">Newest first</SelectItem>
+            <SelectItem value="oldest">Oldest first</SelectItem>
+            <SelectItem value="price-asc">Price: low to high</SelectItem>
+            <SelectItem value="price-desc">Price: high to low</SelectItem>
+            <SelectItem value="views">Most viewed</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       {error ? <p className="mb-4 text-sm text-red-600">{error}</p> : null}

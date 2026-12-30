@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button as ShadcnButton } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -190,34 +191,32 @@ export default function ListingForm({ initialListing = null, submitLabel, onSubm
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="listing-category" className={labelClass}>Category</Label>
-          <select
-            id="listing-category"
-            value={categoryId}
-            onChange={(event) => setCategoryId(event.target.value)}
-            className={inputClass}
-            required
-          >
-            <option value="">{categoriesLoading ? "Loading categories…" : "Choose a category"}</option>
-            {categories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.name}
-              </option>
-            ))}
-          </select>
+          <Select value={categoryId || undefined} onValueChange={setCategoryId} required>
+            <SelectTrigger id="listing-category" className={inputClass}>
+              <SelectValue placeholder={categoriesLoading ? "Loading categories…" : "Choose a category"} />
+            </SelectTrigger>
+            <SelectContent>
+              {categories.map((category) => (
+                <SelectItem key={category.id} value={category.id}>
+                  {category.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
         <div>
           <Label htmlFor="listing-condition" className={labelClass}>Condition</Label>
-          <select
-            id="listing-condition"
-            value={condition}
-            onChange={(event) => setCondition(event.target.value)}
-            className={inputClass}
-          >
-            <option value="new">New</option>
-            <option value="like-new">Like new</option>
-            <option value="used">Used</option>
-            <option value="refurbished">Refurbished</option>
-          </select>
+          <Select value={condition} onValueChange={(value) => setCondition(value)}>
+            <SelectTrigger id="listing-condition" className={inputClass}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="new">New</SelectItem>
+              <SelectItem value="like-new">Like new</SelectItem>
+              <SelectItem value="used">Used</SelectItem>
+              <SelectItem value="refurbished">Refurbished</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </div>
 

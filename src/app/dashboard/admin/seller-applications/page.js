@@ -9,6 +9,7 @@ import { useToast } from "@/components/Toasts";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -93,20 +94,20 @@ export default function AdminSellerApplicationsPage() {
         <Label htmlFor="app-status" className="text-sm font-medium text-stone-600">
           Status
         </Label>
-        <select
-          id="app-status"
-          value={status}
-          onChange={(event) => {
-            setStatus(event.target.value);
+        <Select value={status} onValueChange={(value) => {
+            setStatus(value);
             setPage(1);
-          }}
-          className={selectClass}
-        >
-          <option value="pending">Pending</option>
-          <option value="approved">Approved</option>
-          <option value="rejected">Rejected</option>
-          <option value="all">All statuses</option>
-        </select>
+          }}>
+          <SelectTrigger id="app-status" className={`${selectClass} w-auto`}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="pending">Pending</SelectItem>
+            <SelectItem value="approved">Approved</SelectItem>
+            <SelectItem value="rejected">Rejected</SelectItem>
+            <SelectItem value="all">All statuses</SelectItem>
+          </SelectContent>
+        </Select>
         <span className="ml-auto text-sm text-stone-500">
           {applications === null ? "Loading…" : `${pagination.total} application(s)`}
         </span>

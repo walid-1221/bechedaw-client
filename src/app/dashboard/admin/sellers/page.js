@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -177,18 +178,28 @@ export default function AdminSellersPage() {
             className="w-full rounded-xl border border-stone-300 bg-white py-2 pl-9 pr-3 text-sm text-stone-900 outline-none focus:border-brand-600"
           />
         </div>
-        <select value={role} onChange={(event) => { setRole(event.target.value); setPage(1); }} className={selectClass} aria-label="Filter by role">
-          <option value="all">All roles</option>
-          <option value="user">Buyers</option>
-          <option value="seller">Sellers</option>
-          <option value="admin">Admins</option>
-        </select>
-        <select value={sellerStatus} onChange={(event) => { setSellerStatus(event.target.value); setPage(1); }} className={selectClass} aria-label="Filter by seller status">
-          <option value="all">Any seller status</option>
-          <option value="pending">Pending sellers</option>
-          <option value="approved">Approved sellers</option>
-          <option value="rejected">Rejected sellers</option>
-        </select>
+        <Select value={role} onValueChange={(value) => { setRole(value); setPage(1); }}>
+          <SelectTrigger aria-label="Filter by role" className={`${selectClass} w-auto`}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All roles</SelectItem>
+            <SelectItem value="user">Buyers</SelectItem>
+            <SelectItem value="seller">Sellers</SelectItem>
+            <SelectItem value="admin">Admins</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={sellerStatus} onValueChange={(value) => { setSellerStatus(value); setPage(1); }}>
+          <SelectTrigger aria-label="Filter by seller status" className={`${selectClass} w-auto`}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Any seller status</SelectItem>
+            <SelectItem value="pending">Pending sellers</SelectItem>
+            <SelectItem value="approved">Approved sellers</SelectItem>
+            <SelectItem value="rejected">Rejected sellers</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       {error ? <p className="mb-4 text-sm text-red-600">{error}</p> : null}

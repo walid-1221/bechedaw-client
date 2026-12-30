@@ -8,6 +8,7 @@ import ListingCard, { ListingCardSkeleton } from "@/components/ListingCard";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const selectClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -168,42 +169,45 @@ export default function ListingExplorer({
 
       <div>
         <Label htmlFor="filter-category" className={labelClass}>Category</Label>
-        <select
-          id="filter-category"
-          value={category}
+        <Select
+          value={category || "__all"}
           disabled={fixedCategory}
-          onChange={(event) => {
-            setCategory(event.target.value);
+          onValueChange={(value) => {
+            setCategory(value === "__all" ? "" : value);
             setPage(1);
           }}
-          className={selectClass}
         >
-          <option value="">All categories</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.slug}>
-              {c.name}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger id="filter-category" className={selectClass}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="__all">All categories</SelectItem>
+            {categories.map((c) => (
+              <SelectItem key={c.id} value={c.slug}>
+                {c.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       <div>
         <Label htmlFor="filter-condition" className={labelClass}>Condition</Label>
-        <select
-          id="filter-condition"
-          value={condition}
-          onChange={(event) => {
-            setCondition(event.target.value);
+        <Select value={condition || "__all"} onValueChange={(value) => {
+            setCondition((value === "__all" ? "" : value));
             setPage(1);
-          }}
-          className={selectClass}
-        >
-          <option value="">Any condition</option>
-          <option value="new">New</option>
-          <option value="like-new">Like new</option>
-          <option value="used">Used</option>
-          <option value="refurbished">Refurbished</option>
-        </select>
+          }}>
+          <SelectTrigger id="filter-condition" className={selectClass}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="__all">Any condition</SelectItem>
+            <SelectItem value="new">New</SelectItem>
+            <SelectItem value="like-new">Like new</SelectItem>
+            <SelectItem value="used">Used</SelectItem>
+            <SelectItem value="refurbished">Refurbished</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       <div>
@@ -306,35 +310,35 @@ export default function ListingExplorer({
               <Label htmlFor="sort" className="text-sm font-medium text-stone-600">
                 Sort by
               </Label>
-              <select
-                id="sort"
-                value={sort}
-                onChange={(event) => {
-                  setSort(event.target.value);
+              <Select value={sort} onValueChange={(value) => {
+                  setSort(value);
                   setPage(1);
-                }}
-                className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600"
-              >
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
-                <option value="price-asc">Price: low to high</option>
-                <option value="price-desc">Price: high to low</option>
-                <option value="views">Most viewed</option>
-              </select>
+                }}>
+                <SelectTrigger id="sort" className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600 w-auto">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="newest">Newest first</SelectItem>
+                  <SelectItem value="oldest">Oldest first</SelectItem>
+                  <SelectItem value="price-asc">Price: low to high</SelectItem>
+                  <SelectItem value="price-desc">Price: high to low</SelectItem>
+                  <SelectItem value="views">Most viewed</SelectItem>
+                </SelectContent>
+              </Select>
               <Label htmlFor="per-page" className="sr-only">Listings per page</Label>
-              <select
-                id="per-page"
-                value={limit}
-                onChange={(event) => {
-                  setLimit(Number(event.target.value));
+              <Select value={String(limit)} onValueChange={(value) => {
+                  setLimit(Number(value));
                   setPage(1);
-                }}
-                className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600"
-              >
-                <option value={9}>9 / page</option>
-                <option value={12}>12 / page</option>
-                <option value={18}>18 / page</option>
-              </select>
+                }}>
+                <SelectTrigger id="per-page" className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600 w-auto">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="9">9 / page</SelectItem>
+                  <SelectItem value="12">12 / page</SelectItem>
+                  <SelectItem value="18">18 / page</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
 
