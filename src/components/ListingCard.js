@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Eye, MapPin, Sparkles, Tag } from "lucide-react";
 import WishlistButton from "@/components/WishlistButton";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 export function formatPrice(price) {
   const value = Number(price);
@@ -25,10 +27,10 @@ export default function ListingCard({ listing, categoryName, onWishlistToggle })
   const image = listing.images?.[0];
 
   return (
-    <article className="relative h-full">
+    <Card className="group relative h-full overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-brand-600/40 hover:shadow-xl">
     <Link
       href={`/browse/${listing.id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-600/40 hover:shadow-xl"
+      className="flex h-full flex-col"
     >
       <div className="relative aspect-[4/3] shrink-0 overflow-hidden bg-brand-50">
         {image ? (
@@ -46,14 +48,14 @@ export default function ListingCard({ listing, categoryName, onWishlistToggle })
           </div>
         )}
         {listing.isFeatured ? (
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-accent-400 px-2.5 py-1 text-xs font-bold text-stone-900 shadow">
+          <Badge variant="accent" className="absolute left-3 top-3 shadow">
             <Sparkles className="h-3.5 w-3.5" /> Featured
-          </span>
+          </Badge>
         ) : null}
         {listing.condition ? (
-          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold capitalize text-stone-800 shadow-sm backdrop-blur">
+          <Badge variant="outline" className="absolute bottom-3 left-3 capitalize">
             {listing.condition}
-          </span>
+          </Badge>
         ) : null}
       </div>
 
@@ -82,7 +84,7 @@ export default function ListingCard({ listing, categoryName, onWishlistToggle })
       </div>
     </Link>
     <WishlistButton listingId={listing.id} onToggle={onWishlistToggle} />
-    </article>
+    </Card>
   );
 }
 

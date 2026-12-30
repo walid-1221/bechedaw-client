@@ -30,6 +30,11 @@
   --color-accent-400: #fbbf24;
   --color-accent-500: #f59e0b;
   --color-accent-600: #d97706;
+  /* shadcn/ui semantic tokens mapped to the brand palette. */
+  --color-primary: #047857;
+  --color-primary-foreground: #ffffff;
+  --color-ring: #059669;
+  --color-input: #d6d3d1;
 }
 
 html {
