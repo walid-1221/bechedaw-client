@@ -1,10 +1,36 @@
 # Bechedaw.com — Client (Assignment 10)
 
-Next.js (App Router, JavaScript) + Tailwind CSS v4 + HeroUI v3 +
-Better Auth (email/password, MongoDB adapter, JWT plugin) + Motion
-animations. Public UI uses one light palette (emerald brand + amber
-accent on stone neutrals, defined in `src/app/globals.css`) and one
-font (Geist, loaded in the root layout).
+Next.js (App Router, JavaScript) + Tailwind CSS v4 + **shadcn/ui**
+(Radix-based components in `src/components/ui/`) + **HeroUI v3**
+(`@heroui/react` + `@heroui/styles`) + Better Auth (email/password,
+MongoDB adapter, JWT plugin) + Motion animations. Public UI uses one
+light palette (emerald brand + amber accent on stone neutrals, defined
+in `src/app/globals.css`) and one font (Geist, loaded in the root
+layout).
+
+## UI component libraries
+
+All interactive UI in this project is built from two component
+libraries — no raw `<button>` / `<input>` / `<select>` / `<textarea>` /
+`<label>` elements in app code:
+
+- **shadcn/ui** (`src/components/ui/`, config in `components.json`,
+  `cn()` helper in `src/lib/utils.js`): `Button`, `Input`, `Textarea`,
+  `Label`, `Select` (Radix), `Checkbox` (Radix), `Badge`, `Card`,
+  `Dialog` (Radix, used by the shared `ConfirmDialog`), and `Skeleton`
+  — used across the navbar, footer, home/browse pages, listing
+  explorer filters, listing forms/cards/details, the assistant widget,
+  and every buyer/seller/admin dashboard page.
+- **HeroUI v3** (`@heroui/react`, styles via `@heroui/styles` in
+  `globals.css`): the `Button` used for primary form submissions and
+  CTAs (login, register, listing create/edit, review submit, checkout,
+  profile/settings, become-seller, admin category save). Where a page
+  imports both, the shadcn button is aliased (`ShadcnButton`) to avoid
+  the name clash.
+
+Deliberate exceptions kept native: the visually-hidden file input in
+`ListingForm` (triggered by a styled drop-zone label) and the
+account-type radio cards on `/register` (custom peer-checked cards).
 
 ## Auth
 
