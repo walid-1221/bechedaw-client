@@ -8,6 +8,7 @@ import { apiFetch } from "@/lib/api";
 import { formatPrice } from "@/components/ListingCard";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
+import { Badge } from "@/components/ui/badge";
 
 const STATUS_STYLES = {
   pending: "bg-amber-100 text-amber-800",
@@ -139,9 +140,9 @@ export default function MyListingsPage() {
                   {listing.isFeatured ? " · Featured" : ""}
                 </p>
               </div>
-              <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${STATUS_STYLES[listing.status] || ""}`}>
+              <Badge className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${STATUS_STYLES[listing.status] || ""}`}>
                 {listing.status}
-              </span>
+              </Badge>
               <span className="flex gap-2">
                 <Link
                   href={`/dashboard/seller/listings/${listing.id}/edit`}

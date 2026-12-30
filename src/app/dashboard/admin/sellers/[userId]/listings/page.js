@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, Eye, PackageSearch } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { formatBDT } from "@/components/ListingCard";
+import { Badge } from "@/components/ui/badge";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -97,9 +98,9 @@ export default function AdminSellerListingsPage() {
                   {listing.isFeatured ? " · Featured" : ""}
                 </p>
               </div>
-              <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${STATUS_STYLES[listing.status] || ""}`}>
+              <Badge className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${STATUS_STYLES[listing.status] || ""}`}>
                 {listing.status}
-              </span>
+              </Badge>
             </li>
           ))}
         </ul>

@@ -8,6 +8,7 @@ import { formatBDT, formatDate } from "@/components/ListingCard";
 import { ORDER_STATUS_STYLES } from "@/components/OrdersList";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
+import { Badge } from "@/components/ui/badge";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -164,9 +165,9 @@ export default function AdminOrdersPage() {
                 <p className="text-xs text-stone-400">Txn: {String(order.transactionId || "").slice(0, 16)}…</p>
               </div>
               <span className="font-bold text-brand-700">{formatBDT(order.amount)}</span>
-              <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${ORDER_STATUS_STYLES[order.status] || ""}`}>
+              <Badge className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${ORDER_STATUS_STYLES[order.status] || ""}`}>
                 {order.status}
-              </span>
+              </Badge>
               <span className="flex gap-1.5">
                 {REFUNDABLE.includes(order.status) ? (
                   <button

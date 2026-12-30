@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import MotionReveal from "@/components/MotionReveal";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -99,8 +102,8 @@ export default function ContactPage() {
                 <h2 className="text-lg font-bold">Send a message</h2>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="contact-name" className={labelClass}>Name</label>
-                    <input
+                    <Label htmlFor="contact-name" className={labelClass}>Name</Label>
+                    <Input
                       id="contact-name"
                       value={form.name}
                       onChange={(event) => setForm({ ...form, name: event.target.value })}
@@ -109,8 +112,8 @@ export default function ContactPage() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact-email" className={labelClass}>Email</label>
-                    <input
+                    <Label htmlFor="contact-email" className={labelClass}>Email</Label>
+                    <Input
                       id="contact-email"
                       type="email"
                       value={form.email}
@@ -121,10 +124,10 @@ export default function ContactPage() {
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="contact-subject" className={labelClass}>
+                  <Label htmlFor="contact-subject" className={labelClass}>
                     Subject <span className="font-normal text-stone-400">(optional)</span>
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     id="contact-subject"
                     value={form.subject}
                     onChange={(event) => setForm({ ...form, subject: event.target.value })}
@@ -132,8 +135,8 @@ export default function ContactPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-message" className={labelClass}>Message</label>
-                  <textarea
+                  <Label htmlFor="contact-message" className={labelClass}>Message</Label>
+                  <Textarea
                     id="contact-message"
                     value={form.message}
                     onChange={(event) => setForm({ ...form, message: event.target.value })}

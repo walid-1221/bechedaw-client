@@ -6,6 +6,9 @@ import { useRouter } from "next/navigation";
 import { Button } from "@heroui/react";
 import { signUp } from "@/lib/auth-client";
 import { getPasswordErrors, passwordChecks } from "@/lib/password-policy";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 const inputClass =
   "w-full rounded-xl border border-zinc-300 bg-transparent px-3 py-2 outline-none focus:border-zinc-500";
@@ -127,10 +130,10 @@ export default function RegisterPage() {
 
         <div className="mt-6 flex flex-col gap-4">
           <div>
-            <label htmlFor="name" className={labelClass}>
+            <Label htmlFor="name" className={labelClass}>
               Name
-            </label>
-            <input
+            </Label>
+            <Input
               id="name"
               className={inputClass}
               value={name}
@@ -141,10 +144,10 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="email" className={labelClass}>
+            <Label htmlFor="email" className={labelClass}>
               Email
-            </label>
-            <input
+            </Label>
+            <Input
               id="email"
               type="email"
               className={inputClass}
@@ -156,10 +159,10 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="password" className={labelClass}>
+            <Label htmlFor="password" className={labelClass}>
               Password
-            </label>
-            <input
+            </Label>
+            <Input
               id="password"
               type="password"
               className={inputClass}
@@ -181,10 +184,10 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="phone" className={labelClass}>
+            <Label htmlFor="phone" className={labelClass}>
               Phone <span className="font-normal text-zinc-500">(optional)</span>
-            </label>
-            <input
+            </Label>
+            <Input
               id="phone"
               type="tel"
               className={inputClass}
@@ -195,10 +198,10 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="address" className={labelClass}>
+            <Label htmlFor="address" className={labelClass}>
               Address <span className="font-normal text-zinc-500">(optional)</span>
-            </label>
-            <input
+            </Label>
+            <Input
               id="address"
               className={inputClass}
               value={address}
@@ -208,9 +211,9 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="image" className={labelClass}>
+            <Label htmlFor="image" className={labelClass}>
               Profile image <span className="font-normal text-zinc-500">(optional, uploaded via ImgBB)</span>
-            </label>
+            </Label>
             <input
               id="image"
               type="file"
@@ -231,7 +234,7 @@ export default function RegisterPage() {
           <fieldset>
             <legend className={labelClass}>I want to</legend>
             <div className="grid grid-cols-2 gap-3">
-              <label
+              <Label
                 className={`cursor-pointer rounded-xl border px-4 py-3 text-sm ${
                   accountType === "buy"
                     ? "border-zinc-900"
@@ -250,8 +253,8 @@ export default function RegisterPage() {
                 <span className="mt-1 block text-xs text-zinc-500">
                   Regular user account
                 </span>
-              </label>
-              <label
+              </Label>
+              <Label
                 className={`cursor-pointer rounded-xl border px-4 py-3 text-sm ${
                   accountType === "sell"
                     ? "border-zinc-900"
@@ -270,17 +273,17 @@ export default function RegisterPage() {
                 <span className="mt-1 block text-xs text-zinc-500">
                   Seller account, pending approval
                 </span>
-              </label>
+              </Label>
             </div>
           </fieldset>
 
           {accountType === "sell" ? (
             <>
               <div>
-                <label htmlFor="businessName" className={labelClass}>
+                <Label htmlFor="businessName" className={labelClass}>
                   Business name <span className="font-normal text-zinc-500">(optional)</span>
-                </label>
-                <input
+                </Label>
+                <Input
                   id="businessName"
                   className={inputClass}
                   value={businessName}
@@ -290,11 +293,11 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label htmlFor="businessDescription" className={labelClass}>
+                <Label htmlFor="businessDescription" className={labelClass}>
                   Business description{" "}
                   <span className="font-normal text-zinc-500">(optional)</span>
-                </label>
-                <textarea
+                </Label>
+                <Textarea
                   id="businessDescription"
                   className={inputClass}
                   value={businessDescription}

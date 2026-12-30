@@ -9,6 +9,9 @@ import { apiFetch, publicFetch } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { useToast } from "@/components/Toasts";
 import { formatBDT } from "@/components/ListingCard";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -187,36 +190,36 @@ export default function CheckoutPage() {
           <h2 className="font-bold">Shipping address</h2>
 
           <div>
-            <label htmlFor="ship-name" className={labelClass}>Full name</label>
-            <input id="ship-name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className={inputClass} autoComplete="name" required />
+            <Label htmlFor="ship-name" className={labelClass}>Full name</Label>
+            <Input id="ship-name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className={inputClass} autoComplete="name" required />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="ship-phone" className={labelClass}>Phone</label>
-              <input id="ship-phone" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={inputClass} autoComplete="tel" required />
+              <Label htmlFor="ship-phone" className={labelClass}>Phone</Label>
+              <Input id="ship-phone" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={inputClass} autoComplete="tel" required />
             </div>
             <div>
-              <label htmlFor="ship-city" className={labelClass}>City</label>
-              <input id="ship-city" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className={inputClass} autoComplete="address-level2" required />
+              <Label htmlFor="ship-city" className={labelClass}>City</Label>
+              <Input id="ship-city" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className={inputClass} autoComplete="address-level2" required />
             </div>
           </div>
 
           <div>
-            <label htmlFor="ship-address" className={labelClass}>Street address</label>
-            <textarea id="ship-address" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} rows={3} className={inputClass} autoComplete="street-address" required />
+            <Label htmlFor="ship-address" className={labelClass}>Street address</Label>
+            <Textarea id="ship-address" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} rows={3} className={inputClass} autoComplete="street-address" required />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="ship-postal" className={labelClass}>
+              <Label htmlFor="ship-postal" className={labelClass}>
                 Postal code <span className="font-normal text-stone-400">(optional)</span>
-              </label>
-              <input id="ship-postal" value={form.postalCode} onChange={(e) => setForm({ ...form, postalCode: e.target.value })} className={inputClass} autoComplete="postal-code" />
+              </Label>
+              <Input id="ship-postal" value={form.postalCode} onChange={(e) => setForm({ ...form, postalCode: e.target.value })} className={inputClass} autoComplete="postal-code" />
             </div>
             <div>
-              <label htmlFor="ship-country" className={labelClass}>Country</label>
-              <input id="ship-country" value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className={inputClass} autoComplete="country-name" required />
+              <Label htmlFor="ship-country" className={labelClass}>Country</Label>
+              <Input id="ship-country" value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className={inputClass} autoComplete="country-name" required />
             </div>
           </div>
 

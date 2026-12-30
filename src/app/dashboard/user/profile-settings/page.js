@@ -6,6 +6,9 @@ import { useRouter } from "next/navigation";
 import { Button } from "@heroui/react";
 import { CheckCircle2 } from "lucide-react";
 import { authClient, useSession } from "@/lib/auth-client";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -92,36 +95,36 @@ function ProfileForm({ user }) {
           </span>
         )}
         <div>
-          <label htmlFor="profile-image" className={labelClass}>Profile image (optional)</label>
+          <Label htmlFor="profile-image" className={labelClass}>Profile image (optional)</Label>
           <input id="profile-image" type="file" accept="image/*" onChange={onImageChange} className={inputClass} />
           <p className="mt-1 text-xs text-stone-500">Stored as profileImage via ImgBB upload.</p>
         </div>
       </div>
 
       <div>
-        <label htmlFor="profile-name" className={labelClass}>Name</label>
-        <input id="profile-name" value={name} onChange={(event) => setName(event.target.value)} className={inputClass} required />
+        <Label htmlFor="profile-name" className={labelClass}>Name</Label>
+        <Input id="profile-name" value={name} onChange={(event) => setName(event.target.value)} className={inputClass} required />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="profile-phone" className={labelClass}>Phone</label>
-          <input id="profile-phone" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} className={inputClass} />
+          <Label htmlFor="profile-phone" className={labelClass}>Phone</Label>
+          <Input id="profile-phone" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="profile-address" className={labelClass}>Address</label>
-          <input id="profile-address" value={address} onChange={(event) => setAddress(event.target.value)} className={inputClass} />
+          <Label htmlFor="profile-address" className={labelClass}>Address</Label>
+          <Input id="profile-address" value={address} onChange={(event) => setAddress(event.target.value)} className={inputClass} />
         </div>
       </div>
 
       <div>
-        <label htmlFor="profile-business-name" className={labelClass}>Business name</label>
-        <input id="profile-business-name" value={businessName} onChange={(event) => setBusinessName(event.target.value)} className={inputClass} />
+        <Label htmlFor="profile-business-name" className={labelClass}>Business name</Label>
+        <Input id="profile-business-name" value={businessName} onChange={(event) => setBusinessName(event.target.value)} className={inputClass} />
       </div>
 
       <div>
-        <label htmlFor="profile-business-description" className={labelClass}>Business description</label>
-        <textarea
+        <Label htmlFor="profile-business-description" className={labelClass}>Business description</Label>
+        <Textarea
           id="profile-business-description"
           value={businessDescription}
           onChange={(event) => setBusinessDescription(event.target.value)}

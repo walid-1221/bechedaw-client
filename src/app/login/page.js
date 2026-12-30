@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@heroui/react";
 import { signIn } from "@/lib/auth-client";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 const inputClass =
   "w-full rounded-xl border border-zinc-300 bg-transparent px-3 py-2 outline-none focus:border-zinc-500";
@@ -58,10 +60,10 @@ export default function LoginPage() {
 
         <div className="mt-6 flex flex-col gap-4">
           <div>
-            <label htmlFor="email" className={labelClass}>
+            <Label htmlFor="email" className={labelClass}>
               Email
-            </label>
-            <input
+            </Label>
+            <Input
               id="email"
               type="email"
               className={inputClass}
@@ -73,10 +75,10 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label htmlFor="password" className={labelClass}>
+            <Label htmlFor="password" className={labelClass}>
               Password
-            </label>
-            <input
+            </Label>
+            <Input
               id="password"
               type="password"
               className={inputClass}

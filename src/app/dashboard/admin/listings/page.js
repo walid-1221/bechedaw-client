@@ -7,6 +7,7 @@ import { apiFetch, publicFetch } from "@/lib/api";
 import { formatPrice } from "@/components/ListingCard";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
+import { Badge } from "@/components/ui/badge";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -196,9 +197,9 @@ export default function AdminListingsPage() {
                 </p>
                 <p className="truncate text-xs text-stone-400">Seller ID: {String(listing.sellerId || "").slice(0, 8)}…</p>
               </div>
-              <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${STATUS_STYLES[listing.status] || ""}`}>
+              <Badge className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${STATUS_STYLES[listing.status] || ""}`}>
                 {listing.status}
-              </span>
+              </Badge>
               <span className="flex flex-wrap gap-1.5">
                 {listing.status !== "approved" ? (
                   <button

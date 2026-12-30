@@ -6,6 +6,9 @@ import { useRouter } from "next/navigation";
 import { Button } from "@heroui/react";
 import { useSession } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 const inputClass =
   "w-full rounded-xl border border-zinc-300 bg-transparent px-3 py-2 outline-none focus:border-zinc-500";
@@ -297,10 +300,10 @@ export default function BecomeSellerPage() {
 
           <div className="mt-5 flex flex-col gap-4">
             <div>
-              <label htmlFor="businessName" className={labelClass}>
+              <Label htmlFor="businessName" className={labelClass}>
                 Business name
-              </label>
-              <input
+              </Label>
+              <Input
                 id="businessName"
                 className={inputClass}
                 value={businessName}
@@ -310,10 +313,10 @@ export default function BecomeSellerPage() {
             </div>
 
             <div>
-              <label htmlFor="businessDescription" className={labelClass}>
+              <Label htmlFor="businessDescription" className={labelClass}>
                 Business description
-              </label>
-              <textarea
+              </Label>
+              <Textarea
                 id="businessDescription"
                 className={inputClass}
                 value={businessDescription}
@@ -324,9 +327,9 @@ export default function BecomeSellerPage() {
             </div>
 
             <div>
-              <label htmlFor="documentImage" className={labelClass}>
+              <Label htmlFor="documentImage" className={labelClass}>
                 NID / document image
-              </label>
+              </Label>
               <input
                 id="documentImage"
                 type="file"

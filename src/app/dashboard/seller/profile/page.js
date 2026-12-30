@@ -7,6 +7,9 @@ import { Button } from "@heroui/react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { authClient, useSession } from "@/lib/auth-client";
 import { useToast } from "@/components/Toasts";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -103,15 +106,15 @@ function SellerProfileForm({ user }) {
           </span>
         )}
         <div>
-          <label htmlFor="seller-image" className={labelClass}>Seller image (optional)</label>
+          <Label htmlFor="seller-image" className={labelClass}>Seller image (optional)</Label>
           <input id="seller-image" type="file" accept="image/*" onChange={onImageChange} className={inputClass} />
           <p className="mt-1 text-xs text-stone-500">Uploaded via ImgBB and stored as your profileImage.</p>
         </div>
       </div>
 
       <div>
-        <label htmlFor="seller-business-name" className={labelClass}>Business name</label>
-        <input
+        <Label htmlFor="seller-business-name" className={labelClass}>Business name</Label>
+        <Input
           id="seller-business-name"
           value={businessName}
           onChange={(event) => setBusinessName(event.target.value)}
@@ -122,10 +125,10 @@ function SellerProfileForm({ user }) {
       </div>
 
       <div>
-        <label htmlFor="seller-business-description" className={labelClass}>
+        <Label htmlFor="seller-business-description" className={labelClass}>
           Business description <span className="font-normal text-stone-400">(optional)</span>
-        </label>
-        <textarea
+        </Label>
+        <Textarea
           id="seller-business-description"
           value={businessDescription}
           onChange={(event) => setBusinessDescription(event.target.value)}
@@ -137,8 +140,8 @@ function SellerProfileForm({ user }) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="seller-phone" className={labelClass}>Phone</label>
-          <input
+          <Label htmlFor="seller-phone" className={labelClass}>Phone</Label>
+          <Input
             id="seller-phone"
             type="tel"
             value={phone}
@@ -148,8 +151,8 @@ function SellerProfileForm({ user }) {
           />
         </div>
         <div>
-          <label htmlFor="seller-address" className={labelClass}>Address</label>
-          <input
+          <Label htmlFor="seller-address" className={labelClass}>Address</Label>
+          <Input
             id="seller-address"
             value={address}
             onChange={(event) => setAddress(event.target.value)}

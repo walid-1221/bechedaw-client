@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, PackageSearch } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { formatBDT, formatDate } from "@/components/ListingCard";
 import { ORDER_STATUS_STYLES } from "@/components/OrdersList";
+import { Badge } from "@/components/ui/badge";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -93,9 +94,9 @@ export default function AdminSellerSalesPage() {
                 <p className="text-xs text-stone-400">Txn: {String(order.transactionId || "").slice(0, 16)}…</p>
               </div>
               <span className="font-bold text-brand-700">{formatBDT(order.amount)}</span>
-              <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${ORDER_STATUS_STYLES[order.status] || ""}`}>
+              <Badge className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${ORDER_STATUS_STYLES[order.status] || ""}`}>
                 {order.status}
-              </span>
+              </Badge>
               <Link href={`/dashboard/user/orders/${order.id}`} className="inline-flex items-center gap-1 rounded-full border border-stone-300 px-3.5 py-1.5 text-xs font-semibold transition hover:border-brand-600 hover:text-brand-800">
                 Order <ArrowRight className="h-3.5 w-3.5" />
               </Link>

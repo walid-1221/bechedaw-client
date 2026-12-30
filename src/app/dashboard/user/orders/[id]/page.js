@@ -14,6 +14,7 @@ import {
   Truck,
   XCircle,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { apiFetch } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { useToast } from "@/components/Toasts";
@@ -150,9 +151,9 @@ function OrderDetailsContent() {
             Ordered {formatDate(order.createdAt)} · Transaction {order.transactionId}
           </p>
         </div>
-        <span className={`rounded-full px-3.5 py-1.5 text-sm font-bold capitalize ${ORDER_STATUS_STYLES[order.status] || ""}`}>
+        <Badge className={`rounded-full px-3.5 py-1.5 text-sm font-bold capitalize ${ORDER_STATUS_STYLES[order.status] || ""}`}>
           {order.status}
-        </span>
+        </Badge>
       </div>
 
       {/* Timeline */}

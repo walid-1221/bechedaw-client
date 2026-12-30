@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { Button } from "@heroui/react";
 import { ImagePlus, Loader2, X } from "lucide-react";
 import { publicFetch } from "@/lib/api";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -159,8 +162,8 @@ export default function ListingForm({ initialListing = null, submitLabel, onSubm
       className="flex flex-col gap-4 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm"
     >
       <div>
-        <label htmlFor="listing-title" className={labelClass}>Title</label>
-        <input
+        <Label htmlFor="listing-title" className={labelClass}>Title</Label>
+        <Input
           id="listing-title"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
@@ -171,8 +174,8 @@ export default function ListingForm({ initialListing = null, submitLabel, onSubm
       </div>
 
       <div>
-        <label htmlFor="listing-description" className={labelClass}>Description</label>
-        <textarea
+        <Label htmlFor="listing-description" className={labelClass}>Description</Label>
+        <Textarea
           id="listing-description"
           value={description}
           onChange={(event) => setDescription(event.target.value)}
@@ -185,7 +188,7 @@ export default function ListingForm({ initialListing = null, submitLabel, onSubm
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="listing-category" className={labelClass}>Category</label>
+          <Label htmlFor="listing-category" className={labelClass}>Category</Label>
           <select
             id="listing-category"
             value={categoryId}
@@ -202,7 +205,7 @@ export default function ListingForm({ initialListing = null, submitLabel, onSubm
           </select>
         </div>
         <div>
-          <label htmlFor="listing-condition" className={labelClass}>Condition</label>
+          <Label htmlFor="listing-condition" className={labelClass}>Condition</Label>
           <select
             id="listing-condition"
             value={condition}
@@ -219,8 +222,8 @@ export default function ListingForm({ initialListing = null, submitLabel, onSubm
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="listing-price" className={labelClass}>Price ($)</label>
-          <input
+          <Label htmlFor="listing-price" className={labelClass}>Price ($)</Label>
+          <Input
             id="listing-price"
             type="number"
             min="0.01"
@@ -233,8 +236,8 @@ export default function ListingForm({ initialListing = null, submitLabel, onSubm
           />
         </div>
         <div>
-          <label htmlFor="listing-location" className={labelClass}>Location</label>
-          <input
+          <Label htmlFor="listing-location" className={labelClass}>Location</Label>
+          <Input
             id="listing-location"
             value={location}
             onChange={(event) => setLocation(event.target.value)}
@@ -246,9 +249,9 @@ export default function ListingForm({ initialListing = null, submitLabel, onSubm
       </div>
 
       <div>
-        <label htmlFor="listing-images" className={labelClass}>
+        <Label htmlFor="listing-images" className={labelClass}>
           Images <span className="font-normal text-stone-400">(up to {MAX_IMAGES}, first is the cover)</span>
-        </label>
+        </Label>
         <div className="flex flex-wrap gap-3">
           {existingImages.map((url, index) => (
             <span key={`existing-${url}-${index}`} className="group relative h-24 w-32 overflow-hidden rounded-xl">
@@ -278,13 +281,13 @@ export default function ListingForm({ initialListing = null, submitLabel, onSubm
               </button>
             </span>
           ))}
-          <label
+          <Label
             htmlFor="listing-images"
             className="flex h-24 w-32 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-stone-300 text-xs font-medium text-stone-500 transition hover:border-brand-600 hover:text-brand-800"
           >
             <ImagePlus className="h-6 w-6" />
             Add images
-          </label>
+          </Label>
         </div>
         <input
           id="listing-images"

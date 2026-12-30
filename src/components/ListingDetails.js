@@ -17,6 +17,7 @@ import {
 import { apiFetch, publicFetch } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import ListingCard, { formatDate, formatPrice } from "@/components/ListingCard";
+import { Badge } from "@/components/ui/badge";
 import WishlistButton from "@/components/WishlistButton";
 import ListingReviews, { Stars } from "@/components/ListingReviews";
 import MotionReveal from "@/components/MotionReveal";
@@ -166,18 +167,18 @@ export default function ListingDetails() {
                 </div>
               )}
               {listing.isFeatured ? (
-                <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-accent-400 px-3 py-1 text-xs font-bold text-stone-900 shadow">
+                <Badge variant="accent" className="absolute left-4 top-4 px-3 py-1 text-xs shadow">
                   <Sparkles className="h-3.5 w-3.5" /> Featured
-                </span>
+                </Badge>
               ) : null}
               {listing.status !== "approved" ? (
-                <span className="absolute right-4 top-4 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold capitalize text-stone-900 shadow">
+                <Badge variant="accent" className="absolute right-4 top-4 px-3 py-1 text-xs capitalize shadow">
                   {listing.status}
-                </span>
+                </Badge>
               ) : listing.sold ? (
-                <span className="absolute right-4 top-4 rounded-full bg-red-600 px-3 py-1 text-xs font-bold uppercase text-white shadow">
+                <Badge variant="destructive" className="absolute right-4 top-4 px-3 py-1 text-xs uppercase shadow">
                   Sold
-                </span>
+                </Badge>
               ) : null}
             </div>
 

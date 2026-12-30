@@ -12,6 +12,7 @@ import {
   Star,
   Store,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { useSession } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import { formatBDT, formatDate } from "@/components/ListingCard";
@@ -164,9 +165,9 @@ export default function UserDashboardPage() {
                           <span className="block text-xs text-stone-400">{formatDate(order.createdAt)}</span>
                         </span>
                         <span className="text-sm font-bold text-brand-700">{formatBDT(order.amount)}</span>
-                        <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold capitalize ${ORDER_STATUS_STYLES[order.status] || ""}`}>
+                        <Badge className={`rounded-full px-2.5 py-1 text-[11px] font-bold capitalize ${ORDER_STATUS_STYLES[order.status] || ""}`}>
                           {order.status}
-                        </span>
+                        </Badge>
                       </Link>
                     </li>
                   ))}

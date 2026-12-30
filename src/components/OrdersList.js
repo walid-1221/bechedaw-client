@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, PackageSearch, XCircle } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { formatBDT, formatDate } from "@/components/ListingCard";
+import { Badge } from "@/components/ui/badge";
 
 export const ORDER_STATUS_STYLES = {
   pending: "bg-amber-100 text-amber-800",
@@ -167,9 +168,9 @@ export default function OrdersList({
                 <p className="text-xs text-stone-400">Txn: {String(order.transactionId || "").slice(0, 14)}…</p>
               </div>
               <span className="font-bold text-brand-700">{formatBDT(order.amount)}</span>
-              <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${ORDER_STATUS_STYLES[order.status] || ""}`}>
+              <Badge className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${ORDER_STATUS_STYLES[order.status] || ""}`}>
                 {order.status}
-              </span>
+              </Badge>
               <Link
                 href={`/dashboard/user/orders/${order.id}`}
                 className="inline-flex items-center gap-1 rounded-full border border-stone-300 px-3.5 py-1.5 text-sm font-medium transition hover:border-brand-600 hover:text-brand-800"
