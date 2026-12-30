@@ -22,6 +22,7 @@ import ConfirmDialog from "@/components/ConfirmDialog";
 import { ORDER_STATUS_STYLES } from "@/components/OrdersList";
 import { formatBDT, formatDate } from "@/components/ListingCard";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const TIMELINE_STEPS = [
   { key: "pending", label: "Payment pending" },
@@ -95,9 +96,9 @@ function OrderDetailsContent() {
   if (loading) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="h-9 w-56 animate-pulse rounded bg-stone-200" />
-        <div className="h-40 animate-pulse rounded-3xl bg-stone-200" />
-        <div className="h-64 animate-pulse rounded-3xl bg-stone-200" />
+        <Skeleton className="h-9 w-56 rounded"  />
+        <Skeleton className="h-40 rounded-3xl"  />
+        <Skeleton className="h-64 rounded-3xl"  />
       </div>
     );
   }
@@ -340,8 +341,8 @@ export default function OrderDetailsPage() {
     <Suspense
       fallback={
         <div className="flex flex-col gap-4">
-          <div className="h-9 w-56 animate-pulse rounded bg-stone-200" />
-          <div className="h-64 animate-pulse rounded-3xl bg-stone-200" />
+          <Skeleton className="h-9 w-56 rounded"  />
+          <Skeleton className="h-64 rounded-3xl"  />
         </div>
       }
     >

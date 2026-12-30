@@ -25,6 +25,7 @@ import {
   TrendLineChart,
 } from "@/components/analytics/Charts";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const cardClass =
   "flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl";
@@ -135,7 +136,7 @@ export default function AdminDashboardPage() {
       {!data ? (
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, index) => (
-            <div key={index} className="h-36 animate-pulse rounded-2xl bg-stone-200" />
+            <Skeleton key={index} className="h-36 rounded-2xl"  />
           ))}
         </div>
       ) : (

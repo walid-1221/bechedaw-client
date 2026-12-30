@@ -22,6 +22,7 @@ import WishlistButton from "@/components/WishlistButton";
 import ListingReviews, { Stars } from "@/components/ListingReviews";
 import MotionReveal from "@/components/MotionReveal";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ListingDetails() {
   const params = useParams();
@@ -88,18 +89,18 @@ export default function ListingDetails() {
       <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <div className="aspect-[4/3] animate-pulse rounded-3xl bg-stone-200" />
+            <Skeleton className="aspect-[4/3] rounded-3xl"  />
             <div className="mt-4 flex gap-3">
               {Array.from({ length: 3 }).map((_, index) => (
-                <div key={index} className="h-20 w-24 animate-pulse rounded-xl bg-stone-200" />
+                <Skeleton key={index} className="h-20 w-24 rounded-xl"  />
               ))}
             </div>
           </div>
           <div className="flex flex-col gap-3">
-            <div className="h-8 w-2/3 animate-pulse rounded bg-stone-200" />
-            <div className="h-6 w-1/3 animate-pulse rounded bg-stone-200" />
-            <div className="h-24 animate-pulse rounded-2xl bg-stone-200" />
-            <div className="h-24 animate-pulse rounded-2xl bg-stone-200" />
+            <Skeleton className="h-8 w-2/3 rounded"  />
+            <Skeleton className="h-6 w-1/3 rounded"  />
+            <Skeleton className="h-24 rounded-2xl"  />
+            <Skeleton className="h-24 rounded-2xl"  />
           </div>
         </div>
       </main>

@@ -19,6 +19,7 @@ import { useSession } from "@/lib/auth-client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -153,7 +154,7 @@ export default function Navbar() {
 
         <div className="ml-auto flex items-center gap-2 md:ml-0">
           {isPending ? (
-            <div className="h-9 w-9 animate-pulse rounded-full bg-stone-200" />
+            <Skeleton className="h-9 w-9 rounded-full"  />
           ) : !user ? (
             <div className="hidden items-center gap-2 md:flex">
               <Link

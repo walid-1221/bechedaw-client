@@ -7,6 +7,7 @@ import { PackageSearch } from "lucide-react";
 import ListingForm from "@/components/ListingForm";
 import { apiFetch } from "@/lib/api";
 import { useToast } from "@/components/Toasts";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function EditListingPage() {
   const params = useParams();
@@ -39,8 +40,8 @@ export default function EditListingPage() {
   if (loading) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="h-9 w-56 animate-pulse rounded bg-stone-200" />
-        <div className="h-96 animate-pulse rounded-3xl bg-stone-200" />
+        <Skeleton className="h-9 w-56 rounded"  />
+        <Skeleton className="h-96 rounded-3xl"  />
       </div>
     );
   }

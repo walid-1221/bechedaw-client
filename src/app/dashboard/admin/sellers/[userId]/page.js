@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, PackageSearch, TrendingUp } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { formatDate } from "@/components/ListingCard";
 import UserActions, { roleBadgeClass, roleText } from "@/components/UserActions";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function AdminSellerDetailsPage() {
   const params = useParams();
@@ -45,8 +46,8 @@ export default function AdminSellerDetailsPage() {
   if (!data) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="h-9 w-56 animate-pulse rounded bg-stone-200" />
-        <div className="h-64 animate-pulse rounded-3xl bg-stone-200" />
+        <Skeleton className="h-9 w-56 rounded"  />
+        <Skeleton className="h-64 rounded-3xl"  />
       </div>
     );
   }

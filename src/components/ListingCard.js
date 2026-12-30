@@ -3,6 +3,7 @@ import { Eye, MapPin, Sparkles, Tag } from "lucide-react";
 import WishlistButton from "@/components/WishlistButton";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function formatPrice(price) {
   const value = Number(price);
@@ -91,14 +92,14 @@ export default function ListingCard({ listing, categoryName, onWishlistToggle })
 export function ListingCardSkeleton() {
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-      <div className="aspect-[4/3] shrink-0 animate-pulse bg-stone-200" />
+      <Skeleton className="aspect-[4/3] shrink-0"  />
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="h-3 w-20 animate-pulse rounded bg-stone-200" />
-        <div className="h-5 w-full animate-pulse rounded bg-stone-200" />
-        <div className="h-5 w-2/3 animate-pulse rounded bg-stone-200" />
+        <Skeleton className="h-3 w-20 rounded"  />
+        <Skeleton className="h-5 w-full rounded"  />
+        <Skeleton className="h-5 w-2/3 rounded"  />
         <div className="mt-auto flex items-end justify-between pt-2">
-          <div className="h-7 w-20 animate-pulse rounded bg-stone-200" />
-          <div className="h-4 w-12 animate-pulse rounded bg-stone-200" />
+          <Skeleton className="h-7 w-20 rounded"  />
+          <Skeleton className="h-4 w-12 rounded"  />
         </div>
       </div>
     </div>

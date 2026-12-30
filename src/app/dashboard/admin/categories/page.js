@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button as ShadcnButton } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -182,7 +183,7 @@ export default function AdminCategoriesPage() {
         {categories === null ? (
           <div className="flex flex-col gap-3">
             {Array.from({ length: 3 }).map((_, index) => (
-              <div key={index} className="h-20 animate-pulse rounded-2xl bg-stone-200" />
+              <Skeleton key={index} className="h-20 rounded-2xl"  />
             ))}
           </div>
         ) : categories.length === 0 ? (

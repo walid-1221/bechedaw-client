@@ -9,6 +9,7 @@ import { formatBDT } from "@/components/ListingCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -75,7 +76,7 @@ export default function AdminSellerListingsPage() {
       {listings === null ? (
         <div className="flex flex-col gap-3">
           {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} className="h-24 animate-pulse rounded-2xl bg-stone-200" />
+            <Skeleton key={index} className="h-24 rounded-2xl"  />
           ))}
         </div>
       ) : listings.length === 0 ? (

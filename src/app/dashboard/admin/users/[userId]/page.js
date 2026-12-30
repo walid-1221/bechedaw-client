@@ -9,6 +9,7 @@ import { formatBDT, formatDate } from "@/components/ListingCard";
 import UserActions, { roleBadgeClass, roleText } from "@/components/UserActions";
 import { ORDER_STATUS_STYLES } from "@/components/OrdersList";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 
 function OrderRow({ order }) {
   return (
@@ -74,8 +75,8 @@ export default function AdminUserDetailsPage() {
   if (!data) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="h-9 w-56 animate-pulse rounded bg-stone-200" />
-        <div className="h-64 animate-pulse rounded-3xl bg-stone-200" />
+        <Skeleton className="h-9 w-56 rounded"  />
+        <Skeleton className="h-64 rounded-3xl"  />
       </div>
     );
   }

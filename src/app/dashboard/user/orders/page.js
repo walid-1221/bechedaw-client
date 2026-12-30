@@ -2,14 +2,15 @@
 
 import { Suspense } from "react";
 import OrdersList from "@/components/OrdersList";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function MyOrdersPage() {
   return (
     <Suspense
       fallback={
         <div className="flex flex-col gap-3">
-          <div className="h-9 w-48 animate-pulse rounded bg-stone-200" />
-          <div className="h-28 animate-pulse rounded-2xl bg-stone-200" />
+          <Skeleton className="h-9 w-48 rounded"  />
+          <Skeleton className="h-28 rounded-2xl"  />
         </div>
       }
     >

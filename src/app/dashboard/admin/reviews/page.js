@@ -10,6 +10,7 @@ import { Stars } from "@/components/ListingReviews";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function AdminReviewsPage() {
   const toast = useToast();
@@ -73,7 +74,7 @@ export default function AdminReviewsPage() {
       {reviews === null ? (
         <div className="flex flex-col gap-3">
           {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} className="h-32 animate-pulse rounded-2xl bg-stone-200" />
+            <Skeleton key={index} className="h-32 rounded-2xl"  />
           ))}
         </div>
       ) : reviews.length === 0 ? (

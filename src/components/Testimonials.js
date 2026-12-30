@@ -6,6 +6,7 @@ import { publicFetch } from "@/lib/api";
 import { formatDate } from "@/components/ListingCard";
 import { Stars } from "@/components/ListingReviews";
 import MotionReveal from "@/components/MotionReveal";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Testimonials() {
   const [reviews, setReviews] = useState(null);
@@ -40,7 +41,7 @@ export default function Testimonials() {
         {reviews === null ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 3 }).map((_, index) => (
-              <div key={index} className="h-44 animate-pulse rounded-2xl bg-stone-200" />
+              <Skeleton key={index} className="h-44 rounded-2xl"  />
             ))}
           </div>
         ) : reviews.length === 0 ? (

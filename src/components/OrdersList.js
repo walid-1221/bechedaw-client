@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const ORDER_STATUS_STYLES = {
   pending: "bg-amber-100 text-amber-800",
@@ -135,7 +136,7 @@ export default function OrdersList({
       ) : orders === null ? (
         <div className="flex flex-col gap-3">
           {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} className="h-28 animate-pulse rounded-2xl bg-stone-200" />
+            <Skeleton key={index} className="h-28 rounded-2xl"  />
           ))}
         </div>
       ) : orders.length === 0 ? (

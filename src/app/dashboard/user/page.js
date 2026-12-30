@@ -19,6 +19,7 @@ import { formatBDT, formatDate } from "@/components/ListingCard";
 import { ORDER_STATUS_STYLES } from "@/components/OrdersList";
 import { Stars } from "@/components/ListingReviews";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const cardClass =
   "flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl";
@@ -139,7 +140,7 @@ export default function UserDashboardPage() {
               {!analytics ? (
                 <div className="mt-4 flex flex-col gap-2.5">
                   {Array.from({ length: 3 }).map((_, index) => (
-                    <div key={index} className="h-16 animate-pulse rounded-2xl bg-stone-200" />
+                    <Skeleton key={index} className="h-16 rounded-2xl"  />
                   ))}
                 </div>
               ) : analytics.recentOrders.length === 0 ? (
@@ -186,7 +187,7 @@ export default function UserDashboardPage() {
               {!analytics ? (
                 <div className="mt-4 flex flex-col gap-2.5">
                   {Array.from({ length: 3 }).map((_, index) => (
-                    <div key={index} className="h-20 animate-pulse rounded-2xl bg-stone-200" />
+                    <Skeleton key={index} className="h-20 rounded-2xl"  />
                   ))}
                 </div>
               ) : analytics.recentReviews.length === 0 ? (

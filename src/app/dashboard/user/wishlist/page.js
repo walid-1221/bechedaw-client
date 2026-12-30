@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Heart } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import ListingCard from "@/components/ListingCard";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function WishlistPage() {
   const [listings, setListings] = useState(null);
@@ -60,11 +61,11 @@ export default function WishlistPage() {
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 3 }).map((_, index) => (
             <div key={index} className="flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-              <div className="aspect-[4/3] animate-pulse bg-stone-200" />
+              <Skeleton className="aspect-[4/3]"  />
               <div className="flex flex-1 flex-col gap-3 p-4">
-                <div className="h-3 w-20 animate-pulse rounded bg-stone-200" />
-                <div className="h-5 w-full animate-pulse rounded bg-stone-200" />
-                <div className="mt-auto h-7 w-20 animate-pulse rounded bg-stone-200" />
+                <Skeleton className="h-3 w-20 rounded"  />
+                <Skeleton className="h-5 w-full rounded"  />
+                <Skeleton className="mt-auto h-7 w-20 rounded"  />
               </div>
             </div>
           ))}

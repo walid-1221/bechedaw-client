@@ -10,6 +10,7 @@ import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const STATUS_STYLES = {
   pending: "bg-amber-100 text-amber-800",
@@ -100,7 +101,7 @@ export default function MyListingsPage() {
       {listings === null && !error ? (
         <div className="mt-6 flex flex-col gap-3">
           {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} className="h-24 animate-pulse rounded-2xl bg-stone-200" />
+            <Skeleton key={index} className="h-24 rounded-2xl"  />
           ))}
         </div>
       ) : listings && listings.length === 0 ? (

@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import ListingExplorer from "@/components/ListingExplorer";
+import { Skeleton } from "@/components/ui/skeleton";
 
 function ListingsContent() {
   const searchParams = useSearchParams();
@@ -22,7 +23,7 @@ export default function ListingsPage() {
     <Suspense
       fallback={
         <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="h-9 w-64 animate-pulse rounded bg-stone-200" />
+          <Skeleton className="h-9 w-64 rounded"  />
         </div>
       }
     >

@@ -6,6 +6,7 @@ import { ArrowRight, Star } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { formatDate } from "@/components/ListingCard";
 import { Stars } from "@/components/ListingReviews";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function MyReviewsPage() {
   const [reviews, setReviews] = useState(null);
@@ -44,7 +45,7 @@ export default function MyReviewsPage() {
       {reviews === null ? (
         <div className="flex flex-col gap-3">
           {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} className="h-32 animate-pulse rounded-2xl bg-stone-200" />
+            <Skeleton key={index} className="h-32 rounded-2xl"  />
           ))}
         </div>
       ) : reviews.length === 0 ? (
