@@ -21,6 +21,9 @@ const buttonVariants = cva(
         sm: "h-9 px-3.5 text-xs",
         lg: "h-11 px-7",
         icon: "h-10 w-10",
+        // No preset height/padding — the caller's own layout classes
+        // (e.g. converted custom buttons) fully define the size.
+        raw: "",
       },
     },
     defaultVariants: {
