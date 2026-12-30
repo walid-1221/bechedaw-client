@@ -9,6 +9,7 @@ import { useToast } from "@/components/Toasts";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -242,32 +243,32 @@ export default function AdminSellersPage() {
                 <span className="flex flex-wrap gap-1.5">
                   {isPendingSeller ? (
                     <>
-                      <button
+                      <Button variant="ghost" size="raw"
                         type="button"
                         disabled={busyId === user.id}
                         onClick={() => runAction(user, "approve-seller")}
                         className="inline-flex items-center gap-1 rounded-full bg-brand-700 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-600 disabled:opacity-50"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" /> Approve Seller
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="ghost" size="raw"
                         type="button"
                         disabled={busyId === user.id}
                         onClick={() => openConfirm(user, "reject-seller")}
                         className="inline-flex items-center gap-1 rounded-full border border-red-300 px-3.5 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
                       >
                         <XCircle className="h-3.5 w-3.5" /> Reject Seller
-                      </button>
+                      </Button>
                     </>
                   ) : user.role === "user" ? (
-                    <button
+                    <Button variant="ghost" size="raw"
                       type="button"
                       disabled={busyId === user.id}
                       onClick={() => openConfirm(user, "promote")}
                       className="inline-flex items-center gap-1 rounded-full bg-brand-700 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-600 disabled:opacity-50"
                     >
                       <Store className="h-3.5 w-3.5" /> Promote to Seller
-                    </button>
+                    </Button>
                   ) : isApprovedSeller ? (
                     <span className="text-xs text-stone-400">Approved seller</span>
                   ) : (
@@ -276,23 +277,23 @@ export default function AdminSellersPage() {
                   {user.role === "seller" ? (
                     <>
                       {user.sellerSuspended ? (
-                        <button
+                        <Button variant="ghost" size="raw"
                           type="button"
                           disabled={busyId === user.id}
                           onClick={() => openConfirm(user, "unsuspend")}
                           className="inline-flex items-center gap-1 rounded-full border border-stone-300 px-3.5 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-brand-600 hover:text-brand-800 disabled:opacity-50"
                         >
                           <Undo2 className="h-3.5 w-3.5" /> Reinstate
-                        </button>
+                        </Button>
                       ) : (
-                        <button
+                        <Button variant="ghost" size="raw"
                           type="button"
                           disabled={busyId === user.id}
                           onClick={() => openConfirm(user, "suspend")}
                           className="inline-flex items-center gap-1 rounded-full border border-amber-300 px-3.5 py-1.5 text-xs font-semibold text-amber-700 transition hover:bg-amber-50 disabled:opacity-50"
                         >
                           Suspend Seller
-                        </button>
+                        </Button>
                       )}
                       <Link href={`/dashboard/admin/sellers/${user.id}`} className="inline-flex items-center rounded-full border border-stone-300 px-3.5 py-1.5 text-xs font-semibold transition hover:border-brand-600 hover:text-brand-800">
                         Profile
@@ -314,15 +315,15 @@ export default function AdminSellersPage() {
 
       {users && users.length > 0 && pagination.totalPages > 1 ? (
         <div className="mt-6 flex items-center justify-center gap-2">
-          <button type="button" disabled={pagination.page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
+          <Button variant="ghost" size="raw" type="button" disabled={pagination.page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
             Previous
-          </button>
+          </Button>
           <span className="text-sm text-stone-600">
             Page {pagination.page} of {pagination.totalPages} ({pagination.total} users)
           </span>
-          <button type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
+          <Button variant="ghost" size="raw" type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
             Next
-          </button>
+          </Button>
         </div>
       ) : null}
 

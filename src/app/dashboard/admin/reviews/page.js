@@ -9,6 +9,7 @@ import { formatDate } from "@/components/ListingCard";
 import { Stars } from "@/components/ListingReviews";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
+import { Button } from "@/components/ui/button";
 
 export default function AdminReviewsPage() {
   const toast = useToast();
@@ -97,13 +98,13 @@ export default function AdminReviewsPage() {
                       Listing
                     </Link>
                   ) : null}
-                  <button
+                  <Button variant="ghost" size="raw"
                     type="button"
                     onClick={() => setToDelete(review)}
                     className="inline-flex items-center gap-1 rounded-full border border-red-300 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50"
                   >
                     <Trash2 className="h-3.5 w-3.5" /> Remove
-                  </button>
+                  </Button>
                 </span>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-stone-600">{review.comment}</p>
@@ -117,9 +118,9 @@ export default function AdminReviewsPage() {
 
       {reviews && reviews.length > 0 && pagination.totalPages > 1 ? (
         <div className="mt-6 flex items-center justify-center gap-2">
-          <button type="button" disabled={pagination.page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">Previous</button>
+          <Button variant="ghost" size="raw" type="button" disabled={pagination.page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">Previous</Button>
           <span className="text-sm text-stone-600">Page {pagination.page} of {pagination.totalPages} ({pagination.total} reviews)</span>
-          <button type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">Next</button>
+          <Button variant="ghost" size="raw" type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">Next</Button>
         </div>
       ) : null}
 

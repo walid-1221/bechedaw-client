@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CheckCircle2, Clock, Mail, MapPin, Phone, Send, ShoppingBag } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 
 function XLogo({ className = "h-4 w-4" }) {
   return (
@@ -162,13 +163,13 @@ export default function Footer() {
                 placeholder="Your email address"
                 className="w-full bg-transparent px-4 py-2.5 text-sm text-white outline-none placeholder:text-stone-500"
               />
-              <button
+              <Button variant="ghost" size="raw"
                 type="submit"
                 className="flex shrink-0 items-center gap-1.5 bg-brand-700 px-4 text-sm font-semibold text-white transition hover:bg-brand-600"
               >
                 <Send className="h-4 w-4" />
                 <span className="hidden sm:inline">Subscribe</span>
-              </button>
+              </Button>
             </div>
             {error ? <p className="mt-2 text-sm text-red-400">{error}</p> : null}
             {message ? (

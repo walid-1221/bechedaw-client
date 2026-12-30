@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
+import { Button } from "@/components/ui/button";
 
 const itemClass = (active) =>
   `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
@@ -189,7 +190,7 @@ function NotificationsBell({ user }) {
 
   return (
     <div className="relative">
-      <button
+      <Button variant="ghost" size="raw"
         type="button"
         onClick={() => setOpen((value) => !value)}
         className="relative rounded-full border border-stone-300 bg-white p-2.5 text-stone-700 transition hover:border-brand-600 hover:text-brand-800"
@@ -202,7 +203,7 @@ function NotificationsBell({ user }) {
             {unread > 9 ? "9+" : unread}
           </span>
         ) : null}
-      </button>
+      </Button>
 
       {open ? (
         <div className="absolute right-0 top-full z-50 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-stone-200 bg-white p-2 shadow-xl">
@@ -213,7 +214,7 @@ function NotificationsBell({ user }) {
             <ul className="flex max-h-80 flex-col overflow-y-auto">
               {notifications.map((notification) => (
                 <li key={notification.id}>
-                  <button
+                  <Button variant="ghost" size="raw"
                     type="button"
                     onClick={() => markRead(notification)}
                     className="w-full rounded-xl px-2.5 py-2 text-left transition hover:bg-brand-50"
@@ -225,7 +226,7 @@ function NotificationsBell({ user }) {
                     <span className="block text-xs leading-snug text-stone-500">
                       {notification.message}
                     </span>
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>
@@ -370,7 +371,7 @@ export default function DashboardShell({ children }) {
       {/* Mobile drawer */}
       {sidebarOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <button
+          <Button variant="ghost" size="raw"
             type="button"
             aria-label="Close dashboard menu"
             onClick={() => setSidebarOpen(false)}
@@ -379,14 +380,14 @@ export default function DashboardShell({ children }) {
           <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] overflow-y-auto bg-white p-4 shadow-2xl">
             <div className="mb-3 flex items-center justify-between">
               <span className="font-bold text-brand-800">Dashboard</span>
-              <button
+              <Button variant="ghost" size="raw"
                 type="button"
                 onClick={() => setSidebarOpen(false)}
                 aria-label="Close dashboard menu"
                 className="rounded-full p-1.5 text-stone-500 hover:bg-stone-100"
               >
                 <X className="h-5 w-5" />
-              </button>
+              </Button>
             </div>
             <SidebarNav user={user} pathname={pathname} onNavigate={() => setSidebarOpen(false)} />
           </div>
@@ -395,14 +396,14 @@ export default function DashboardShell({ children }) {
 
       <div className="min-w-0 flex-1">
         <header className="sticky top-16 z-30 flex items-center gap-3 border-b border-stone-200 bg-stone-50/95 px-4 py-3 backdrop-blur sm:px-6 lg:top-[4.5rem]">
-          <button
+          <Button variant="ghost" size="raw"
             type="button"
             onClick={() => setSidebarOpen(true)}
             className="rounded-full border border-stone-300 bg-white p-2 text-stone-700 transition hover:border-brand-600 hover:text-brand-800 lg:hidden"
             aria-label="Open dashboard menu"
           >
             <Menu className="h-5 w-5" />
-          </button>
+          </Button>
           <h1 className="truncate text-base font-bold sm:text-lg">
             {pageTitle(pathname, user)}
           </h1>

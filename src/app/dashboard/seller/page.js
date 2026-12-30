@@ -19,6 +19,7 @@ import { apiFetch } from "@/lib/api";
 import { formatBDT, formatDate } from "@/components/ListingCard";
 import { ORDER_STATUS_STYLES } from "@/components/OrdersList";
 import { ChartCard, RevenueAreaChart } from "@/components/analytics/Charts";
+import { Button } from "@/components/ui/button";
 
 const cardClass =
   "flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl";
@@ -90,13 +91,13 @@ export default function SellerDashboardPage() {
       <div className="rounded-3xl border border-red-200 bg-red-50 p-8 text-center">
         <h1 className="text-xl font-bold">Couldn&apos;t load your analytics</h1>
         <p className="mx-auto mt-2 max-w-md text-sm text-red-600">{error}</p>
-        <button
+        <Button variant="ghost" size="raw"
           type="button"
           onClick={() => setReloadKey((key) => key + 1)}
           className="mt-4 rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
         >
           Try again
-        </button>
+        </Button>
       </div>
     );
   }

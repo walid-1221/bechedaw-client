@@ -18,6 +18,7 @@ import { apiFetch } from "@/lib/api";
 import { formatBDT, formatDate } from "@/components/ListingCard";
 import { ORDER_STATUS_STYLES } from "@/components/OrdersList";
 import { Stars } from "@/components/ListingReviews";
+import { Button } from "@/components/ui/button";
 
 const cardClass =
   "flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl";
@@ -96,13 +97,13 @@ export default function UserDashboardPage() {
       {error && !analytics ? (
         <div className="mt-6 rounded-3xl border border-red-200 bg-red-50 p-6 text-center">
           <p className="text-sm font-medium text-red-700">{error}</p>
-          <button
+          <Button variant="ghost" size="raw"
             type="button"
             onClick={() => setReloadKey((key) => key + 1)}
             className="mt-3 rounded-full bg-brand-700 px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-600"
           >
             Try again
-          </button>
+          </Button>
         </div>
       ) : (
         <>

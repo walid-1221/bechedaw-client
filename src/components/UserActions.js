@@ -7,6 +7,7 @@ import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 
 export function roleBadgeClass(user) {
   if (user.role === "admin") return "bg-stone-900 text-white";
@@ -134,74 +135,74 @@ export default function UserActions({ user, onUpdated }) {
       <span className="flex flex-wrap gap-1.5">
         {isPendingSeller ? (
           <>
-            <button
+            <Button variant="ghost" size="raw"
               type="button"
               disabled={!!busy}
               onClick={() => run("approve-seller")}
               className={`${btnBase} bg-brand-700 text-white hover:bg-brand-600`}
             >
               <CheckCircle2 className="h-3.5 w-3.5" /> Approve Seller
-            </button>
-            <button
+            </Button>
+            <Button variant="ghost" size="raw"
               type="button"
               disabled={!!busy}
               onClick={() => openConfirm("reject-seller")}
               className={`${btnBase} border border-red-300 text-red-600 hover:bg-red-50`}
             >
               <XCircle className="h-3.5 w-3.5" /> Reject Seller
-            </button>
+            </Button>
           </>
         ) : user.role === "user" ? (
-          <button
+          <Button variant="ghost" size="raw"
             type="button"
             disabled={!!busy}
             onClick={() => openConfirm("promote")}
             className={`${btnBase} bg-brand-700 text-white hover:bg-brand-600`}
           >
             <Store className="h-3.5 w-3.5" /> Promote to Seller
-          </button>
+          </Button>
         ) : null}
 
         {user.role === "seller" ? (
           user.sellerSuspended ? (
-            <button
+            <Button variant="ghost" size="raw"
               type="button"
               disabled={!!busy}
               onClick={() => openConfirm("unsuspend")}
               className={`${btnBase} border border-stone-300 text-stone-700 hover:border-brand-600 hover:text-brand-800`}
             >
               <Undo2 className="h-3.5 w-3.5" /> Reinstate Seller
-            </button>
+            </Button>
           ) : (
-            <button
+            <Button variant="ghost" size="raw"
               type="button"
               disabled={!!busy}
               onClick={() => openConfirm("suspend")}
               className={`${btnBase} border border-amber-300 text-amber-700 hover:bg-amber-50`}
             >
               Suspend Seller
-            </button>
+            </Button>
           )
         ) : null}
 
         {user.isBanned ? (
-          <button
+          <Button variant="ghost" size="raw"
             type="button"
             disabled={!!busy}
             onClick={() => openConfirm("unban")}
             className={`${btnBase} border border-stone-300 text-stone-700 hover:border-brand-600 hover:text-brand-800`}
           >
             Unban
-          </button>
+          </Button>
         ) : (
-          <button
+          <Button variant="ghost" size="raw"
             type="button"
             disabled={!!busy}
             onClick={() => openConfirm("ban")}
             className={`${btnBase} border border-red-300 text-red-600 hover:bg-red-50`}
           >
             Ban
-          </button>
+          </Button>
         )}
       </span>
 

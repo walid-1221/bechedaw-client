@@ -9,6 +9,7 @@ import { useToast } from "@/components/Toasts";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Button as ShadcnButton } from "@/components/ui/button";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -166,13 +167,13 @@ export default function AdminCategoriesPage() {
             {submitting ? "Saving…" : editingId ? "Save changes" : "Create category"}
           </Button>
           {editingId ? (
-            <button
+            <ShadcnButton variant="ghost" size="raw"
               type="button"
               onClick={cancelEdit}
               className="rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold transition hover:border-stone-400"
             >
               Cancel edit
-            </button>
+            </ShadcnButton>
           ) : null}
         </div>
       </form>
@@ -216,20 +217,20 @@ export default function AdminCategoriesPage() {
                   {category.listingCount || 0} approved
                 </span>
                 <span className="flex gap-2">
-                  <button
+                  <ShadcnButton variant="ghost" size="raw"
                     type="button"
                     onClick={() => startEdit(category)}
                     className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 px-3.5 py-1.5 text-sm font-medium transition hover:border-brand-600 hover:text-brand-800"
                   >
                     <Pencil className="h-4 w-4" /> Edit
-                  </button>
-                  <button
+                  </ShadcnButton>
+                  <ShadcnButton variant="ghost" size="raw"
                     type="button"
                     onClick={() => setToDelete(category)}
                     className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 px-3.5 py-1.5 text-sm font-medium text-red-600 transition hover:border-red-400 hover:bg-red-50"
                   >
                     <Trash2 className="h-4 w-4" /> Delete
-                  </button>
+                  </ShadcnButton>
                 </span>
               </li>
             ))}

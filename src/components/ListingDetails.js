@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import WishlistButton from "@/components/WishlistButton";
 import ListingReviews, { Stars } from "@/components/ListingReviews";
 import MotionReveal from "@/components/MotionReveal";
+import { Button } from "@/components/ui/button";
 
 export default function ListingDetails() {
   const params = useParams();
@@ -129,13 +130,13 @@ export default function ListingDetails() {
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center gap-3 px-6 py-20 text-center">
         <h1 className="text-2xl font-bold">Couldn&apos;t load this listing</h1>
         <p className="text-sm text-red-600">{error || "Unknown error."}</p>
-        <button
+        <Button variant="ghost" size="raw"
           type="button"
           onClick={() => window.location.reload()}
           className="mt-2 rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
         >
           Try again
-        </button>
+        </Button>
       </main>
     );
   }
@@ -185,7 +186,7 @@ export default function ListingDetails() {
             {images.length > 1 ? (
               <div className="mt-3 flex gap-3 overflow-x-auto pb-1">
                 {images.map((image, index) => (
-                  <button
+                  <Button variant="ghost" size="raw"
                     key={`${image}-${index}`}
                     type="button"
                     onClick={() => setSelectedImage(index)}
@@ -198,7 +199,7 @@ export default function ListingDetails() {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={image} alt="" className="h-full w-full object-cover" />
-                  </button>
+                  </Button>
                 ))}
               </div>
             ) : null}
@@ -242,29 +243,29 @@ export default function ListingDetails() {
                 </div>
               </dl>
               {listing.sold ? (
-                <button
+                <Button variant="ghost" size="raw"
                   type="button"
                   disabled
                   className="mt-6 block w-full cursor-not-allowed rounded-full bg-stone-300 py-3 text-center text-sm font-bold text-stone-600"
                 >
                   Sold Out
-                </button>
+                </Button>
               ) : isOwnListing ? (
-                <button
+                <Button variant="ghost" size="raw"
                   type="button"
                   disabled
                   className="mt-6 block w-full cursor-not-allowed rounded-full bg-stone-300 py-3 text-center text-sm font-bold text-stone-600"
                 >
                   Your Listing
-                </button>
+                </Button>
               ) : !canBuy ? (
-                <button
+                <Button variant="ghost" size="raw"
                   type="button"
                   disabled
                   className="mt-6 block w-full cursor-not-allowed rounded-full bg-stone-300 py-3 text-center text-sm font-bold text-stone-600"
                 >
                   Not Available
-                </button>
+                </Button>
               ) : session?.user ? (
                 <Link
                   href={`/dashboard/user/checkout/${listing.id}`}

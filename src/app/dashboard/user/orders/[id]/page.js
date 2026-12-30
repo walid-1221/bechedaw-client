@@ -21,6 +21,7 @@ import { useToast } from "@/components/Toasts";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { ORDER_STATUS_STYLES } from "@/components/OrdersList";
 import { formatBDT, formatDate } from "@/components/ListingCard";
+import { Button } from "@/components/ui/button";
 
 const TIMELINE_STEPS = [
   { key: "pending", label: "Payment pending" },
@@ -193,34 +194,34 @@ function OrderDetailsContent() {
 
         <div className="mt-5 flex flex-wrap gap-2 border-t border-stone-100 pt-4">
           {isSeller && order.status === "confirmed" ? (
-            <button
+            <Button variant="ghost" size="raw"
               type="button"
               disabled={!!busyAction}
               onClick={() => runAction("ship", "Order marked as shipped.")}
               className="inline-flex items-center gap-1.5 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600 disabled:opacity-50"
             >
               <Truck className="h-4 w-4" /> {busyAction === "ship" ? "Please wait…" : "Mark as Shipped"}
-            </button>
+            </Button>
           ) : null}
           {isBuyer && order.status === "shipped" ? (
-            <button
+            <Button variant="ghost" size="raw"
               type="button"
               disabled={!!busyAction}
               onClick={() => runAction("deliver", "Order marked as delivered. Thank you!")}
               className="inline-flex items-center gap-1.5 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600 disabled:opacity-50"
             >
               <CheckCircle2 className="h-4 w-4" /> {busyAction === "deliver" ? "Please wait…" : "Mark as Delivered"}
-            </button>
+            </Button>
           ) : null}
           {isBuyer && order.status === "pending" ? (
-            <button
+            <Button variant="ghost" size="raw"
               type="button"
               disabled={!!busyAction}
               onClick={() => setShowCancelConfirm(true)}
               className="rounded-full border border-red-300 px-5 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
             >
               Cancel pending order
-            </button>
+            </Button>
           ) : null}
           {!isBuyer && !isSeller && isAdmin ? (
             <span className="text-sm text-stone-500">Viewing as admin.</span>

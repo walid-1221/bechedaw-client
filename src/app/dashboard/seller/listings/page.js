@@ -9,6 +9,7 @@ import { formatPrice } from "@/components/ListingCard";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 const STATUS_STYLES = {
   pending: "bg-amber-100 text-amber-800",
@@ -150,13 +151,13 @@ export default function MyListingsPage() {
                 >
                   <Pencil className="h-4 w-4" /> Edit
                 </Link>
-                <button
+                <Button variant="ghost" size="raw"
                   type="button"
                   onClick={() => setToDelete(listing)}
                   className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 px-3.5 py-1.5 text-sm font-medium text-red-600 transition hover:border-red-400 hover:bg-red-50"
                 >
                   <Trash2 className="h-4 w-4" /> Delete
-                </button>
+                </Button>
               </span>
             </li>
           ))}

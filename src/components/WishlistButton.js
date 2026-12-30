@@ -6,6 +6,7 @@ import { Heart, Loader2 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import { useToast } from "@/components/Toasts";
+import { Button } from "@/components/ui/button";
 
 // Module-level cache shared by every heart button on the page, kept in
 // sync through a tiny event emitter ("wishlist-changed").
@@ -119,7 +120,7 @@ export default function WishlistButton({ listingId, variant = "icon", onToggle }
 
   if (variant === "button") {
     return (
-      <button
+      <Button variant="ghost" size="raw"
         type="button"
         onClick={onClick}
         disabled={busy}
@@ -131,12 +132,12 @@ export default function WishlistButton({ listingId, variant = "icon", onToggle }
       >
         {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : heart}
         {isSaved ? "Saved in Wishlist" : "Save to Wishlist"}
-      </button>
+      </Button>
     );
   }
 
   return (
-    <button
+    <Button variant="ghost" size="raw"
       type="button"
       onClick={onClick}
       disabled={busy}
@@ -145,6 +146,6 @@ export default function WishlistButton({ listingId, variant = "icon", onToggle }
       className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow-md backdrop-blur transition hover:scale-110 disabled:opacity-60"
     >
       {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : heart}
-    </button>
+    </Button>
   );
 }

@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Info, X, XCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const ToastContext = createContext(null);
 
@@ -70,14 +71,14 @@ export function ToastProvider({ children }) {
                   {toast.title ? <p className="text-sm font-bold">{toast.title}</p> : null}
                   <p className="text-sm leading-snug">{toast.message}</p>
                 </div>
-                <button
+                <Button variant="ghost" size="raw"
                   type="button"
                   onClick={() => dismiss(toast.id)}
                   aria-label="Dismiss notification"
                   className="rounded-full p-1 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700"
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </Button>
               </motion.div>
             );
           })}

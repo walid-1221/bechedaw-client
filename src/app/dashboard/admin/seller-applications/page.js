@@ -8,6 +8,7 @@ import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -167,15 +168,15 @@ export default function AdminSellerApplicationsPage() {
 
               {application.status === "pending" ? (
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <button
+                  <Button variant="ghost" size="raw"
                     type="button"
                     disabled={busyId === application.id}
                     onClick={() => runDecision(application, "approve")}
                     className="inline-flex items-center gap-1.5 rounded-full bg-brand-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-600 disabled:opacity-50"
                   >
                     <CheckCircle2 className="h-4 w-4" /> Approve Seller
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="ghost" size="raw"
                     type="button"
                     disabled={busyId === application.id}
                     onClick={() => {
@@ -185,7 +186,7 @@ export default function AdminSellerApplicationsPage() {
                     className="inline-flex items-center gap-1.5 rounded-full border border-red-300 px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
                   >
                     <XCircle className="h-4 w-4" /> Reject
-                  </button>
+                  </Button>
                 </div>
               ) : null}
             </li>
@@ -195,15 +196,15 @@ export default function AdminSellerApplicationsPage() {
 
       {applications && applications.length > 0 && pagination.totalPages > 1 ? (
         <div className="mt-6 flex items-center justify-center gap-2">
-          <button type="button" disabled={pagination.page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
+          <Button variant="ghost" size="raw" type="button" disabled={pagination.page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
             Previous
-          </button>
+          </Button>
           <span className="text-sm text-stone-600">
             Page {pagination.page} of {pagination.totalPages}
           </span>
-          <button type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
+          <Button variant="ghost" size="raw" type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
             Next
-          </button>
+          </Button>
         </div>
       ) : null}
 

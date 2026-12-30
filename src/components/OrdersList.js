@@ -8,6 +8,7 @@ import { apiFetch } from "@/lib/api";
 import { formatBDT, formatDate } from "@/components/ListingCard";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 
 export const ORDER_STATUS_STYLES = {
   pending: "bg-amber-100 text-amber-800",
@@ -122,13 +123,13 @@ export default function OrdersList({
       {error ? (
         <div className="rounded-2xl border border-red-200 bg-red-50 px-6 py-8 text-center">
           <p className="text-sm font-medium text-red-700">{error}</p>
-          <button
+          <Button variant="ghost" size="raw"
             type="button"
             onClick={() => setReloadKey((key) => key + 1)}
             className="mt-3 rounded-full bg-brand-700 px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-600"
           >
             Try again
-          </button>
+          </Button>
         </div>
       ) : orders === null ? (
         <div className="flex flex-col gap-3">
@@ -185,15 +186,15 @@ export default function OrdersList({
 
       {orders && orders.length > 0 && pagination.totalPages > 1 ? (
         <div className="mt-6 flex items-center justify-center gap-2">
-          <button type="button" disabled={pagination.page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
+          <Button variant="ghost" size="raw" type="button" disabled={pagination.page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
             Previous
-          </button>
+          </Button>
           <span className="text-sm text-stone-600">
             Page {pagination.page} of {pagination.totalPages}
           </span>
-          <button type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
+          <Button variant="ghost" size="raw" type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
             Next
-          </button>
+          </Button>
         </div>
       ) : null}
     </div>

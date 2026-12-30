@@ -11,6 +11,7 @@ import { useToast } from "@/components/Toasts";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -172,14 +173,14 @@ export default function AdminOrdersPage() {
               </Badge>
               <span className="flex gap-1.5">
                 {REFUNDABLE.includes(order.status) ? (
-                  <button
+                  <Button variant="ghost" size="raw"
                     type="button"
                     disabled={busyId === order.id}
                     onClick={() => setRefundTarget(order)}
                     className="inline-flex items-center gap-1 rounded-full border border-red-300 px-3.5 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
                   >
                     <RotateCcw className="h-3.5 w-3.5" /> Refund
-                  </button>
+                  </Button>
                 ) : null}
                 <Link
                   href={`/dashboard/user/orders/${order.id}`}
@@ -195,15 +196,15 @@ export default function AdminOrdersPage() {
 
       {orders && orders.length > 0 && pagination.totalPages > 1 ? (
         <div className="mt-6 flex items-center justify-center gap-2">
-          <button type="button" disabled={pagination.page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
+          <Button variant="ghost" size="raw" type="button" disabled={pagination.page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
             Previous
-          </button>
+          </Button>
           <span className="text-sm text-stone-600">
             Page {pagination.page} of {pagination.totalPages} ({pagination.total} orders)
           </span>
-          <button type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
+          <Button variant="ghost" size="raw" type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
             Next
-          </button>
+          </Button>
         </div>
       ) : null}
 

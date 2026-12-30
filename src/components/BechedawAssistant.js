@@ -9,6 +9,7 @@ import { useSession } from "@/lib/auth-client";
 import { formatBDT } from "@/components/ListingCard";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 
 const GREETING = {
   role: "assistant",
@@ -137,14 +138,14 @@ export default function BechedawAssistant() {
                   {user ? "Ask about listings, buying, selling or payments" : "Log in to chat"}
                 </p>
               </div>
-              <button
+              <Button variant="ghost" size="raw"
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close assistant"
                 className="rounded-full p-1.5 transition hover:bg-white/15"
               >
                 <X className="h-5 w-5" />
-              </button>
+              </Button>
             </header>
 
             <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-stone-50 px-4 py-4">
@@ -176,14 +177,14 @@ export default function BechedawAssistant() {
               {showQuickPrompts && user ? (
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {QUICK_PROMPTS.map((prompt) => (
-                    <button
+                    <Button variant="ghost" size="raw"
                       key={prompt}
                       type="button"
                       onClick={() => sendMessage(prompt)}
                       className="rounded-full border border-brand-200 bg-white px-3 py-1.5 text-xs font-semibold text-brand-800 transition hover:border-brand-600 hover:bg-brand-50"
                     >
                       {prompt}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               ) : null}
@@ -217,21 +218,21 @@ export default function BechedawAssistant() {
                   maxLength={1000}
                   className="min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-900 outline-none focus:border-brand-600"
                 />
-                <button
+                <Button variant="ghost" size="raw"
                   type="submit"
                   disabled={sending || !input.trim()}
                   aria-label="Send message"
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-700 text-white transition hover:bg-brand-600 disabled:opacity-50"
                 >
                   {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                </button>
+                </Button>
               </form>
             )}
           </motion.section>
         ) : null}
       </AnimatePresence>
 
-      <button
+      <Button variant="ghost" size="raw"
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-label="Bechedaw Assistant"
@@ -240,7 +241,7 @@ export default function BechedawAssistant() {
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
         <span className="hidden text-sm font-bold sm:inline">Assistant</span>
-      </button>
+      </Button>
     </>
   );
 }

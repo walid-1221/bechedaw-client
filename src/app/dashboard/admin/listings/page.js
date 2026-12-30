@@ -9,6 +9,7 @@ import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -203,26 +204,26 @@ export default function AdminListingsPage() {
               </Badge>
               <span className="flex flex-wrap gap-1.5">
                 {listing.status !== "approved" ? (
-                  <button
+                  <Button variant="ghost" size="raw"
                     type="button"
                     disabled={!!busyKey}
                     onClick={() => runAction(listing, "approve", () => apiFetch(`/listings/${listing.id}/approve`, { method: "PATCH", body: {} }), "Listing approved. The seller was notified.")}
                     className="inline-flex items-center gap-1 rounded-full bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-600 disabled:opacity-50"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" /> {busy(listing, "approve") ? "…" : "Approve"}
-                  </button>
+                  </Button>
                 ) : null}
                 {listing.status !== "rejected" ? (
-                  <button
+                  <Button variant="ghost" size="raw"
                     type="button"
                     disabled={!!busyKey}
                     onClick={() => setConfirmAction({ listing, kind: "reject" })}
                     className="inline-flex items-center gap-1 rounded-full border border-red-300 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
                   >
                     <XCircle className="h-3.5 w-3.5" /> Reject
-                  </button>
+                  </Button>
                 ) : null}
-                <button
+                <Button variant="ghost" size="raw"
                   type="button"
                   disabled={!!busyKey || (listing.status !== "approved" && !listing.isFeatured)}
                   title={listing.status !== "approved" ? "Only approved listings can be featured" : undefined}
@@ -231,15 +232,15 @@ export default function AdminListingsPage() {
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   {listing.isFeatured ? "Unfeature" : "Feature"}
-                </button>
-                <button
+                </Button>
+                <Button variant="ghost" size="raw"
                   type="button"
                   disabled={!!busyKey}
                   onClick={() => setConfirmAction({ listing, kind: "remove" })}
                   className="inline-flex items-center gap-1 rounded-full border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-red-400 hover:text-red-600 disabled:opacity-50"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Remove
-                </button>
+                </Button>
               </span>
             </li>
           ))}
@@ -248,15 +249,15 @@ export default function AdminListingsPage() {
 
       {!listings?.length ? null : pagination.totalPages > 1 ? (
         <div className="mt-6 flex items-center justify-center gap-2">
-          <button type="button" disabled={pagination.page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
+          <Button variant="ghost" size="raw" type="button" disabled={pagination.page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
             Previous
-          </button>
+          </Button>
           <span className="text-sm text-stone-600">
             Page {pagination.page} of {pagination.totalPages} ({pagination.total} listings)
           </span>
-          <button type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
+          <Button variant="ghost" size="raw" type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">
             Next
-          </button>
+          </Button>
         </div>
       ) : null}
 

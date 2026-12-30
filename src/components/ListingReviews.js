@@ -10,6 +10,7 @@ import { useToast } from "@/components/Toasts";
 import { formatDate } from "@/components/ListingCard";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Button as ShadcnButton } from "@/components/ui/button";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -168,7 +169,7 @@ export default function ListingReviews({ listing }) {
               <p className="font-semibold">Rate this purchase</p>
               <div className="mt-1.5 flex items-center gap-1" onMouseLeave={() => setHoverRating(0)}>
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <button
+                  <ShadcnButton variant="ghost" size="raw"
                     key={star}
                     type="button"
                     aria-label={`${star} star${star === 1 ? "" : "s"}`}
@@ -179,7 +180,7 @@ export default function ListingReviews({ listing }) {
                     <Star
                       className={`h-7 w-7 ${star <= shownRating ? "fill-amber-400 text-amber-400" : "text-stone-300"}`}
                     />
-                  </button>
+                  </ShadcnButton>
                 ))}
                 {rating ? <span className="ml-2 text-sm font-medium">{rating}/5</span> : null}
               </div>

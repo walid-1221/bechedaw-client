@@ -18,6 +18,7 @@ import {
 import { useSession } from "@/lib/auth-client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -170,7 +171,7 @@ export default function Navbar() {
             </div>
           ) : (
             <div className="relative" ref={dropdownRef}>
-              <button
+              <Button variant="ghost" size="raw"
                 type="button"
                 onClick={() => setDropdownOpen((open) => !open)}
                 className="flex items-center gap-2 rounded-full p-1 transition hover:bg-brand-50"
@@ -201,7 +202,7 @@ export default function Navbar() {
                 <ChevronDown
                   className={`hidden h-4 w-4 text-stone-500 transition-transform sm:block ${dropdownOpen ? "rotate-180" : ""}`}
                 />
-              </button>
+              </Button>
 
               {dropdownOpen ? (
                 <div
@@ -241,7 +242,7 @@ export default function Navbar() {
             </div>
           )}
 
-          <button
+          <Button variant="ghost" size="raw"
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
             className="rounded-full p-2 text-stone-700 transition hover:bg-brand-50 lg:hidden"
@@ -249,7 +250,7 @@ export default function Navbar() {
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          </Button>
         </div>
       </div>
 

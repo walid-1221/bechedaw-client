@@ -7,6 +7,7 @@ import { publicFetch } from "@/lib/api";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Button as ShadcnButton } from "@/components/ui/button";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -257,28 +258,28 @@ export default function ListingForm({ initialListing = null, submitLabel, onSubm
             <span key={`existing-${url}-${index}`} className="group relative h-24 w-32 overflow-hidden rounded-xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={url} alt="" className="h-full w-full object-cover" />
-              <button
+              <ShadcnButton variant="ghost" size="raw"
                 type="button"
                 onClick={() => setExistingImages((prev) => prev.filter((_, i) => i !== index))}
                 aria-label="Remove image"
                 className="absolute right-1.5 top-1.5 rounded-full bg-stone-950/70 p-1 text-white transition hover:bg-red-600"
               >
                 <X className="h-3.5 w-3.5" />
-              </button>
+              </ShadcnButton>
             </span>
           ))}
           {newFiles.map((item) => (
             <span key={item.key} className="relative h-24 w-32 overflow-hidden rounded-xl ring-2 ring-brand-600 ring-offset-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={item.preview} alt="" className="h-full w-full object-cover" />
-              <button
+              <ShadcnButton variant="ghost" size="raw"
                 type="button"
                 onClick={() => removeNewFile(item.key)}
                 aria-label="Remove image"
                 className="absolute right-1.5 top-1.5 rounded-full bg-stone-950/70 p-1 text-white transition hover:bg-red-600"
               >
                 <X className="h-3.5 w-3.5" />
-              </button>
+              </ShadcnButton>
             </span>
           ))}
           <Label

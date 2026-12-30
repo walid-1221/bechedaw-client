@@ -7,6 +7,7 @@ import { publicFetch } from "@/lib/api";
 import ListingCard, { ListingCardSkeleton } from "@/components/ListingCard";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 
 const selectClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -251,13 +252,13 @@ export default function ListingExplorer({
       </div>
 
       {hasActiveFilters ? (
-        <button
+        <Button variant="ghost" size="raw"
           type="button"
           onClick={clearFilters}
           className="inline-flex items-center justify-center gap-1.5 rounded-full border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-700 transition hover:border-brand-600 hover:text-brand-800"
         >
           <X className="h-4 w-4" /> Clear all filters
-        </button>
+        </Button>
       ) : null}
     </form>
   );
@@ -275,7 +276,7 @@ export default function ListingExplorer({
 
       <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
         <aside className="self-start lg:sticky lg:top-24">
-          <button
+          <Button variant="ghost" size="raw"
             type="button"
             onClick={() => setShowFilters((open) => !open)}
             className="mb-4 flex w-full items-center justify-between rounded-2xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold shadow-sm lg:hidden"
@@ -285,7 +286,7 @@ export default function ListingExplorer({
               <SlidersHorizontal className="h-4 w-4 text-brand-700" /> Filters &amp; search
             </span>
             <span className="text-brand-700">{showFilters ? "Hide" : "Show"}</span>
-          </button>
+          </Button>
           <div
             className={`${showFilters ? "block" : "hidden"} rounded-2xl border border-stone-200 bg-white p-5 shadow-sm lg:block`}
           >
@@ -340,13 +341,13 @@ export default function ListingExplorer({
           {error ? (
             <div className="rounded-2xl border border-red-200 bg-red-50 px-6 py-10 text-center">
               <p className="font-semibold text-red-800">{error}</p>
-              <button
+              <Button variant="ghost" size="raw"
                 type="button"
                 onClick={() => setReloadKey((key) => key + 1)}
                 className="mt-4 rounded-full bg-brand-700 px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-600"
               >
                 Try again
-              </button>
+              </Button>
             </div>
           ) : loading ? (
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -362,13 +363,13 @@ export default function ListingExplorer({
                 Nothing matches your current search and filters. Try a different
                 keyword, a wider price range, or clear the filters.
               </p>
-              <button
+              <Button variant="ghost" size="raw"
                 type="button"
                 onClick={clearFilters}
                 className="mt-2 rounded-full bg-brand-700 px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-600"
               >
                 Clear all filters
-              </button>
+              </Button>
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -384,16 +385,16 @@ export default function ListingExplorer({
 
           {!loading && !error && pagination.totalPages > 1 ? (
             <nav className="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label="Pagination">
-              <button
+              <Button variant="ghost" size="raw"
                 type="button"
                 disabled={pagination.page <= 1}
                 onClick={() => changePage(pagination.page - 1)}
                 className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold transition enabled:hover:border-brand-600 enabled:hover:text-brand-800 disabled:opacity-40"
               >
                 Previous
-              </button>
+              </Button>
               {pageButtons(pagination.totalPages, pagination.page).map((pageNumber) => (
-                <button
+                <Button variant="ghost" size="raw"
                   key={pageNumber}
                   type="button"
                   onClick={() => changePage(pageNumber)}
@@ -405,16 +406,16 @@ export default function ListingExplorer({
                   }`}
                 >
                   {pageNumber}
-                </button>
+                </Button>
               ))}
-              <button
+              <Button variant="ghost" size="raw"
                 type="button"
                 disabled={pagination.page >= pagination.totalPages}
                 onClick={() => changePage(pagination.page + 1)}
                 className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold transition enabled:hover:border-brand-600 enabled:hover:text-brand-800 disabled:opacity-40"
               >
                 Next
-              </button>
+              </Button>
             </nav>
           ) : null}
         </section>

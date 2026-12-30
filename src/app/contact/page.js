@@ -6,6 +6,7 @@ import MotionReveal from "@/components/MotionReveal";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -86,7 +87,7 @@ export default function ContactPage() {
                   Thanks, {form.name.trim().split(" ")[0]}. Our team will reply to{" "}
                   {form.email.trim()} within one working day.
                 </p>
-                <button
+                <Button variant="ghost" size="raw"
                   type="button"
                   onClick={() => {
                     setSent(false);
@@ -95,7 +96,7 @@ export default function ContactPage() {
                   className="mt-2 rounded-full border border-stone-300 px-5 py-2 text-sm font-semibold transition hover:border-brand-600 hover:text-brand-800"
                 >
                   Send another message
-                </button>
+                </Button>
               </div>
             ) : (
               <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
@@ -146,12 +147,12 @@ export default function ContactPage() {
                   />
                 </div>
                 {error ? <p className="text-sm text-red-600">{error}</p> : null}
-                <button
+                <Button variant="ghost" size="raw"
                   type="submit"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600 sm:self-start"
                 >
                   <Send className="h-4 w-4" /> Send message
-                </button>
+                </Button>
               </form>
             )}
           </div>
