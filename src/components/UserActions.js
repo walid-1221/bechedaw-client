@@ -5,6 +5,8 @@ import { CheckCircle2, Store, Undo2, XCircle } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 export function roleBadgeClass(user) {
   if (user.role === "admin") return "bg-stone-900 text-white";
@@ -215,10 +217,10 @@ export default function UserActions({ user, onUpdated }) {
       >
         {needsReason ? (
           <div className="mt-4">
-            <label htmlFor="user-action-reason" className="mb-1.5 block text-sm font-medium">
+            <Label htmlFor="user-action-reason" className="mb-1.5 block text-sm font-medium">
               Reason (optional, shown to the user)
-            </label>
-            <textarea
+            </Label>
+            <Textarea
               id="user-action-reason"
               value={reason}
               onChange={(event) => setReason(event.target.value)}

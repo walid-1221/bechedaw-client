@@ -6,6 +6,8 @@ import { apiFetch } from "@/lib/api";
 import { formatDate } from "@/components/ListingCard";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -87,9 +89,9 @@ export default function AdminSellerApplicationsPage() {
       </div>
 
       <div className="mb-5 flex flex-wrap items-center gap-2.5 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-        <label htmlFor="app-status" className="text-sm font-medium text-stone-600">
+        <Label htmlFor="app-status" className="text-sm font-medium text-stone-600">
           Status
-        </label>
+        </Label>
         <select
           id="app-status"
           value={status}
@@ -216,10 +218,10 @@ export default function AdminSellerApplicationsPage() {
         onConfirm={() => rejectTarget && runDecision(rejectTarget, "reject")}
       >
         <div className="mt-4">
-          <label htmlFor="reject-reason" className="mb-1.5 block text-sm font-medium">
+          <Label htmlFor="reject-reason" className="mb-1.5 block text-sm font-medium">
             Reason (optional, shown to the applicant)
-          </label>
-          <textarea
+          </Label>
+          <Textarea
             id="reject-reason"
             value={reason}
             onChange={(event) => setReason(event.target.value)}

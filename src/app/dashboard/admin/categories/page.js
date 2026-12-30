@@ -6,6 +6,9 @@ import { Button } from "@heroui/react";
 import { apiFetch } from "@/lib/api";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -139,24 +142,24 @@ export default function AdminCategoriesPage() {
       >
         <h2 className="font-bold">{editingId ? "Edit category" : "New category"}</h2>
         <div>
-          <label htmlFor="cat-name" className={labelClass}>Name</label>
-          <input id="cat-name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} className={inputClass} required />
+          <Label htmlFor="cat-name" className={labelClass}>Name</Label>
+          <Input id="cat-name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} className={inputClass} required />
         </div>
         <div>
-          <label htmlFor="cat-description" className={labelClass}>
+          <Label htmlFor="cat-description" className={labelClass}>
             Description <span className="font-normal text-stone-400">(optional)</span>
-          </label>
-          <textarea id="cat-description" value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} rows={3} className={inputClass} />
+          </Label>
+          <Textarea id="cat-description" value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} rows={3} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="cat-image" className={labelClass}>
+          <Label htmlFor="cat-image" className={labelClass}>
             Image URL <span className="font-normal text-stone-400">(optional)</span>
-          </label>
-          <input id="cat-image" value={form.image} onChange={(event) => setForm({ ...form, image: event.target.value })} placeholder="https://…" className={inputClass} />
+          </Label>
+          <Input id="cat-image" value={form.image} onChange={(event) => setForm({ ...form, image: event.target.value })} placeholder="https://…" className={inputClass} />
         </div>
-        <label className="flex items-center gap-2 text-sm">
+        <Label className="flex items-center gap-2 text-sm">
   <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
-  Active </label>
+  Active </Label>
         {error ? <p className="text-sm text-red-600">{error}</p> : null}
         <div className="flex gap-2">
           <Button type="submit" isDisabled={submitting}>

@@ -7,6 +7,7 @@ import { ArrowRight, CheckCircle2, PackageSearch, XCircle } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { formatBDT, formatDate } from "@/components/ListingCard";
 import { Badge } from "@/components/ui/badge";
+import { Label } from "@/components/ui/label";
 
 export const ORDER_STATUS_STYLES = {
   pending: "bg-amber-100 text-amber-800",
@@ -93,9 +94,9 @@ export default function OrdersList({
       ) : null}
 
       <div className="mb-5 flex flex-wrap items-center gap-2.5 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-        <label htmlFor="orders-status" className="text-sm font-medium text-stone-600">
+        <Label htmlFor="orders-status" className="text-sm font-medium text-stone-600">
           Status
-        </label>
+        </Label>
         <select
           id="orders-status"
           value={status}

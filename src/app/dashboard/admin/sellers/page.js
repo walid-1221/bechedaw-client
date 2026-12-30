@@ -6,6 +6,9 @@ import { CheckCircle2, Search, Store, Undo2, Users, XCircle } from "lucide-react
 import { apiFetch } from "@/lib/api";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toasts";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -165,7 +168,7 @@ export default function AdminSellersPage() {
       <div className="mb-5 flex flex-wrap items-center gap-2.5 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
         <div className="relative min-w-52 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
-          <input
+          <Input
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
             placeholder="Search name or email…"
@@ -335,10 +338,10 @@ export default function AdminSellersPage() {
       >
         {confirmAction?.kind === "reject-seller" || confirmAction?.kind === "suspend" ? (
           <div className="mt-4">
-            <label htmlFor="seller-reject-reason" className="mb-1.5 block text-sm font-medium">
+            <Label htmlFor="seller-reject-reason" className="mb-1.5 block text-sm font-medium">
               Reason (optional, shown to the user)
-            </label>
-            <textarea
+            </Label>
+            <Textarea
               id="seller-reject-reason"
               value={reason}
               onChange={(event) => setReason(event.target.value)}

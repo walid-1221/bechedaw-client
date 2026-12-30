@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { PackageSearch, Search, SlidersHorizontal, X } from "lucide-react";
 import { publicFetch } from "@/lib/api";
 import ListingCard, { ListingCardSkeleton } from "@/components/ListingCard";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 const selectClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -150,10 +152,10 @@ export default function ListingExplorer({
       aria-label="Listing filters"
     >
       <div>
-        <label htmlFor="filter-search" className={labelClass}>Search</label>
+        <Label htmlFor="filter-search" className={labelClass}>Search</Label>
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
-          <input
+          <Input
             id="filter-search"
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
@@ -164,7 +166,7 @@ export default function ListingExplorer({
       </div>
 
       <div>
-        <label htmlFor="filter-category" className={labelClass}>Category</label>
+        <Label htmlFor="filter-category" className={labelClass}>Category</Label>
         <select
           id="filter-category"
           value={category}
@@ -185,7 +187,7 @@ export default function ListingExplorer({
       </div>
 
       <div>
-        <label htmlFor="filter-condition" className={labelClass}>Condition</label>
+        <Label htmlFor="filter-condition" className={labelClass}>Condition</Label>
         <select
           id="filter-condition"
           value={condition}
@@ -204,8 +206,8 @@ export default function ListingExplorer({
       </div>
 
       <div>
-        <label htmlFor="filter-location" className={labelClass}>Location</label>
-        <input
+        <Label htmlFor="filter-location" className={labelClass}>Location</Label>
+        <Input
           id="filter-location"
           value={location}
           onChange={(event) => {
@@ -219,8 +221,8 @@ export default function ListingExplorer({
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label htmlFor="filter-min" className={labelClass}>Min price</label>
-          <input
+          <Label htmlFor="filter-min" className={labelClass}>Min price</Label>
+          <Input
             id="filter-min"
             inputMode="decimal"
             value={minPrice}
@@ -233,8 +235,8 @@ export default function ListingExplorer({
           />
         </div>
         <div>
-          <label htmlFor="filter-max" className={labelClass}>Max price</label>
-          <input
+          <Label htmlFor="filter-max" className={labelClass}>Max price</Label>
+          <Input
             id="filter-max"
             inputMode="decimal"
             value={maxPrice}
@@ -300,9 +302,9 @@ export default function ListingExplorer({
                 : `${pagination.total} listing${pagination.total === 1 ? "" : "s"} found`}
             </p>
             <div className="flex items-center gap-2">
-              <label htmlFor="sort" className="text-sm font-medium text-stone-600">
+              <Label htmlFor="sort" className="text-sm font-medium text-stone-600">
                 Sort by
-              </label>
+              </Label>
               <select
                 id="sort"
                 value={sort}
@@ -318,7 +320,7 @@ export default function ListingExplorer({
                 <option value="price-desc">Price: high to low</option>
                 <option value="views">Most viewed</option>
               </select>
-              <label htmlFor="per-page" className="sr-only">Listings per page</label>
+              <Label htmlFor="per-page" className="sr-only">Listings per page</Label>
               <select
                 id="per-page"
                 value={limit}

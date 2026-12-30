@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Search, Users } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import UserActions, { roleBadgeClass, roleText } from "@/components/UserActions";
+import { Input } from "@/components/ui/input";
 
 const selectClass =
   "rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-brand-600";
@@ -70,7 +71,7 @@ export default function AdminUsersPage() {
       <div className="mb-5 flex flex-wrap items-center gap-2.5 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
         <div className="relative min-w-52 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
-          <input
+          <Input
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
             placeholder="Search by name or email…"

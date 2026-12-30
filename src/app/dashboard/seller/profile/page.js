@@ -107,7 +107,7 @@ function SellerProfileForm({ user }) {
         )}
         <div>
           <Label htmlFor="seller-image" className={labelClass}>Seller image (optional)</Label>
-          <input id="seller-image" type="file" accept="image/*" onChange={onImageChange} className={inputClass} />
+          <Input id="seller-image" type="file" accept="image/*" onChange={onImageChange} className={inputClass} />
           <p className="mt-1 text-xs text-stone-500">Uploaded via ImgBB and stored as your profileImage.</p>
         </div>
       </div>

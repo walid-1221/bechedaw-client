@@ -214,7 +214,7 @@ export default function RegisterPage() {
             <Label htmlFor="image" className={labelClass}>
               Profile image <span className="font-normal text-zinc-500">(optional, uploaded via ImgBB)</span>
             </Label>
-            <input
+            <Input
               id="image"
               type="file"
               accept="image/*"

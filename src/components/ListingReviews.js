@@ -8,6 +8,8 @@ import { apiFetch, publicFetch } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { useToast } from "@/components/Toasts";
 import { formatDate } from "@/components/ListingCard";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -183,10 +185,10 @@ export default function ListingReviews({ listing }) {
               </div>
             </div>
             <div>
-              <label htmlFor="review-comment" className="mb-1.5 block text-sm font-medium">
+              <Label htmlFor="review-comment" className="mb-1.5 block text-sm font-medium">
                 Comment
-              </label>
-              <textarea
+              </Label>
+              <Textarea
                 id="review-comment"
                 value={comment}
                 onChange={(event) => setComment(event.target.value)}

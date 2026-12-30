@@ -96,7 +96,7 @@ function ProfileForm({ user }) {
         )}
         <div>
           <Label htmlFor="profile-image" className={labelClass}>Profile image (optional)</Label>
-          <input id="profile-image" type="file" accept="image/*" onChange={onImageChange} className={inputClass} />
+          <Input id="profile-image" type="file" accept="image/*" onChange={onImageChange} className={inputClass} />
           <p className="mt-1 text-xs text-stone-500">Stored as profileImage via ImgBB upload.</p>
         </div>
       </div>

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Clock, Mail, MapPin, Phone, Send, ShoppingBag } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 function XLogo({ className = "h-4 w-4" }) {
   return (
@@ -148,11 +150,11 @@ export default function Footer() {
             unsubscribe anytime.
           </p>
           <form onSubmit={onSubscribe} className="mt-4" noValidate>
-            <label htmlFor="newsletter-email" className="sr-only">
+            <Label htmlFor="newsletter-email" className="sr-only">
               Email address
-            </label>
+            </Label>
             <div className="flex overflow-hidden rounded-full border border-stone-700 bg-stone-900 focus-within:border-brand-500">
-              <input
+              <Input
                 id="newsletter-email"
                 type="email"
                 value={email}

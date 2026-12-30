@@ -330,7 +330,7 @@ export default function BecomeSellerPage() {
               <Label htmlFor="documentImage" className={labelClass}>
                 NID / document image
               </Label>
-              <input
+              <Input
                 id="documentImage"
                 type="file"
                 accept="image/*"

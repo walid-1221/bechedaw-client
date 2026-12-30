@@ -16,6 +16,8 @@ import {
   X,
 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -106,12 +108,12 @@ export default function Navbar() {
 
   const searchForm = (id, className) => (
     <form onSubmit={onSearch} className={className} role="search">
-      <label htmlFor={id} className="sr-only">
+      <Label htmlFor={id} className="sr-only">
         Search listings
-      </label>
+      </Label>
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
-        <input
+        <Input
           id={id}
           value={query}
           onChange={(event) => setQuery(event.target.value)}

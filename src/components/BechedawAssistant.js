@@ -7,6 +7,8 @@ import { Loader2, MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { formatBDT } from "@/components/ListingCard";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 const GREETING = {
   role: "assistant",
@@ -206,8 +208,8 @@ export default function BechedawAssistant() {
               </div>
             ) : (
               <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-stone-200 p-3">
-                <label htmlFor="assistant-input" className="sr-only">Message Bechedaw Assistant</label>
-                <input
+                <Label htmlFor="assistant-input" className="sr-only">Message Bechedaw Assistant</Label>
+                <Input
                   id="assistant-input"
                   value={input}
                   onChange={(event) => setInput(event.target.value)}
