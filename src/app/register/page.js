@@ -116,10 +116,10 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="flex flex-1 items-center justify-center px-6 py-16">
+    <main className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
       <form
         onSubmit={onSubmit}
-        className="w-full max-w-md rounded-2xl border border-zinc-200 px-6 py-6"
+        className="w-full max-w-md rounded-3xl border border-stone-200 bg-white px-6 py-8 shadow-xl ring-1 ring-stone-200/60 sm:px-8"
       >
         <h1 className="text-2xl font-bold">Register</h1>
         <p className="mt-1 text-sm text-zinc-500">

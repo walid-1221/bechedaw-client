@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Clock, Mail, MapPin, Phone, Send, ShoppingBag } from "lucide-react";
+import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
+import Logo from "@/components/Logo";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -79,14 +80,7 @@ export default function Footer() {
     <footer className="bg-stone-950 text-stone-300">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:px-8">
         <div>
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-white">
-              <ShoppingBag className="h-5 w-5" />
-            </span>
-            <span className="text-lg font-bold tracking-tight text-white">
-              Bechedaw<span className="text-brand-500">.com</span>
-            </span>
-          </Link>
+          <Logo tone="dark" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-stone-400">
             Your trusted marketplace to buy and sell quality items. List your
             unused treasures, discover great deals near you, and trade with

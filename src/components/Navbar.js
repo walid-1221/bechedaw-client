@@ -11,10 +11,10 @@ import {
   Menu,
   Search,
   Settings,
-  ShoppingBag,
   Store,
   X,
 } from "lucide-react";
+import Logo from "@/components/Logo";
 import { useSession } from "@/lib/auth-client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -28,19 +28,6 @@ const NAV_LINKS = [
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
-
-function Logo() {
-  return (
-    <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Bechedaw.com home">
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-white shadow-sm">
-        <ShoppingBag className="h-5 w-5" />
-      </span>
-      <span className="text-lg font-bold tracking-tight text-stone-900">
-        Bechedaw<span className="text-brand-700">.com</span>
-      </span>
-    </Link>
-  );
-}
 
 function dashboardHref(user) {
   if (user?.role === "admin") return "/dashboard/admin";

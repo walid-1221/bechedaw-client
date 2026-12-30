@@ -164,7 +164,7 @@ export default function ListingDetails() {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-600 to-brand-900 text-brand-100">
+                <div className="flex h-full w-full items-center justify-center bg-brand-50 text-brand-700">
                   <Tag className="h-20 w-20 opacity-50" />
                 </div>
               )}

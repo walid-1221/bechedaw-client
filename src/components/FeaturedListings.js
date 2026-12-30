@@ -75,7 +75,7 @@ export default function FeaturedListings() {
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {listings.map((listing, index) => (
-            <MotionReveal key={listing.id} delay={index * 0.05}>
+            <MotionReveal key={listing.id} delay={index * 0.05} className="h-full">
               <ListingCard listing={listing} />
             </MotionReveal>
           ))}

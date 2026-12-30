@@ -6,8 +6,8 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function formatPrice(price) {
-  const value = Number(price);
-  return Number.isFinite(value) ? `$${value.toLocaleString()}` : "—";
+  // All marketplace amounts are BDT.
+  return formatBDT(price);
 }
 
 export function formatBDT(amount) {
@@ -44,7 +44,7 @@ export default function ListingCard({ listing, categoryName, onWishlistToggle })
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-600 to-brand-900 text-brand-100">
+          <div className="flex h-full w-full items-center justify-center bg-brand-50 text-brand-700">
             <Tag className="h-12 w-12 opacity-60" />
           </div>
         )}
@@ -74,8 +74,8 @@ export default function ListingCard({ listing, categoryName, onWishlistToggle })
           <span aria-hidden>·</span>
           {formatDate(listing.createdAt)}
         </p>
-        <div className="mt-auto flex items-end justify-between pt-2">
-          <span className="text-2xl font-bold text-brand-700">
+        <div className="mt-auto flex items-end justify-between border-t border-stone-100 pt-3">
+          <span className="font-display text-[1.4rem] font-bold leading-none text-brand-800">
             {formatPrice(listing.price)}
           </span>
           <span className="inline-flex items-center gap-1 text-sm text-stone-500">

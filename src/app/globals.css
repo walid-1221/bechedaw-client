@@ -6,34 +6,36 @@
      keeps native controls (selects/scrollbars) and text contrast
      consistent regardless of the OS dark-mode setting. */
   color-scheme: light;
-  --background: #fafaf9;
-  --foreground: #171717;
+  --background: #faf8f4;
+  --foreground: #1c2420;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
   --font-mono: var(--font-geist-mono);
 }
 
-/* Single public palette: deep emerald brand + amber accent on stone neutrals. */
+/* Bechedaw identity: deep marketplace green + warm amber accent on
+   warm paper neutrals. Solid colors only — no heavy gradients. */
 @theme {
-  --color-brand-50: #ecfdf5;
-  --color-brand-100: #d1fae5;
-  --color-brand-200: #a7f3d0;
-  --color-brand-500: #10b981;
-  --color-brand-600: #059669;
-  --color-brand-700: #047857;
-  --color-brand-800: #065f46;
-  --color-brand-900: #064e3b;
+  --color-brand-50: #eef6f1;
+  --color-brand-100: #d8ecdf;
+  --color-brand-200: #b3d9c3;
+  --color-brand-500: #12a373;
+  --color-brand-600: #0a8564;
+  --color-brand-700: #076e53;
+  --color-brand-800: #085c46;
+  --color-brand-900: #063f31;
   --color-accent-400: #fbbf24;
   --color-accent-500: #f59e0b;
   --color-accent-600: #d97706;
   /* shadcn/ui semantic tokens mapped to the brand palette. */
-  --color-primary: #047857;
+  --color-primary: #076e53;
   --color-primary-foreground: #ffffff;
-  --color-ring: #059669;
+  --color-ring: #0a8564;
   --color-input: #d6d3d1;
 }
 
@@ -44,7 +46,15 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Display serif for every heading — one consistent editorial voice. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  letter-spacing: -0.01em;
 }
 
 /* Light-theme form controls always render dark text on light fields. */

@@ -42,12 +42,14 @@ export default function CategoriesGrid({ limit }) {
         {Array.from({ length: 6 }).map((_, index) => (
           <div
             key={index}
-            className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
+            className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
           >
-            <Skeleton className="h-12 w-12 rounded-2xl"  />
-            <Skeleton className="mt-4 h-5 w-2/3 rounded"  />
-            <Skeleton className="mt-2 h-4 w-full rounded"  />
-            <Skeleton className="mt-2 h-4 w-1/2 rounded"  />
+            <Skeleton className="h-40 rounded-none"  />
+            <div className="p-5">
+              <Skeleton className="h-5 w-2/3 rounded"  />
+              <Skeleton className="mt-2 h-4 w-full rounded"  />
+              <Skeleton className="mt-2 h-4 w-1/2 rounded"  />
+            </div>
           </div>
         ))}
       </div>
@@ -69,23 +71,38 @@ export default function CategoriesGrid({ limit }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {categories.map((category, index) => (
-        <MotionReveal key={category.id} delay={index * 0.06}>
+        <MotionReveal key={category.id} delay={index * 0.06} className="h-full">
           <Link
             href={`/categories/${category.slug}`}
-            className="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-600/40 hover:shadow-xl"
+            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-600/40 hover:shadow-xl"
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-lg font-bold text-brand-700 transition group-hover:bg-brand-700 group-hover:text-white">
-              {category.name.slice(0, 1)}
-            </span>
-            <h3 className="mt-4 text-lg font-bold text-stone-900 group-hover:text-brand-800">
-              {category.name}
-            </h3>
-            <p className="mt-1 line-clamp-2 min-h-10 text-sm text-stone-500">
-              {category.description || "Browse listings in this category."}
-            </p>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
-              {category.listingCount || 0} listing{(category.listingCount || 0) === 1 ? "" : "s"}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            {category.image ? (
+              <span className="relative block h-40 shrink-0 overflow-hidden bg-brand-50">
+                {/* Category images are external URLs (Unsplash/ImgBB) from the API. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </span>
+            ) : (
+              <span className="flex h-40 shrink-0 items-center justify-center bg-brand-50 font-display text-5xl font-bold text-brand-700">
+                {category.name.slice(0, 1)}
+              </span>
+            )}
+            <span className="flex flex-1 flex-col p-5">
+              <h3 className="text-xl font-bold text-stone-900 group-hover:text-brand-800">
+                {category.name}
+              </h3>
+              <p className="mt-1 line-clamp-2 min-h-10 flex-1 text-sm text-stone-500">
+                {category.description || "Browse listings in this category."}
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+                {category.listingCount || 0} listing{(category.listingCount || 0) === 1 ? "" : "s"}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
             </span>
           </Link>
         </MotionReveal>

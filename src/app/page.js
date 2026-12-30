@@ -2,11 +2,14 @@ import Link from "next/link";
 import {
   ArrowRight,
   BadgeDollarSign,
+  Check,
+  CreditCard,
   Handshake,
   Headset,
   Search,
   ShieldCheck,
   Sparkles,
+  Star,
   Upload,
   UserPlus,
 } from "lucide-react";
@@ -61,27 +64,54 @@ const PERKS = [
   },
 ];
 
+const HERO_IMAGES = [
+  { src: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80", alt: "Smartphone for sale" },
+  { src: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80", alt: "Fabric sofa in a living room", offset: true },
+  { src: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80", alt: "Colourful running sneakers", offset: true },
+  { src: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80", alt: "Laptop on a desk" },
+];
+
 export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 text-white">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent-400/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
-        <div className="relative mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      {/* Hero — solid deep green, real product imagery, working search */}
+      <section className="bg-brand-900 text-white">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
           <MotionReveal>
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-brand-100">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-brand-100 ring-1 ring-white/15">
               <Sparkles className="h-4 w-4 text-accent-400" /> Buy &amp; sell quality items near you
             </p>
-            <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              Turn unused items into income today
+            <h1 className="mt-5 max-w-2xl text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl">
+              Turn unused items into <span className="text-accent-400">income</span> today
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-50/90 sm:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-50/90 sm:text-lg">
               Bechedaw.com is the marketplace where verified sellers list quality
               products and buyers discover great deals — electronics, fashion,
               vehicles and more, all in one place.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+
+            <form
+              action="/browse"
+              className="mt-7 flex max-w-xl items-center gap-1 rounded-full bg-white p-1.5 shadow-lg"
+            >
+              <label htmlFor="hero-search" className="sr-only">Search listings</label>
+              <Search className="ml-3 h-5 w-5 shrink-0 text-stone-400" />
+              <input
+                id="hero-search"
+                name="search"
+                type="search"
+                placeholder="Search phones, sofas, bikes…"
+                className="min-w-0 flex-1 bg-transparent px-1 py-2.5 text-sm text-stone-900 outline-none placeholder:text-stone-400"
+              />
+              <button
+                type="submit"
+                className="shrink-0 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600"
+              >
+                Search
+              </button>
+            </form>
+
+            <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href="/dashboard/user/become-seller"
                 className="inline-flex items-center gap-2 rounded-full bg-accent-400 px-7 py-3 text-sm font-bold text-stone-900 shadow-lg transition hover:-translate-y-0.5 hover:bg-accent-500"
@@ -90,15 +120,13 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/browse"
-                className="inline-flex items-center gap-2 rounded-full bg-white/10 px-7 py-3 text-sm font-bold text-white ring-1 ring-white/40 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-bold text-white ring-1 ring-white/40 transition hover:-translate-y-0.5 hover:bg-white/10"
               >
                 Explore Listings
               </Link>
             </div>
-          </MotionReveal>
 
-          <MotionReveal delay={0.15}>
-            <dl className="mt-12 grid max-w-2xl grid-cols-3 gap-4 text-center sm:text-left">
+            <dl className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-6">
               <div>
                 <dt className="sr-only">Categories</dt>
                 <dd className="text-2xl font-bold sm:text-3xl">6+</dd>
@@ -115,6 +143,32 @@ export default function HomePage() {
                 <dd className="text-xs uppercase tracking-wide text-brand-100/80 sm:text-sm">Approved sellers</dd>
               </div>
             </dl>
+          </MotionReveal>
+
+          <MotionReveal delay={0.15}>
+            <div className="relative">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                {HERO_IMAGES.map((image) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={image.src}
+                    src={image.src}
+                    alt={image.alt}
+                    loading="eager"
+                    className={`h-44 w-full rounded-2xl object-cover shadow-xl ring-1 ring-white/20 sm:h-60 ${image.offset ? "translate-y-4 sm:translate-y-6" : ""}`}
+                  />
+                ))}
+              </div>
+              <div className="absolute -bottom-4 left-4 right-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-stone-900 shadow-xl sm:left-6 sm:right-auto">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-700 text-white">
+                  <ShieldCheck className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-sm font-bold">Verified sellers</span>
+                  <span className="block text-xs text-stone-500">Every listing is admin-reviewed before it goes live</span>
+                </span>
+              </div>
+            </div>
           </MotionReveal>
         </div>
       </section>
@@ -203,27 +257,61 @@ export default function HomePage() {
               </MotionReveal>
             ))}
           </div>
+          <MotionReveal delay={0.1}>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              {[
+                { Icon: CreditCard, text: "Secure Stripe payments in BDT" },
+                { Icon: ShieldCheck, text: "Admin-reviewed listings" },
+                { Icon: Star, text: "Real buyer reviews & ratings" },
+              ].map(({ Icon, text }) => (
+                <div key={text} className="flex items-center justify-center gap-2.5 rounded-2xl border border-stone-200 bg-white px-4 py-3.5 text-sm font-semibold text-stone-700 shadow-sm">
+                  <Icon className="h-5 w-5 shrink-0 text-brand-700" /> {text}
+                </div>
+              ))}
+            </div>
+          </MotionReveal>
         </div>
       </section>
 
       {/* Seller CTA */}
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <MotionReveal>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-800 to-brand-600 px-6 py-12 text-white shadow-xl sm:px-10">
-            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent-400/25 blur-3xl" />
-            <div className="relative max-w-2xl">
-              <h2 className="text-3xl font-bold tracking-tight">Ready to sell your unused items?</h2>
-              <p className="mt-3 leading-relaxed text-brand-50/90">
+          <div className="grid overflow-hidden rounded-3xl bg-brand-900 text-white shadow-xl lg:grid-cols-[1.15fr_1fr]">
+            <div className="px-6 py-12 sm:px-10">
+              <p className="text-sm font-bold uppercase tracking-wider text-accent-400">For sellers</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Ready to sell your unused items?</h2>
+              <p className="mt-3 max-w-xl leading-relaxed text-brand-50/90">
                 Apply to become a verified seller in minutes. Once approved, post
                 your listings and reach buyers looking for exactly what you have.
               </p>
+              <ul className="mt-5 flex max-w-xl flex-col gap-2.5 text-sm font-medium text-brand-50">
+                {[
+                  "Free to post once approved — no listing fees",
+                  "Reach buyers across Bangladesh, Dhaka to Sylhet",
+                  "Build trust with real buyer reviews and ratings",
+                ].map((point) => (
+                  <li key={point} className="flex items-center gap-2.5">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-400 text-stone-900">
+                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                    </span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
               <Link
                 href="/dashboard/user/become-seller"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent-400 px-7 py-3 text-sm font-bold text-stone-900 shadow-lg transition hover:-translate-y-0.5 hover:bg-accent-500"
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent-400 px-7 py-3 text-sm font-bold text-stone-900 shadow-lg transition hover:-translate-y-0.5 hover:bg-accent-500"
               >
                 Start Selling <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80"
+              alt="Seller handing over a purchased item"
+              loading="lazy"
+              className="hidden h-full min-h-[280px] w-full object-cover lg:block"
+            />
           </div>
         </MotionReveal>
       </section>
