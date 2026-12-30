@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button as ShadcnButton } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const inputClass =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
@@ -159,9 +160,10 @@ export default function AdminCategoriesPage() {
           </Label>
           <Input id="cat-image" value={form.image} onChange={(event) => setForm({ ...form, image: event.target.value })} placeholder="https://…" className={inputClass} />
         </div>
-        <Label className="flex items-center gap-2 text-sm">
-  <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
-  Active </Label>
+        <Label htmlFor="cat-active" className="flex items-center gap-2 text-sm">
+          <Checkbox id="cat-active" checked={form.isActive} onCheckedChange={(checked) => setForm({ ...form, isActive: checked === true })} />
+          Active
+        </Label>
         {error ? <p className="text-sm text-red-600">{error}</p> : null}
         <div className="flex gap-2">
           <Button type="submit" isDisabled={submitting}>
