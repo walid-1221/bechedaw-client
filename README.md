@@ -2,11 +2,30 @@
 
 Next.js (App Router, JavaScript) + Tailwind CSS v4 + **shadcn/ui**
 (Radix-based components in `src/components/ui/`) + **HeroUI v3**
-(`@heroui/react` + `@heroui/styles`) + Better Auth (email/password,
-MongoDB adapter, JWT plugin) + Motion animations. Public UI uses one
-light palette (emerald brand + amber accent on stone neutrals, defined
-in `src/app/globals.css`) and one font (Geist, loaded in the root
-layout).
+(`@heroui/react` + `@heroui/styles`) + Better Auth (email/password +
+optional Google, MongoDB adapter, JWT plugin) + Motion animations.
+Public UI uses one light palette (deep-green brand + amber accent on
+warm paper neutrals, defined in `src/app/globals.css`) with Fraunces
+serif headings and Inter body text (loaded in the root layout).
+
+**Live URL:** `https://<your-live-client-url>` — *placeholder until the
+production deployment exists; replace with the real Vercel URL after
+deploying (see “Deploy on Vercel” below).*
+
+**Purpose:** Bechedaw.com is a Bangladeshi marketplace where verified
+sellers list quality used/new items and buyers discover, purchase and
+review them — with admin moderation, secure BDT payments and a
+helpful AI assistant throughout.
+
+**Key features:**
+
+- Email + Google authentication with buyer/seller/admin roles and JWT-secured API access
+- Marketplace listings with search, category/condition/location/price filters, sorting and pagination (all server-side)
+- Admin approval workflow for sellers and listings, plus featuring, categories with images, and moderation tools
+- Stripe Checkout (BDT) orders with ship/deliver/cancel/refund lifecycle, reviews, wishlist and notifications
+- Buyer/seller/admin dashboards with server-aggregated analytics and Recharts (including the buyer monthly-spending chart)
+- Bechedaw Assistant chat widget backed by the server’s Gemini endpoint, recommending real approved listings
+- Fully responsive UI built from shadcn/ui + HeroUI components
 
 ## UI component libraries
 
@@ -80,9 +99,10 @@ account-type radio cards on `/register` (custom peer-checked cards).
 - **Footer** (`src/components/Footer.js`) — logo + description,
   quick links, About/Contact/Terms, contact info, social links
   (including an X logo), newsletter signup UI, and copyright.
-- **Home** (`src/app/page.js`) — emerald hero with “Start Selling”
+- **Home** (`src/app/page.js`) — deep-green hero with real product
+  imagery, a working search form (→ `/browse?search=…`), “Start Selling”
   and “Explore Listings”, featured listings from
-  `GET /listings?sort=views` with skeleton cards and an empty state,
+  `GET /listings?featured=true` with skeleton cards and an empty state,
   a four-step “How It Works”, popular categories (from
   `GET /categories`, sorted by approved-listing count), buyer-review
   **testimonials** (latest reviews from `GET /reviews`), “Why Choose
@@ -97,8 +117,9 @@ account-type radio cards on `/register` (custom peer-checked cards).
   listings, and a **Buy Now** button (own/sold/unapproved listings are
   blocked) leading to the checkout page at
   `/dashboard/user/checkout/:listingId` (shipping-address form →
-  server creates the order and redirects to Stripe Checkout, BDT test
-  mode; Stripe redirects back through the server callback to the
+  server creates the order and redirects to Stripe Checkout in BDT —
+  use test-mode keys locally, live keys only in production; Stripe
+  redirects back through the server callback to the
   order page with `?payment=success|cancelled|failed`). Listing
   details also show the seller's average rating, a **Save to
   Wishlist** button (and heart buttons on every listing card), and a
@@ -118,7 +139,8 @@ account-type radio cards on `/register` (custom peer-checked cards).
   `/unauthorized`), and pending sellers hitting seller pages see a
   status page instead of seller tools.
   - Seller: `/dashboard/seller` (status-count stats),
-    `/dashboard/seller/create-listing` and
+    `/dashboard/seller/listings/create` (legacy alias
+    `/dashboard/seller/create-listing`) and
     `/dashboard/seller/listings/:id/edit` (shared `ListingForm`:
     title, description, category, condition, price, location,
     multiple images uploaded via the ImgBB proxy, max 10),
@@ -152,8 +174,10 @@ account-type radio cards on `/register` (custom peer-checked cards).
     actions live in `src/components/UserActions.js`.
   - User: `/dashboard/user` (incl. wishlist count),
     `/dashboard/user/orders`, `/dashboard/user/wishlist` (saved
-    listings with count, remove via the heart), `/dashboard/user/my-reviews`,
-    `/dashboard/user/profile-settings` (updates the Better Auth user,
+    listings with count, remove via the heart),
+    `/dashboard/user/reviews` (legacy alias `/dashboard/user/my-reviews`),
+    `/dashboard/user/profile` (legacy alias
+    `/dashboard/user/profile-settings`; updates the Better Auth user,
     incl. optional ImgBB profile image).
 - Feedback uses a small toast system (`src/components/Toasts.js`,
   mounted in the root layout) plus loading skeletons and empty
@@ -167,7 +191,8 @@ account-type radio cards on `/register` (custom peer-checked cards).
   the seller dashboard shows listing counts by status, orders
   received, sales revenue, pending shipments, a monthly-revenue
   chart, and recent orders; the buyer dashboard shows total orders,
-  amount spent, wishlist count, recent orders, and recent reviews.
+  amount spent, a monthly-spending chart, wishlist count, recent
+  orders, and recent reviews.
   Charts use responsive Recharts containers
   (`src/components/analytics/Charts.js`) with empty states when a
   series has no data.
@@ -253,6 +278,9 @@ Open http://localhost:3000. The server must be running too (see `../server`).
 | `BETTER_AUTH_SECRET` (server-only) | Generate: `openssl rand -base64 32` (a local one is already in `.env.local`) | Same long random value |
 | `BETTER_AUTH_URL` (server-only) | `http://localhost:3000` | `https://<your-client-domain>.vercel.app` |
 | `IMGBB_API_KEY` (server-only) | Your ImgBB API key | Same key |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` (server-only, optional) | Your Google OAuth Web client credentials (empty = Google login disabled) | Same, plus the production redirect URI in Google Cloud Console |
+| `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED` | `false` locally until Google credentials are set, then `true` | `true` when Google login is configured |
+| `BETTER_AUTH_MONGO_TRANSACTIONS` (optional) | Unset locally | Set `true` only on Atlas replica sets if needed |
 
 `NEXT_PUBLIC_*` variables are embedded at build time, so changing this value
 on Vercel requires a redeploy to take effect. `BETTER_AUTH_URL` is also
@@ -271,7 +299,8 @@ domain in **both** projects and redeploy both (see server README).
 1. Push this folder as its own GitHub repository.
 2. In Vercel: **Add New → Project**, import that repository.
 3. Framework preset: **Next.js** (auto-detected), Root Directory: `./`.
-4. Add `NEXT_PUBLIC_API_URL` under **Settings → Environment Variables**,
-   then deploy (or redeploy after adding it).
+4. Add `NEXT_PUBLIC_API_URL` and every other variable from the
+   **Environment** table above under **Settings → Environment
+   Variables**, then deploy (or redeploy after adding them).
 5. Give the deployed client domain (e.g. `https://<your-client-domain>.vercel.app`)
    to the server as its `CLIENT_URL`, then redeploy the server.
