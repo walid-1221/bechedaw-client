@@ -8,6 +8,7 @@ import { signIn } from "@/lib/auth-client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import GoogleAuthButton from "@/components/GoogleAuthButton";
+import Logo from "@/components/Logo";
 
 const inputClass =
   "w-full rounded-xl border border-zinc-300 bg-transparent px-3 py-2 outline-none focus:border-zinc-500";
@@ -75,6 +76,9 @@ export default function LoginPage() {
         </div>
 
         <div className="p-6 sm:p-8">
+        <div className="mb-5">
+          <Logo />
+        </div>
         <h1 className="text-3xl font-bold">Login</h1>
         <p className="mt-1 text-sm text-zinc-500">
           No account yet?{" "}

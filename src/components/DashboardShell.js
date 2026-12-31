@@ -22,6 +22,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import Logo from "@/components/Logo";
 import { useSession } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -119,6 +120,9 @@ function SidebarNav({ user, pathname, onNavigate }) {
 
   return (
     <nav className="flex h-full flex-col" aria-label="Dashboard">
+      <div className="mb-4 px-1">
+        <Logo />
+      </div>
       <div className="flex flex-col gap-1">
         {items.map(({ label, href, Icon }) => (
           <Link

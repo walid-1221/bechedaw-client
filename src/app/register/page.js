@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import GoogleAuthButton from "@/components/GoogleAuthButton";
+import Logo from "@/components/Logo";
 
 const inputClass =
   "w-full rounded-xl border border-zinc-300 bg-transparent px-3 py-2 outline-none focus:border-zinc-500";
@@ -121,6 +122,9 @@ export default function RegisterPage() {
         onSubmit={onSubmit}
         className="w-full max-w-md rounded-3xl border border-stone-200 bg-white px-6 py-8 shadow-xl ring-1 ring-stone-200/60 sm:px-8"
       >
+        <div className="mb-5">
+          <Logo />
+        </div>
         <h1 className="text-2xl font-bold">Register</h1>
         <p className="mt-1 text-sm text-zinc-500">
           Already have an account?{" "}
