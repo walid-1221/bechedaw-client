@@ -7,19 +7,20 @@ import { publicFetch } from "@/lib/api";
 import MotionReveal from "@/components/MotionReveal";
 import { Skeleton } from "@/components/ui/skeleton";
 
-// Distinct accent per category (solid bar, soft tint, readable ink).
-// Harmonised with the site identity (deep green + amber on warm
-// neutrals); unknown categories rotate through the same palette.
+// Each category card is fully filled with its own rich solid colour.
+// Full Tailwind class names are written out in this map so they are
+// generated statically. Amber is too light for white text, so that
+// card uses dark text; all others use white with strong contrast.
 const CATEGORY_ACCENTS = {
-  electronics: { solid: "#0E7490", soft: "#E0F2F7", ink: "#155E75" },
-  furniture: { solid: "#B45309", soft: "#FEF3C7", ink: "#92400E" },
-  vehicles: { solid: "#1D4ED8", soft: "#DBEAFE", ink: "#1E40AF" },
-  books: { solid: "#7C3AED", soft: "#EDE9FE", ink: "#5B21B6" },
-  fashion: { solid: "#DB2777", soft: "#FCE7F3", ink: "#9D174D" },
-  "home-appliances": { solid: "#65A30D", soft: "#ECFCCB", ink: "#3F6212" },
+  electronics: { card: "bg-indigo-700", text: "text-white", subtext: "text-indigo-100", pill: "bg-white/20 text-white" },
+  furniture: { card: "bg-amber-500", text: "text-stone-900", subtext: "text-amber-950/80", pill: "bg-black/15 text-stone-900" },
+  vehicles: { card: "bg-blue-700", text: "text-white", subtext: "text-blue-100", pill: "bg-white/20 text-white" },
+  books: { card: "bg-violet-700", text: "text-white", subtext: "text-violet-100", pill: "bg-white/20 text-white" },
+  fashion: { card: "bg-rose-700", text: "text-white", subtext: "text-rose-100", pill: "bg-white/20 text-white" },
+  "home-appliances": { card: "bg-teal-700", text: "text-white", subtext: "text-teal-100", pill: "bg-white/20 text-white" },
 };
 const FALLBACK_ACCENTS = [
-  { solid: "#076E53", soft: "#E8F3EE", ink: "#085C46" },
+  { card: "bg-brand-700", text: "text-white", subtext: "text-brand-100", pill: "bg-white/20 text-white" },
   ...Object.values(CATEGORY_ACCENTS),
 ];
 
@@ -96,13 +97,8 @@ export default function CategoriesGrid({ limit }) {
     return (
       <Link
         href={`/categories/${category.slug}`}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-600/40 hover:shadow-xl"
+        className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${accent.card}`}
       >
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 z-10 h-1.5"
-          style={{ backgroundColor: accent.solid }}
-        />
         {category.image ? (
           <span className="relative block h-40 shrink-0 overflow-hidden bg-brand-50">
             {/* Category images are external URLs (Unsplash/ImgBB) from the API. */}
@@ -116,22 +112,20 @@ export default function CategoriesGrid({ limit }) {
           </span>
         ) : (
           <span
-            className="flex h-40 shrink-0 items-center justify-center font-display text-5xl font-bold"
-            style={{ backgroundColor: accent.soft, color: accent.ink }}
+            className={`flex h-40 shrink-0 items-center justify-center font-display text-5xl font-bold ${accent.card} ${accent.text}`}
           >
             {category.name.slice(0, 1)}
           </span>
         )}
         <span className="flex flex-1 flex-col p-5">
-          <h3 className="text-xl font-bold" style={{ color: accent.ink }}>
+          <h3 className={`text-xl font-bold ${accent.text}`}>
             {category.name}
           </h3>
-          <p className="mt-1 line-clamp-2 min-h-10 flex-1 text-sm text-stone-500">
+          <p className={`mt-1 line-clamp-2 min-h-10 flex-1 text-sm ${accent.subtext}`}>
             {category.description || "Browse listings in this category."}
           </p>
           <span
-            className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold"
-            style={{ backgroundColor: accent.soft, color: accent.ink }}
+            className={`mt-4 inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold ${accent.pill}`}
           >
             {category.listingCount || 0} listing{(category.listingCount || 0) === 1 ? "" : "s"}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

@@ -209,20 +209,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Popular categories — soft brand section, accent-coloured cards */}
-      <section className="bg-brand-50">
+      {/* Popular categories — deep brand section, solid-coloured cards */}
+      <section className="bg-brand-900">
         <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <MotionReveal>
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-brand-700">
+              <p className="text-sm font-bold uppercase tracking-wider text-accent-400">
                 Browse by category
               </p>
-              <h2 className="mt-1 text-3xl font-bold tracking-tight">Popular Categories</h2>
+              <h2 className="mt-1 text-3xl font-bold tracking-tight text-white">Popular Categories</h2>
             </div>
             <Link
               href="/categories"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-100 hover:text-white hover:underline"
             >
               All categories <ArrowRight className="h-4 w-4" />
             </Link>
