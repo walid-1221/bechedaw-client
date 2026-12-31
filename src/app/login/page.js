@@ -25,10 +25,21 @@ export default function LoginPage() {
     setError("");
     setSubmitting(true);
 
+    // Dashboard guards / listing actions send signed-out visitors here
+    // with ?next=…; honor same-site return paths, everything else goes
+    // home. The same target is passed as Better Auth's callbackURL so
+    // its post-login navigation cannot race/override the return path
+    // (e.g. back to the exact listing the user came from).
+    const nextParam = new URLSearchParams(window.location.search).get("next");
+    const target =
+      nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
+        ? nextParam
+        : "/";
+
     const { error: signInError } = await signIn.email({
       email: email.trim(),
       password,
-      callbackURL: "/",
+      callbackURL: target,
     });
 
     setSubmitting(false);
@@ -38,10 +49,7 @@ export default function LoginPage() {
       return;
     }
 
-    // Dashboard guards / Buy Now send signed-out visitors here with
-    // ?next=…; honor same-site return paths, everything else goes home.
-    const next = new URLSearchParams(window.location.search).get("next");
-    router.push(next && next.startsWith("/") && !next.startsWith("//") ? next : "/");
+    router.push(target);
     router.refresh();
   }
 

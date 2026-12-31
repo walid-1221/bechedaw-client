@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Star } from "lucide-react";
 import { Button } from "@heroui/react";
 import { apiFetch, publicFetch } from "@/lib/api";
@@ -30,6 +31,7 @@ export function Stars({ value, className = "h-4 w-4" }) {
 }
 
 export default function ListingReviews({ listing }) {
+  const pathname = usePathname();
   const toast = useToast();
   const { data: session } = useSession();
   const user = session?.user;
@@ -151,7 +153,7 @@ export default function ListingReviews({ listing }) {
       <div className="mt-4 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
         {!user ? (
           <p className="text-sm text-stone-600">
-            <Link href={`/login?next=${encodeURIComponent(`/browse/${listing.id}`)}`} className="font-semibold text-brand-700 underline">
+            <Link href={`/login?next=${encodeURIComponent(pathname || `/browse/${listing.id}`)}`} className="font-semibold text-brand-700 underline">
               Log in
             </Link>{" "}
             to review this listing after you receive your order.

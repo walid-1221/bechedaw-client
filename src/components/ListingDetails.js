@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import {
   ArrowLeft,
   Calendar,
@@ -26,6 +26,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ListingDetails() {
   const params = useParams();
+  const pathname = usePathname();
   const id = params?.id;
   const { data: session } = useSession();
 
@@ -275,8 +276,10 @@ export default function ListingDetails() {
                   Buy Now — {formatPrice(listing.price)}
                 </Link>
               ) : (
+                // Signed-out: login first, then return to THIS listing
+                // (the checkout is reached from here after sign-in).
                 <Link
-                  href={`/login?next=${encodeURIComponent(`/dashboard/user/checkout/${listing.id}`)}`}
+                  href={`/login?next=${encodeURIComponent(pathname || `/browse/${listing.id}`)}`}
                   className="mt-6 block rounded-full bg-brand-700 py-3 text-center text-sm font-bold text-white shadow-sm transition hover:bg-brand-600"
                 >
                   Buy Now — {formatPrice(listing.price)}
@@ -297,9 +300,7 @@ export default function ListingDetails() {
               </span>
               <div>
                 <p className="font-semibold">Bechedaw.com Seller</p>
-                <p className="text-sm text-stone-500">
-                  Approved seller · ID {String(listing.sellerId || "").slice(0, 8)}
-                </p>
+                <p className="text-sm text-stone-500">Approved seller</p>
                 {listing.sellerRating?.count > 0 ? (
                   <p className="mt-1 flex items-center gap-1.5 text-sm">
                     <Stars value={listing.sellerRating.averageRating} />

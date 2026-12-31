@@ -37,6 +37,7 @@ function GoogleIcon({ className = "h-5 w-5" }) {
 export default function GoogleAuthButton({
   label = "Continue with Google",
   onError,
+  callbackURL,
 }) {
   const [busy, setBusy] = useState(false);
 
@@ -46,9 +47,16 @@ export default function GoogleAuthButton({
     setBusy(true);
     onError?.("");
     try {
+      // Return to the page the user came from (?next=… on /login, e.g.
+      // a listing detail page) when present; otherwise the dashboard.
+      const requested = new URLSearchParams(window.location.search).get("next");
+      const safeNext =
+        requested && requested.startsWith("/") && !requested.startsWith("//")
+          ? requested
+          : null;
       const { error } = await signIn.social({
         provider: "google",
-        callbackURL: "/dashboard",
+        callbackURL: callbackURL || safeNext || "/dashboard",
       });
       if (error) {
         onError?.(error.message || "Google sign-in failed. Please try again.");
