@@ -1,11 +1,10 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  BadgeDollarSign,
+  BadgeCheck,
   Check,
   CreditCard,
-  Handshake,
-  Headset,
+  PackageCheck,
   Search,
   ShieldCheck,
   Sparkles,
@@ -21,46 +20,51 @@ import MotionReveal from "@/components/MotionReveal";
 const STEPS = [
   {
     Icon: UserPlus,
-    title: "Create your account",
-    text: "Sign up in a minute with your name, email and profile photo.",
-  },
-  {
-    Icon: ShieldCheck,
-    title: "Become an approved seller",
-    text: "Apply with your business details and NID document. An admin reviews and approves you.",
+    title: "Create your account (as Buyer or Seller)",
+    text: "Sign up in a minute with your name, email and profile photo — choose Buyer to shop, or Seller to start selling.",
   },
   {
     Icon: Upload,
-    title: "Post your listing",
-    text: "Add photos, a fair price and your location. Your listing goes live after approval.",
+    title: "List your product or browse listings",
+    text: "Sellers post photos, a fair price and their location (approved by an admin before going live); buyers browse with search, filters and categories.",
   },
   {
-    Icon: Handshake,
-    title: "Meet buyers & sell",
-    text: "Buyers discover your listing, view counts grow, and you close the deal safely.",
+    Icon: CreditCard,
+    title: "Complete a secure transaction",
+    text: "Pay securely with Stripe in BDT. The seller ships your item and the order is confirmed once payment is verified.",
+  },
+  {
+    Icon: PackageCheck,
+    title: "Receive your product and leave a review",
+    text: "Mark your order delivered when it arrives, then share a star rating and comment to help the community.",
   },
 ];
 
 const PERKS = [
   {
     Icon: ShieldCheck,
-    title: "Verified sellers",
+    title: "Verified Sellers",
     text: "Every seller is approved by an admin with ID documents before listing — buy with confidence.",
   },
   {
-    Icon: BadgeDollarSign,
-    title: "Fair, transparent prices",
-    text: "Clear prices, honest conditions and no hidden surprises on any listing.",
+    Icon: BadgeCheck,
+    title: "Moderated Listings",
+    text: "Each listing is reviewed by our team before it appears, so what you see meets our quality bar.",
   },
   {
-    Icon: Search,
-    title: "Find it faster",
-    text: "Search titles and descriptions, filter by category, condition, location and price, and sort your way.",
+    Icon: CreditCard,
+    title: "Secure Payments",
+    text: "Checkout is powered by Stripe in BDT; orders are confirmed only after payment is verified.",
   },
   {
-    Icon: Headset,
-    title: "Human support",
-    text: "Questions about a listing or your account? Our team replies within one working day.",
+    Icon: Star,
+    title: "Community Reviews",
+    text: "Only buyers of delivered orders can review, once per order — honest ratings you can trust.",
+  },
+  {
+    Icon: Sparkles,
+    title: "AI Shopping Assistant",
+    text: "Bechedaw Assistant helps you find matching listings and answers questions about buying, selling and payments.",
   },
 ];
 
@@ -184,9 +188,9 @@ export default function HomePage() {
               <p className="text-sm font-bold uppercase tracking-wider text-brand-700">
                 Simple and safe
               </p>
-              <h2 className="mt-1 text-3xl font-bold tracking-tight">How It Works</h2>
+              <h2 className="mt-1 text-3xl font-bold tracking-tight">How Bechedaw.com Works</h2>
               <p className="mx-auto mt-2 max-w-xl text-stone-600">
-                From sign-up to sold in four easy steps — for buyers and sellers alike.
+                From account to delivered — in four easy steps, whether you are buying or selling.
               </p>
             </div>
           </MotionReveal>
@@ -243,10 +247,10 @@ export default function HomePage() {
               <p className="text-sm font-bold uppercase tracking-wider text-brand-700">
                 Why Bechedaw.com
               </p>
-              <h2 className="mt-1 text-3xl font-bold tracking-tight">Why Choose Us</h2>
+              <h2 className="mt-1 text-3xl font-bold tracking-tight">Why Choose Bechedaw.com?</h2>
             </div>
           </MotionReveal>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {PERKS.map((perk, index) => (
               <MotionReveal key={perk.title} delay={index * 0.08}>
                 <div className="h-full rounded-2xl bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">

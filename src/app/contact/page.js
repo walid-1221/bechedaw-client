@@ -52,7 +52,7 @@ export default function ContactPage() {
           <h1 className="mt-2 text-4xl font-bold tracking-tight">Contact Us</h1>
           <p className="mt-3 text-stone-600">
             Questions about a listing, your account, or selling on Bechedaw.com?
-            Send us a message and we&apos;ll reply within one working day.
+            Send us a message and we&apos;ll get back to you as soon as we can.
           </p>
         </div>
       </MotionReveal>
@@ -85,7 +85,7 @@ export default function ContactPage() {
                 <h2 className="text-xl font-bold">Message received</h2>
                 <p className="max-w-sm text-sm text-stone-500">
                   Thanks, {form.name.trim().split(" ")[0]}. Our team will reply to{" "}
-                  {form.email.trim()} within one working day.
+                  {form.email.trim()} as soon as we can.
                 </p>
                 <Button variant="ghost" size="raw"
                   type="button"

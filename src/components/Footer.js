@@ -177,7 +177,7 @@ export default function Footer() {
 
       <div className="border-t border-stone-800">
         <p className="mx-auto w-full max-w-7xl px-4 py-5 text-center text-sm text-stone-500 sm:px-6 lg:px-8">
-          © {new Date().getFullYear()} Bechedaw.com. All rights reserved. Made for Assignment 10.
+          © {new Date().getFullYear()} Bechedaw.com. All rights reserved.
         </p>
       </div>
     </footer>
