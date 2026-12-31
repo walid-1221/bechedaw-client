@@ -67,3 +67,47 @@ textarea {
 ::selection {
   background: var(--color-brand-200);
 }
+
+/* Featured-listings marquee (home): seamless duplicated track that
+   loops by exactly half its width. Pauses on hover, while touched,
+   and whenever keyboard focus is inside (links/buttons stay
+   clickable). With reduced motion it becomes a manually scrollable
+   row showing only one copy of the cards. */
+@keyframes featured-marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.featured-marquee {
+  overflow: hidden;
+}
+
+.featured-track {
+  display: flex;
+  width: max-content;
+  animation: featured-marquee-scroll var(--marquee-duration, 48s) linear infinite;
+  will-change: transform;
+}
+
+.featured-marquee:hover .featured-track,
+.featured-marquee:focus-within .featured-track,
+.featured-marquee:active .featured-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-marquee {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .featured-track {
+    animation: none;
+    transform: none;
+  }
+
+  .featured-track-duplicate {
+    display: none;
+  }
+}

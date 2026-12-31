@@ -72,13 +72,46 @@ export default function FeaturedListings() {
             Explore listings
           </Link>
         </div>
-      ) : (
+      ) : listings.length < 4 ? (
+        // Too few cards to fill a marquee row: keep the normal grid.
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {listings.map((listing, index) => (
             <MotionReveal key={listing.id} delay={index * 0.05} className="h-full">
               <ListingCard listing={listing} />
             </MotionReveal>
           ))}
+        </div>
+      ) : (
+        // Seamless marquee: the same real cards duplicated once; the
+        // track loops by exactly one copy's width. The duplicate is
+        // hidden from assistive tech and not focusable (inert), while
+        // hover/touch/keyboard-focus pause the loop (globals.css) so
+        // View Details and wishlist clicks always land. Reduced-motion
+        // users get a manually scrollable single row instead.
+        <div className="featured-marquee">
+          <div
+            className="featured-track items-stretch"
+            style={{ "--marquee-duration": `${listings.length * 6}s` }}
+          >
+            <div className="flex shrink-0 gap-5 pr-5">
+              {listings.map((listing) => (
+                <div key={listing.id} className="w-[280px] shrink-0 sm:w-[320px]">
+                  <ListingCard listing={listing} />
+                </div>
+              ))}
+            </div>
+            <div
+              className="featured-track-duplicate flex shrink-0 gap-5 pr-5"
+              aria-hidden="true"
+              inert
+            >
+              {listings.map((listing) => (
+                <div key={`duplicate-${listing.id}`} className="w-[280px] shrink-0 sm:w-[320px]">
+                  <ListingCard listing={listing} />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       )}
     </section>
