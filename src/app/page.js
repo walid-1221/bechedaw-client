@@ -209,8 +209,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Popular categories */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      {/* Popular categories — soft brand section, accent-coloured cards */}
+      <section className="bg-brand-50">
+        <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <MotionReveal>
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -228,6 +229,7 @@ export default function HomePage() {
           </div>
         </MotionReveal>
         <CategoriesGrid limit={6} />
+        </div>
       </section>
 
       {/* Testimonials from the latest buyer reviews */}

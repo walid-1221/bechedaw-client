@@ -79,6 +79,21 @@ textarea {
   }
 }
 
+/* Reverse direction (left → right) reuses the same track/pause and
+   reduced-motion behaviour; only the keyframes run backwards. */
+@keyframes categories-marquee-scroll-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.categories-marquee .featured-track {
+  animation-name: categories-marquee-scroll-reverse;
+}
+
 .featured-marquee {
   overflow: hidden;
 }
@@ -102,7 +117,8 @@ textarea {
     overflow-y: hidden;
   }
 
-  .featured-track {
+  .featured-track,
+  .categories-marquee .featured-track {
     animation: none;
     transform: none;
   }
